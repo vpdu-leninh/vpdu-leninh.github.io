@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Trợ lý tra cứu nghiệp vụ Đảng · Bộ công cụ Văn phòng Đảng ủy xã Lệ Ninh</title>
+  <link rel="stylesheet" href="./assets/demo.css?v=4.4.0-party-chat-20261204">
+  <link rel="stylesheet" href="./assets/party-chat.css?v=4.4.0-party-chat-20261204">
+</head>
+<body>
+  <aside class="demoNotice">
+    BỘ CÔNG CỤ VĂN PHÒNG ĐẢNG UỶ XÃ LỆ NINH · Trợ lý tra cứu nghiệp vụ Đảng chạy 0 đồng trên trình duyệt. Tuyệt đối KHÔNG nhập tài liệu Mật / Bí mật nhà nước hay mật khẩu. <a href="./HUONG_DAN.html">Hướng dẫn và sao lưu</a>
+  </aside>
+
+  <div class="pg-shell">
+    <header class="suiteBanner pgBanner">
+      <img class="suiteLogo" src="./assets/logo.png" alt="Logo Văn phòng Đảng ủy xã Lệ Ninh">
+      <div class="suiteBrand">
+        <div class="suiteOverline">VĂN PHÒNG ĐẢNG UỶ XÃ LỆ NINH — TỈNH QUẢNG TRỊ</div>
+        <h1>TRỢ LÝ TRA CỨU NGHIỆP VỤ CÔNG TÁC ĐẢNG</h1>
+        <p>Phân tích ý định &amp; ngữ cảnh đa lượt · Trích xuất đúng trọng tâm · Quy định 399-QĐ/TW, Hướng dẫn 05-HD/VPTW, Chỉ thị 50-CT/TW, Quy định 232 &amp; 296-QĐ/TW</p>
+      </div>
+      <div class="suiteMeta">
+        <div class="suitePill"><span class="suiteDot" aria-hidden="true"></span> TRA CỨU 0 ĐỒNG · KHÔNG DỮ LIỆU MẬT</div>
+        <div class="suiteVersion">BỘ CÔNG CỤ v4.4</div>
+      </div>
+    </header>
+
+    <nav class="suiteNav" aria-label="Menu chức năng">
+      <a href="./index.html">⌂ Trang chủ</a>
+      <a href="./giay-moi.html">✉ Tạo Giấy mời</a>
+      <a href="./lich-cong-tac.html">▦ Lịch công tác tuần</a>
+      <a href="./theo-doi-nhiem-vu.html">☑ Theo dõi nhiệm vụ</a>
+      <a href="./tra-cuu-nghiep-vu-dang.html" class="current" aria-current="page">💬 Trợ lý nghiệp vụ Đảng</a>
+    </nav>
+
+    <main class="pg-main">
+      <div class="pg-topbar">
+        <div class="pg-tabs" role="tablist" aria-label="Chức năng Trợ lý tra cứu">
+          <button type="button" class="pg-tab-btn active" role="tab" aria-selected="true" data-pg-tab="chat">Hỏi - Đáp Nghiệp vụ</button>
+          <button type="button" class="pg-tab-btn" role="tab" aria-selected="false" data-pg-tab="sources">Nguồn Đảng &amp; NotebookLM</button>
+          <button type="button" class="pg-tab-btn" role="tab" aria-selected="false" data-pg-tab="admin">Cấu hình nguồn &amp; AI</button>
+        </div>
+        <div class="pg-top-right">
+          <span id="pgModeStatus" class="pg-status-pill">0đ • Kho chuẩn + 6 nguồn Đảng</span>
+          <a id="pgHeaderNotebookBtn" href="#" target="_blank" rel="noopener noreferrer" class="pg-btn pg-btn-gold pg-btn-sm hidden">Mở Sổ NotebookLM ↗</a>
+        </div>
+      </div>
+
+      <!-- TAB 1: HỎI - ĐÁP NGHIỆP VỤ -->
+      <section data-pg-panel="chat" class="pg-panel-card pg-chat-card" aria-label="Khung trò chuyện tra cứu nghiệp vụ Đảng">
+        <div class="pg-card-head">
+          <div>
+            <h2>Hỏi - Đáp Nghiệp vụ Công tác Đảng cấp xã</h2>
+            <div class="pg-card-sub">Hỗ trợ hỏi nối tiếp theo ngữ cảnh • Tự động lọc đúng điều khoản liên quan • Luôn kèm trích dẫn &amp; nhắc đối chiếu bản gốc</div>
+          </div>
+          <div class="pg-card-actions">
+            <button type="button" id="pgResetBtn" class="pg-btn pg-btn-outline pg-btn-sm">Làm mới hội thoại</button>
+          </div>
+        </div>
+
+        <div id="pgTopicPills" class="pg-topic-bar" aria-label="Nhóm nghiệp vụ"></div>
+        <div id="pgQuickPrompts" class="pg-prompts-bar" aria-label="Gợi ý câu hỏi nhanh"></div>
+
+        <div id="pgMessages" class="pg-messages" aria-live="polite"></div>
+
+        <div class="pg-composer">
+          <div class="pg-safety">
+            <strong>Nguyên tắc bảo mật:</strong> Tuyệt đối KHÔNG nhập tài liệu độ Mật / Tối mật / Tuyệt mật, con dấu, chữ ký hay API Key vào khung chat.
+          </div>
+          <div class="pg-input-row">
+            <textarea id="pgInput" class="pg-textarea" rows="2" placeholder="Nhập câu hỏi (VD: Sinh hoạt chi bộ định kỳ họp ngày nào? → Lượt sau: Chỉ thị số mấy quy định việc này?)"></textarea>
+            <button type="button" id="pgSendBtn" class="pg-btn pg-btn-primary">Gửi câu hỏi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: NGUỒN ĐẢNG CHÍNH THỐNG & SỔ TÀI LIỆU NOTEBOOKLM -->
+      <section data-pg-panel="sources" class="pg-panel-card hidden" aria-label="Danh mục cổng thông tin chính thống của Đảng">
+        <div class="pg-card-head">
+          <div>
+            <h2>Cổng thông tin chính thống của Đảng &amp; Sổ tài liệu NotebookLM</h2>
+            <div class="pg-card-sub">Đối chiếu trực tiếp văn bản gốc khi cần trích dẫn đầy đủ Điều/Khoản ban hành</div>
+          </div>
+        </div>
+        <div class="pg-panel-body">
+          <div id="pgNotebookBanner" class="pg-nb-banner"></div>
+          <div id="pgSourcesGrid" class="pg-sources-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CẤU HÌNH NGUỒN WEBSITE ĐẢNG & AI FREE (LƯU TRÊN TRÌNH DUYỆT) -->
+      <section data-pg-panel="admin" class="pg-panel-card hidden" aria-label="Cấu hình nguồn website Đảng và Gemini Free">
+        <div class="pg-card-head">
+          <div>
+            <h2>Cấu hình Website chính thống của Đảng, NotebookLM &amp; Gemini Free (0 đồng)</h2>
+            <div class="pg-card-sub">Lưu cục bộ trên trình duyệt đang dùng — KHÔNG lưu khóa bí mật vào mã nguồn công khai</div>
+          </div>
+        </div>
+        <div class="pg-panel-body">
+          <div class="pg-form-group">
+            <label for="pgAdminOfficialUrls">Danh sách Website chính thống của Đảng bổ sung (mỗi dòng 1 liên kết <code>https://</code>)</label>
+            <textarea id="pgAdminOfficialUrls" class="pg-admin-textarea" rows="4" placeholder="Mỗi dòng 1 liên kết https:// (hỗ trợ: Tên nguồn | https://...)&#10;VD: Trang TTĐT Tỉnh ủy Quảng Trị | https://quangtri.dcs.vn"></textarea>
+            <small>Các website hợp lệ sẽ hiển thị trong tab Nguồn Đảng và liên kết tìm kiếm trực tiếp dưới câu trả lời.</small>
+          </div>
+
+          <div class="pg-form-group">
+            <label for="pgAdminNotebookUrl">URL Sổ tài liệu NotebookLM dùng chung (chỉ nhận liên kết <code>https://notebooklm.google.com/...</code>)</label>
+            <input id="pgAdminNotebookUrl" type="url" class="pg-input" placeholder="https://notebooklm.google.com/notebook/..." />
+            <small>Chỉ lưu tại trình duyệt này (localStorage); kho GitHub công khai không lưu link nội bộ.</small>
+          </div>
+
+          <div class="pg-admin-grid">
+            <div class="pg-form-group">
+              <label for="pgAdminGeminiKey">Khóa Gemini Free Tier tạm trong phiên (tùy chọn — 0 đồng)</label>
+              <input id="pgAdminGeminiKey" type="password" class="pg-input" placeholder="Để trống nếu chỉ dùng kho chuẩn hóa 0đ" autocomplete="off" />
+              <small>Chỉ giữ trong <code>sessionStorage</code> (tự xóa khi đóng tab), tự động kích hoạt khi câu hỏi đặc thù hoặc hỏi nối tiếp cần tổng hợp sâu.</small>
+            </div>
+            <div class="pg-form-group">
+              <label for="pgAdminGeminiModel">Mô hình Gemini Free Tier</label>
+              <input id="pgAdminGeminiModel" type="text" class="pg-input" value="gemini-2.5-flash" />
+              <small>Mặc định: <code>gemini-2.5-flash</code> (dự phòng <code>gemini-2.5-flash-lite</code>).</small>
+            </div>
+          </div>
+
+          <div id="pgAdminFeedback" class="pg-feedback hidden"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="pgSaveAdminBtn" class="pg-btn pg-btn-primary">Lưu cấu hình nguồn &amp; AI</button>
+            <button type="button" id="pgResetAdminBtn" class="pg-btn pg-btn-outline">Khôi phục mặc định</button>
+            <a href="./theo-doi-nhiem-vu.html" class="pg-btn pg-btn-gold">Mở Hệ thống Theo dõi nhiệm vụ ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pg-footer">
+      VĂN PHÒNG ĐẢNG UỶ XÃ LỆ NINH – TỈNH QUẢNG TRỊ · Phần mềm hỗ trợ tra cứu 0 đồng; luôn kiểm tra, đối chiếu nguyên văn văn bản gốc trước khi tham mưu ban hành.
+    </footer>
+  </div>
+
+  <script src="./assets/party-chat.js?v=4.4.0-party-chat-20261204"></script>
+</body>
+</html>
