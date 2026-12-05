@@ -10,4 +10,4 @@ Trang GitHub Pages chính thức: **https://vpdu-leninh.github.io/**
 
 ## Quản trị & Bảo mật
 - Đồng bộ tự động 1 nguồn mã từ kho phát triển nguồn `vuhiep2603-blip/bo-cong-cu-le-ninh-demo` qua GitHub Actions miễn phí (0 đồng).
-- Đã loại trừ hoàn toàn ảnh con dấu, chữ ký, dữ liệu nghiệp vụ nội bộ và thông tin xác thực khỏi kho công khai.
+- Ảnh dấu treo của Lịch công tác được đóng gói làm tài nguyên công khai. Chỉ chèn dấu khi người dùng chọn lúc xuất PDF.
