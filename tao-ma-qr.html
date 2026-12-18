@@ -375,6 +375,64 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Hộp thoại hỗ trợ lưu ảnh trực tiếp khi mở trong trình duyệt Zalo */
+    .imgModalBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(22, 4, 9, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .imgModalBox {
+      background: #FFFBF8;
+      color: #3A2229;
+      border: 2px solid #D9B372;
+      border-radius: 18px;
+      max-width: 430px;
+      width: 100%;
+      padding: 18px 18px 16px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+    .imgModalTitle {
+      font-size: 15px;
+      font-weight: 800;
+      color: #8B1B2E;
+      margin: 0 0 6px;
+    }
+    .imgModalHint {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #5C3D45;
+      background: #FFF2DC;
+      border: 1px solid #EBC68E;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 12px;
+    }
+    .imgModalPreview {
+      max-width: 100%;
+      max-height: 54vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #E3D3CC;
+      box-shadow: 0 6px 20px rgba(45, 0, 10, 0.16);
+      -webkit-touch-callout: default !important;
+      user-select: auto !important;
+    }
+    .imgModalActions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 13px;
+    }
+
     /* Khu vực chỉ dành cho bản in A4 */
     #printSheet { display: none; }
 
@@ -392,7 +450,7 @@
     @media print {
       @page { size: A4 portrait; margin: 12mm; }
       body { background: #fff !important; color: #000 !important; }
-      body::before, .demoNotice, .suiteBanner, .suiteNav, .main, .toast { display: none !important; }
+      body::before, .demoNotice, .suiteBanner, .suiteNav, .main, .toast, .imgModalBackdrop { display: none !important; }
       #printSheet {
         display: grid !important;
         width: 100%;
@@ -613,11 +671,11 @@ Lịch công tác tuần | https://vpdu-leninh.github.io/lich-cong-tac.html</tex
               <div class="subtitle">3. TIÊU ĐỀ TRÊN KHUNG THẺ HỘI NGHỊ</div>
               <div class="field">
                 <label for="cardHeader">Dòng tên cơ quan phía trên</label>
-                <input type="text" id="cardHeader" value="ĐẢNG UỶ XÃ LỆ NINH · VĂN PHÒNG" oninput="renderAll()">
+                <input type="text" id="cardHeader" value="VĂN PHÒNG ĐẢNG UỶ XÃ LỆ NINH" oninput="renderAll()">
               </div>
               <div class="field">
-                <label for="cardTitle">Tiêu đề chính của mã QR</label>
-                <input type="text" id="cardTitle" value="TÀI LIỆU HỘI NGHỊ" placeholder="VD: TÀI LIỆU HỘI NGHỊ BAN THƯỜNG VỤ" oninput="renderAll()">
+                <label for="cardTitle">Tiêu đề chính của mã QR (Nhấn Enter để xuống dòng · Tự động căn giữa)</label>
+                <textarea id="cardTitle" rows="2" style="text-align:center; font-weight:700; min-height:58px;" placeholder="VD: TÀI LIỆU HỘI NGHỊ&#10;BAN THƯỜNG VỤ ĐẢNG UỶ" oninput="renderAll()">TÀI LIỆU HỘI NGHỊ</textarea>
               </div>
               <div class="field" style="margin-bottom:4px;">
                 <label for="cardFooter">Dòng hướng dẫn quét mã dưới chân thẻ</label>
@@ -686,6 +744,20 @@ Lịch công tác tuần | https://vpdu-leninh.github.io/lich-cong-tac.html</tex
         </section>
       </div>
     </main>
+  </div>
+
+  <div id="zaloSaveModal" class="imgModalBackdrop hidden" onclick="if(event.target===this)closeZaloSaveModal()">
+    <div class="imgModalBox" role="dialog" aria-modal="true" aria-labelledby="zaloModalHeading">
+      <h3 class="imgModalTitle" id="zaloModalHeading">Lưu ảnh mã QR trên Zalo</h3>
+      <div class="imgModalHint">
+        Trình duyệt trong Zalo chặn tự tải tệp. Đồng chí <strong>nhấn giữ ngón tay 1 giây vào hình mã QR bên dưới</strong> → chọn <strong>Lưu ảnh</strong> (hoặc bấm nút <em>Chia sẻ / Lưu ảnh</em>).
+      </div>
+      <img id="zaloSaveImg" class="imgModalPreview" src="" alt="Mã QR để nhấn giữ lưu về điện thoại">
+      <div class="imgModalActions">
+        <button type="button" id="btnNativeShareImg" class="btn crimson hidden" onclick="shareCurrentModalImage()">📤 Chia sẻ / Lưu vào Ảnh</button>
+        <button type="button" class="btn light" onclick="closeZaloSaveModal()">Đóng</button>
+      </div>
+    </div>
   </div>
 
   <div id="printSheet" aria-hidden="true"></div>
@@ -858,21 +930,24 @@ Lịch công tác tuần | https://vpdu-leninh.github.io/lich-cong-tac.html</tex
     }
 
     function wrapCanvasText(ctx, text, maxWidth) {
-      var words = String(text || '').trim().split(/\s+/).filter(Boolean);
-      if (!words.length) return [];
+      var rawParagraphs = String(text || '').replace(/\r\n/g, '\n').split('\n');
       var lines = [];
-      var cur = words[0];
-      for (var i = 1; i < words.length; i++) {
-        var test = cur + ' ' + words[i];
-        if (ctx.measureText(test).width <= maxWidth) {
-          cur = test;
-        } else {
-          lines.push(cur);
-          cur = words[i];
+      for (var p = 0; p < rawParagraphs.length; p++) {
+        var words = rawParagraphs[p].trim().split(/\s+/).filter(Boolean);
+        if (!words.length) continue;
+        var cur = words[0];
+        for (var i = 1; i < words.length; i++) {
+          var test = cur + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            cur = test;
+          } else {
+            lines.push(cur);
+            cur = words[i];
+          }
         }
+        lines.push(cur);
       }
-      lines.push(cur);
-      return lines.slice(0, 3);
+      return lines.slice(0, 6);
     }
 
     function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -1140,13 +1215,100 @@ Lịch công tác tuần | https://vpdu-leninh.github.io/lich-cong-tac.html</tex
       return clean || 'ma-qr-vpdu-le-ninh';
     }
 
+    var activeModalPngFile_ = null;
+
+    function isInAppWebView() {
+      var ua = navigator.userAgent || '';
+      if (/\bZalo\b|ZaloTheme|ZaloPC|FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(ua)) return true;
+      // iOS WKWebView nhúng trong ứng dụng (có AppleWebKit nhưng không có Safari/)
+      if (/(iPhone|iPad|iPod).*AppleWebKit(?!.*Safari)/i.test(ua)) return true;
+      // Android WebView nhúng trong ứng dụng (; wv)
+      if (/Android.*;\s*wv\)/i.test(ua)) return true;
+      return false;
+    }
+
+    function dataUrlToBlobSync(dataUrl) {
+      var parts = dataUrl.split(',');
+      var mimeMatch = parts[0].match(/:(.*?);/);
+      var mime = (mimeMatch && mimeMatch[1]) || 'image/png';
+      var binStr = atob(parts[1]);
+      var len = binStr.length;
+      var arr = new Uint8Array(len);
+      for (var i = 0; i < len; i++) {
+        arr[i] = binStr.charCodeAt(i);
+      }
+      return new Blob([arr], { type: mime });
+    }
+
+    function canNativeFileShare(fileObj) {
+      try {
+        return !!(fileObj && navigator.share && navigator.canShare && navigator.canShare({ files: [fileObj] }));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openZaloSaveModal(dataUrl, fileObj) {
+      activeModalPngFile_ = fileObj || null;
+      var imgEl = document.getElementById('zaloSaveImg');
+      imgEl.src = dataUrl;
+      var shareBtn = document.getElementById('btnNativeShareImg');
+      if (shareBtn) {
+        shareBtn.classList.toggle('hidden', !canNativeFileShare(fileObj));
+      }
+      document.getElementById('zaloSaveModal').classList.remove('hidden');
+    }
+
+    function closeZaloSaveModal() {
+      document.getElementById('zaloSaveModal').classList.add('hidden');
+    }
+
+    function shareCurrentModalImage() {
+      if (!activeModalPngFile_ || !canNativeFileShare(activeModalPngFile_)) return;
+      navigator.share({
+        files: [activeModalPngFile_],
+        title: activeModalPngFile_.name || 'ma-qr.png'
+      }).catch(function() {});
+    }
+
     function triggerCanvasDownload(canvas, fileName) {
+      var dataUrl = canvas.toDataURL('image/png');
+      var blob = dataUrlToBlobSync(dataUrl);
+      var pngFile = null;
+      try {
+        pngFile = new File([blob], fileName, { type: 'image/png' });
+      } catch (eFile) {}
+
+      // Khi mở link trực tiếp bên trong ứng dụng Zalo (iPhone / Android / Zalo WebView):
+      // <a download> bị Zalo chặn nên ưu tiên hiển thị khung ảnh thật để nhấn giữ "Lưu ảnh" + nút Share gốc
+      if (isInAppWebView()) {
+        // Thử kích hoạt tải Blob song song (hữu ích trên Zalo PC), đồng thời mở khung ảnh thật cho Zalo điện thoại
+        try {
+          if (!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '')) {
+            var zUrl = URL.createObjectURL(blob);
+            var zLink = document.createElement('a');
+            zLink.download = fileName;
+            zLink.href = zUrl;
+            document.body.appendChild(zLink);
+            zLink.click();
+            document.body.removeChild(zLink);
+            setTimeout(function() { URL.revokeObjectURL(zUrl); }, 2500);
+          }
+        } catch (eZ) {}
+        openZaloSaveModal(dataUrl, pngFile);
+        return false;
+      }
+
+      // Trình duyệt chuẩn (Chrome, Edge, Safari, Cốc Cốc, Firefox): dùng Blob Object URL ổn định cho mọi kích thước ảnh
+      var blobUrl = URL.createObjectURL(blob);
       var link = document.createElement('a');
       link.download = fileName;
-      link.href = canvas.toDataURL('image/png');
+      link.href = blobUrl;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 2500);
+      return true;
     }
 
     function downloadPng() {
@@ -1159,8 +1321,10 @@ Lịch công tác tuần | https://vpdu-leninh.github.io/lich-cong-tac.html</tex
         ? document.getElementById('cardTitle').value
         : ('qr-' + state.mode);
       var fname = sanitizeFileName(title) + '.png';
-      triggerCanvasDownload(canvas, fname);
-      showToast('Đã tải ảnh PNG (' + canvas.width + '×' + canvas.height + ' px)!');
+      var directSaved = triggerCanvasDownload(canvas, fname);
+      if (directSaved) {
+        showToast('Đã tải ảnh PNG (' + canvas.width + '×' + canvas.height + ' px)!');
+      }
     }
 
     function downloadAllBatchPng() {
@@ -1290,7 +1454,7 @@ Lịch công tác tuần | https://vpdu-leninh.github.io/lich-cong-tac.html</tex
 
     function resetDefaults() {
       document.getElementById('inpUrl').value = 'https://vpdu-leninh.github.io/';
-      document.getElementById('cardHeader').value = 'ĐẢNG UỶ XÃ LỆ NINH · VĂN PHÒNG';
+      document.getElementById('cardHeader').value = 'VĂN PHÒNG ĐẢNG UỶ XÃ LỆ NINH';
       document.getElementById('cardTitle').value = 'TÀI LIỆU HỘI NGHỊ';
       document.getElementById('cardFooter').value = 'Quét mã bằng Camera hoặc Zalo để truy cập';
       setLogoMode('vpdu');
