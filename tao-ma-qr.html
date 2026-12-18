@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Công cụ tạo mã QR · Văn phòng Đảng uỷ xã Lệ Ninh</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="./assets/favicon.png?v=2">
+  <style>
+    :root {
+      --work-cream: #FBF7F3;
+      --work-cream-deep: #F4EAE5;
+      --work-text: #442B32;
+      --work-muted: #78646A;
+      --work-stroke: #E4D3CB;
+      --work-accent: #8F2635;
+      --shadow: 0 16px 42px #24000680;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Inter, 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+    }
+    body {
+      background: #4E0B15;
+      background-image:
+        radial-gradient(circle at 10% 5%, #852130 0, transparent 40%),
+        radial-gradient(circle at 92% 96%, #6F1624 0, transparent 55%),
+        linear-gradient(150deg, #440812 10%, #6D1321 62%, #4A0915);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: .055;
+      pointer-events: none;
+      background: repeating-linear-gradient(45deg, transparent 0 28px, #ffde8c 28px 29px, transparent 29px 58px);
+      mask-image: linear-gradient(90deg, transparent 25%, black 100%);
+    }
+    .shell { max-width: 1750px; margin: 0 auto; min-height: 100vh; position: relative; z-index: 1; }
+    .main { padding: 22px 28px 32px; }
+    .heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 14px; flex-wrap: wrap; }
+    .heading .crumb { font-size: 12px; color: #f4c4bf; margin-bottom: 7px; letter-spacing: .4px; }
+    .heading h2 { font-size: 21px; font-weight: 800; margin: 0; letter-spacing: .05px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .soft-theme-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: .5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #ffd98e24;
+      border: 1px solid #ffd88c5c;
+      color: #ffe5ad;
+    }
+    .headRight { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid #d57d7e80;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 37px;
+      padding: 0 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: .15s;
+      background: #ffffff12;
+      color: #fff;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .btn.gold {
+      color: #5f1115;
+      border-color: #ffe1a2;
+      background: linear-gradient(125deg, #ffebbb, #eeb957);
+      box-shadow: 0 4px 12px #27000855;
+    }
+    .btn.crimson {
+      color: #fff;
+      border-color: #c25563;
+      background: linear-gradient(125deg, #981d2e, #75111f);
+    }
+    .btn.light {
+      color: #6b1b29;
+      border-color: #dec7bf;
+      background: #fff;
+    }
+    .btn.light:hover { background: #fdf5f0; }
+
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(430px, .92fr) minmax(520px, 1.08fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      border: 1px solid #d26a6980;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #901a29ed, #67101eeb);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .columns > .panel:first-child {
+      background: var(--work-cream);
+      border-color: #e8d9d0;
+      box-shadow: 0 15px 42px #2400065c, 0 1px 1px #4b000925;
+    }
+    .panelTop {
+      padding: 15px 19px;
+      border-bottom: 1px solid #ffd4bb27;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      background: linear-gradient(105deg, #771623, #922332);
+    }
+    .panelTitle { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 800; color: #fff; }
+    .panelIcon {
+      background: #f8c96b25;
+      color: #ffe2a2;
+      width: 29px;
+      height: 29px;
+      border: 1px solid #f9c76b55;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .count {
+      background: #ffebc51a;
+      color: #ffe5b0;
+      border-radius: 22px;
+      padding: 6px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid #f6c47c45;
+    }
+    .leftBody {
+      background: linear-gradient(180deg, #FFFBF8 0%, #FBF6F2 55%, #F7F0EB 100%);
+      color: var(--work-text);
+      padding: 18px 20px 22px;
+    }
+    .subtitle {
+      display: flex;
+      align-items: center;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: .75px;
+      color: #7E2330;
+      background: #F5E8E2;
+      border: 1px solid #EAD8CF;
+      padding: 8px 11px;
+      border-radius: 9px;
+      text-transform: uppercase;
+      margin: 4px 0 13px;
+      gap: 8px;
+    }
+    .subtitle::before { content: ''; width: 3px; height: 15px; background: #C39B5A; border-radius: 4px; }
+    .modeTabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .modeBtn {
+      border: 1px solid #DFCCC4;
+      background: #fff;
+      color: #5E3D45;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font: 750 11.5px/1.25 inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      transition: .15s;
+    }
+    .modeBtn span.mIcon { font-size: 16px; }
+    .modeBtn:hover { border-color: #B45765; background: #FFF9F6; }
+    .modeBtn.active {
+      background: linear-gradient(135deg, #8B1B2E, #6E1120);
+      color: #FFEAC0;
+      border-color: #7A1424;
+      box-shadow: 0 4px 12px #6e112030;
+    }
+    .formGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; }
+    .field label { color: #66434B; font-size: 11.5px; font-weight: 750; display: flex; justify-content: space-between; align-items: center; }
+    .field input[type="text"],
+    .field input[type="url"],
+    .field input[type="tel"],
+    .field input[type="email"],
+    .field input[type="password"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: #FFFFFF;
+      color: #372930;
+      border: 1px solid #DCC9C2;
+      border-radius: 9px;
+      box-shadow: 0 1px 2px #5d162009;
+      font-family: inherit;
+      font-size: 12.5px;
+      min-height: 40px;
+      padding: 9px 12px;
+      outline: none;
+    }
+    .field textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      background: #FFFDFC;
+      border-color: #A83D4E;
+      box-shadow: 0 0 0 3px #B74C5322;
+    }
+    .helper { font-size: 11px; color: #7C6368; line-height: 1.5; margin-top: 2px; }
+    .warnBox {
+      background: #FFF4E3;
+      border: 1px solid #EBC68E;
+      color: #7D4910;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .divider { height: 1px; background: #E3D3CC; margin: 14px 0; }
+    .chipRow { display: flex; flex-wrap: wrap; gap: 7px; }
+    .presetChip {
+      border: 1px solid #DBC7BF;
+      background: #fff;
+      color: #5D3B43;
+      border-radius: 20px;
+      padding: 5px 11px;
+      font: 700 11px inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: .14s;
+    }
+    .presetChip:hover { border-color: #9D3344; background: #FFF7F4; }
+    .presetChip.active {
+      background: #8B1B2E;
+      color: #fff;
+      border-color: #8B1B2E;
+    }
+    .swatchDot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid #0002; }
+    .hidden { display: none !important; }
+
+    /* Khu xem trước bên phải */
+    .previewArea {
+      padding: 20px 22px 24px;
+      background: linear-gradient(155deg, #63132180, #8c2230a8 50%, #5b0d19e8);
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .previewTopBar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .previewBadges { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .techPill {
+      background: #00000033;
+      border: 1px solid #ffdfb042;
+      color: #ffe7b8;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .stageCard {
+      background: radial-gradient(circle at 50% 20%, #ffffff1c, transparent 70%);
+      border: 1px dashed #ffdfb04a;
+      border-radius: 18px;
+      padding: 24px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 430px;
+    }
+    #qrCanvas {
+      max-width: min(100%, 420px);
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 18px 46px #1e000788;
+      background: #fff;
+    }
+    .actionBar {
+      width: 100%;
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: center;
+    }
+    .exportOptsBar {
+      width: 100%;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #ffd5c226;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #f9d8d3;
+    }
+    .exportOptsBar select {
+      background: #490813;
+      color: #ffe8ba;
+      border: 1px solid #df9d8f75;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: 700 11.5px inherit;
+    }
+    .batchGrid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .batchItem {
+      background: #fff;
+      color: #362228;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 8px 22px #21000866;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .batchItem canvas { width: 100%; max-width: 185px; height: auto; border-radius: 8px; }
+    .batchItemTitle { font-size: 12px; font-weight: 800; color: #7b1626; line-height: 1.35; word-break: break-word; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      background: #231116f2;
+      border: 1px solid #f3c878;
+      color: #fff5df;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px #00000066;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Khu vực chỉ dành cho bản in A4 */
+    #printSheet { display: none; }
+
+    @media (max-width: 1080px) {
+      .columns { grid-template-columns: 1fr; }
+      .main { padding: 16px; }
+    }
+    @media (max-width: 660px) {
+      .modeTabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .formGrid { grid-template-columns: 1fr; }
+      .main { padding: 11px; }
+      .stageCard { padding: 14px; min-height: 320px; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff !important; color: #000 !important; }
+      body::before, .demoNotice, .suiteBanner, .suiteNav, .main, .toast { display: none !important; }
+      #printSheet {
+        display: grid !important;
+        width: 100%;
+        gap: 10mm;
+        align-items: start;
+        justify-items: center;
+      }
+      #printSheet.print-layout-1 { grid-template-columns: 1fr; padding-top: 12mm; }
+      #printSheet.print-layout-2 { grid-template-columns: 1fr 1fr; }
+      #printSheet.print-layout-4 { grid-template-columns: 1fr 1fr; }
+      #printSheet img {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #d4c5be;
+        border-radius: 8px;
+        page-break-inside: avoid;
+      }
+      #printSheet.print-layout-1 img { max-width: 138mm; }
+      #printSheet.print-layout-2 img { max-width: 88mm; }
+      #printSheet.print-layout-4 img { max-width: 82mm; }
+    }
+  </style>
+  <link rel="stylesheet" href="./assets/demo.css?v=4.3.3-final-20261117">
+</head>
+<body>
+  <aside class="demoNotice">
+    BỘ CÔNG CỤ VĂN PHÒNG · Mã QR được tạo trực tiếp 100% tại trình duyệt của máy tính/điện thoại (không gửi đường dẫn hay nội dung ra máy chủ bên ngoài). Không đưa tài liệu mật lên môi trường công cộng.
+    <a href="./HUONG_DAN.html">Hướng dẫn và sao lưu</a>
+  </aside>
+
+  <div class="shell">
+    <header class="suiteBanner">
+      <img class="suiteLogo" src="./assets/logo.png" alt="Logo Văn phòng Đảng uỷ xã Lệ Ninh">
+      <div class="suiteBrand">
+        <div class="suiteOverline">VĂN PHÒNG ĐẢNG UỶ XÃ LỆ NINH — TỈNH QUẢNG TRỊ</div>
+        <h1><span>CÔNG CỤ TẠO MÃ QR TÀI LIỆU &amp; HỘI NGHỊ</span></h1>
+        <p><span>Tạo mã QR tài liệu cuộc họp, biểu mẫu báo cáo, Wi-Fi phòng họp · Chèn Giấy mời Word &amp; In thẻ để bàn</span></p>
+      </div>
+      <div class="suiteMeta">
+        <div class="suitePill"><span class="suiteDot" aria-hidden="true"></span> OFFLINE · BẢO MẬT TẠI TRÌNH DUYỆT</div>
+        <div class="suiteVersion">BỘ CÔNG CỤ 4.3.3</div>
+      </div>
+    </header>
+
+    <nav class="suiteNav" aria-label="Menu chức năng">
+      <a href="./index.html">⌂ Trang chủ</a>
+      <a href="./giay-moi.html">✉ Tạo Giấy mời</a>
+      <a href="./lich-cong-tac.html">▦ Lịch công tác tuần</a>
+      <a href="./tao-ma-qr.html" class="current" aria-current="page">⊞ Tạo mã QR</a>
+      <a href="./theo-doi-nhiem-vu.html">☑ Theo dõi nhiệm vụ</a>
+    </nav>
+
+    <main class="main">
+      <div class="heading">
+        <div>
+          <div class="crumb">TRANG CHỦ / TẠO MÃ QR TÀI LIỆU &amp; HỘI NGHỊ</div>
+          <h2>
+            Khởi tạo Mã QR Chuyên dụng Văn phòng
+            <span class="soft-theme-tag">CHUẨN TIẾNG VIỆT UTF-8 · QUÉT NHẠY TRÊN CAMERA &amp; ZALO</span>
+          </h2>
+        </div>
+        <div class="headRight">
+          <button class="btn" type="button" onclick="resetDefaults()">↺ &nbsp; Làm mới</button>
+          <button class="btn" type="button" onclick="copyQrToClipboard()">📋 &nbsp; Sao chép ảnh dán Word</button>
+          <button class="btn gold" type="button" onclick="downloadPng()">↓ &nbsp; Tải ảnh PNG nét cao</button>
+        </div>
+      </div>
+
+      <div class="columns">
+        <!-- CỘT TRÁI: NHẬP LIỆU & TÙY CHỈNH -->
+        <section class="panel">
+          <div class="panelTop">
+            <div class="panelTitle"><span class="panelIcon">⊞</span> Nội dung &amp; Trình bày Mã QR</div>
+            <span class="count">● &nbsp; SỬA LỖI CAO (ECC H 30%)</span>
+          </div>
+          <div class="leftBody">
+            <div class="subtitle">1. CHỌN LOẠI NỘI DUNG MÃ QR</div>
+            <div class="modeTabs" role="tablist" aria-label="Loại mã QR">
+              <button type="button" class="modeBtn active" data-mode="url" onclick="switchMode('url')">
+                <span class="mIcon">🔗</span><span>Tài liệu / Link</span>
+              </button>
+              <button type="button" class="modeBtn" data-mode="text" onclick="switchMode('text')">
+                <span class="mIcon">📄</span><span>Văn bản ngắn</span>
+              </button>
+              <button type="button" class="modeBtn" data-mode="wifi" onclick="switchMode('wifi')">
+                <span class="mIcon">📶</span><span>Wi-Fi Phòng họp</span>
+              </button>
+              <button type="button" class="modeBtn" data-mode="vcard" onclick="switchMode('vcard')">
+                <span class="mIcon">🪪</span><span>Đầu mối liên hệ</span>
+              </button>
+              <button type="button" class="modeBtn" data-mode="batch" onclick="switchMode('batch')">
+                <span class="mIcon">🗂</span><span>Tạo hàng loạt</span>
+              </button>
+            </div>
+
+            <!-- FORM 1: URL / TÀI LIỆU HỘI NGHỊ -->
+            <div id="pane-url" class="modePane">
+              <div class="field">
+                <label for="inpUrl">Đường dẫn tài liệu Google Drive / Google Form / Trang thông tin</label>
+                <input type="url" id="inpUrl" placeholder="https://drive.google.com/drive/folders/..." value="https://vpdu-leninh.github.io/" oninput="renderAll()">
+                <div class="helper">Dán đường dẫn thư mục tài liệu hội nghị, biểu mẫu báo cáo tuần hoặc cổng thông tin cần tạo mã QR.</div>
+              </div>
+              <div id="driveShareNotice" class="warnBox hidden">
+                <strong>Lưu ý nghiệp vụ trước khi in/phát hành:</strong> Đây là liên kết Google Drive / Docs / Forms. Đồng chí nhớ kiểm tra quyền chia sẻ tệp/thư mục đã bật <em>"Bất kỳ ai có đường liên kết → Người xem"</em> để đại biểu quét mã xem được ngay không bị chặn yêu cầu quyền truy cập.
+              </div>
+            </div>
+
+            <!-- FORM 2: VĂN BẢN NGẮN -->
+            <div id="pane-text" class="modePane hidden">
+              <div class="field">
+                <label for="inpText">
+                  <span>Nội dung văn bản / Thông tin hướng dẫn đại biểu</span>
+                  <span id="txtByteCount" style="font-weight:600;color:#8E2636;">0 ký tự</span>
+                </label>
+                <textarea id="inpText" rows="4" placeholder="Nhập thông tin hướng dẫn hội nghị, trích yếu văn bản hoặc ghi chú..." oninput="renderAll()">Hội nghị Ban Thường vụ Đảng ủy xã Lệ Ninh — Thời gian: 07h30 tại Phòng họp Ban Thường vụ.</textarea>
+                <div class="helper">Hỗ trợ đầy đủ tiếng Việt có dấu. Khuyến nghị dưới 350 ký tự để điểm ảnh mã QR thoáng, dễ quét từ xa.</div>
+              </div>
+            </div>
+
+            <!-- FORM 3: WI-FI PHÒNG HỌP -->
+            <div id="pane-wifi" class="modePane hidden">
+              <div class="formGrid">
+                <div class="field">
+                  <label for="wifiSsid">Tên mạng Wi-Fi (SSID)</label>
+                  <input type="text" id="wifiSsid" placeholder="VD: VP_DANGUY_LENINH" oninput="renderAll()">
+                </div>
+                <div class="field">
+                  <label for="wifiAuth">Chuẩn bảo mật</label>
+                  <select id="wifiAuth" onchange="renderAll()">
+                    <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                    <option value="nopass">Mạng mở (Không mật khẩu)</option>
+                    <option value="WEP">WEP</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field" id="wifiPassWrap">
+                <label for="wifiPass">Mật khẩu Wi-Fi phòng họp</label>
+                <input type="text" id="wifiPass" autocomplete="off" placeholder="Nhập mật khẩu Wi-Fi để đại biểu quét tự kết nối..." oninput="renderAll()">
+                <div class="helper">Mật khẩu chỉ dùng để vẽ hình mã QR ngay trên trình duyệt của đồng chí, tuyệt đối không lưu hay gửi đi đâu.</div>
+              </div>
+            </div>
+
+            <!-- FORM 4: ĐẦU MỐI LIÊN HỆ (VCARD) -->
+            <div id="pane-vcard" class="modePane hidden">
+              <div class="formGrid">
+                <div class="field">
+                  <label for="vcName">Họ và tên cán bộ / Đầu mối</label>
+                  <input type="text" id="vcName" placeholder="VD: Đồng chí Nguyễn Văn A" oninput="renderAll()">
+                </div>
+                <div class="field">
+                  <label for="vcRole">Chức vụ / Bộ phận</label>
+                  <input type="text" id="vcRole" placeholder="VD: Chuyên viên Tổng hợp" oninput="renderAll()">
+                </div>
+              </div>
+              <div class="formGrid">
+                <div class="field">
+                  <label for="vcPhone">Số điện thoại liên hệ</label>
+                  <input type="tel" id="vcPhone" placeholder="VD: 0912345678" oninput="renderAll()">
+                </div>
+                <div class="field">
+                  <label for="vcEmail">Hộp thư điện tử công vụ</label>
+                  <input type="email" id="vcEmail" placeholder="VD: vpdu.leninh@..." oninput="renderAll()">
+                </div>
+              </div>
+              <div class="field">
+                <label for="vcOrg">Cơ quan / Đơn vị</label>
+                <input type="text" id="vcOrg" value="Văn phòng Đảng ủy xã Lệ Ninh" oninput="renderAll()">
+              </div>
+            </div>
+
+            <!-- FORM 5: TẠO HÀNG LOẠT -->
+            <div id="pane-batch" class="modePane hidden">
+              <div class="field">
+                <label for="inpBatch">Danh sách mã QR cần tạo cùng lúc (Mỗi dòng: <code>Tiêu đề thẻ | Đường dẫn hoặc nội dung</code>)</label>
+                <textarea id="inpBatch" rows="5" placeholder="Tài liệu Hội nghị BTV | https://drive.google.com/...&#10;Biểu mẫu Báo cáo tuần | https://docs.google.com/forms/...&#10;Cổng công cụ Văn phòng | https://vpdu-leninh.github.io/" oninput="renderAll()">Tài liệu Hội nghị BTV | https://vpdu-leninh.github.io/
+Lịch công tác tuần | https://vpdu-leninh.github.io/lich-cong-tac.html</textarea>
+                <div class="helper">Tiện lợi khi cần tạo nhanh bộ mã QR cho nhiều chuyên đề/tài liệu khác nhau để in hoặc tải hàng loạt ảnh PNG.</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="subtitle">2. NHẬN DIỆN LOGO &amp; MÀU SẮC IN ẤN</div>
+
+            <div class="field">
+              <label>Logo đặt giữa mã QR</label>
+              <div class="chipRow" id="logoModeGroup">
+                <button type="button" class="presetChip active" data-logo="vpdu" onclick="setLogoMode('vpdu')">★ Logo VPĐU Lệ Ninh</button>
+                <button type="button" class="presetChip" data-logo="none" onclick="setLogoMode('none')">Không chèn logo</button>
+                <button type="button" class="presetChip" data-logo="custom" onclick="triggerCustomLogo()">📁 Tải logo khác...</button>
+              </div>
+              <input type="file" id="customLogoFile" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)">
+            </div>
+
+            <div class="field">
+              <label>Màu sắc mã QR (Ưu tiên tương phản đậm để máy in đen trắng/màu đều quét nhạy)</label>
+              <div class="chipRow" id="colorPresetGroup">
+                <button type="button" class="presetChip active" data-fg="#111827" onclick="setQrColor('#111827')">
+                  <span class="swatchDot" style="background:#111827"></span>Đen chuẩn in ấn
+                </button>
+                <button type="button" class="presetChip" data-fg="#7A0D1C" onclick="setQrColor('#7A0D1C')">
+                  <span class="swatchDot" style="background:#7A0D1C"></span>Đỏ đô Đảng ủy
+                </button>
+                <button type="button" class="presetChip" data-fg="#1E293B" onclick="setQrColor('#1E293B')">
+                  <span class="swatchDot" style="background:#1E293B"></span>Xanh Navy hành chính
+                </button>
+                <label class="presetChip" style="cursor:pointer;">
+                  <input type="color" id="customFgPicker" value="#111827" style="width:18px;height:18px;border:0;padding:0;background:none;cursor:pointer;" oninput="setQrColor(this.value, true)">
+                  <span>Tùy chọn màu</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Kiểu bố cục xuất ảnh</label>
+              <div class="chipRow" id="frameStyleGroup">
+                <button type="button" class="presetChip active" data-frame="card" onclick="setFrameMode('card')">🪪 Khung thẻ Hội nghị / Để bàn</button>
+                <button type="button" class="presetChip" data-frame="minimal" onclick="setFrameMode('minimal')">⬜ Chỉ riêng mã QR gọn (chèn góc Giấy mời)</button>
+              </div>
+            </div>
+
+            <div id="cardLabelsBox">
+              <div class="divider"></div>
+              <div class="subtitle">3. TIÊU ĐỀ TRÊN KHUNG THẺ HỘI NGHỊ</div>
+              <div class="field">
+                <label for="cardHeader">Dòng tên cơ quan phía trên</label>
+                <input type="text" id="cardHeader" value="ĐẢNG UỶ XÃ LỆ NINH · VĂN PHÒNG" oninput="renderAll()">
+              </div>
+              <div class="field">
+                <label for="cardTitle">Tiêu đề chính của mã QR</label>
+                <input type="text" id="cardTitle" value="TÀI LIỆU HỘI NGHỊ" placeholder="VD: TÀI LIỆU HỘI NGHỊ BAN THƯỜNG VỤ" oninput="renderAll()">
+              </div>
+              <div class="field" style="margin-bottom:4px;">
+                <label for="cardFooter">Dòng hướng dẫn quét mã dưới chân thẻ</label>
+                <input type="text" id="cardFooter" value="Quét mã bằng Camera hoặc Zalo để truy cập" oninput="renderAll()">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CỘT PHẢI: BẢN XEM TRƯỚC TRỰC TIẾP & XUẤT TỆP -->
+        <section class="panel">
+          <div class="panelTop">
+            <div class="panelTitle"><span class="panelIcon">◫</span> Bản xem trước &amp; Xuất tệp in ấn</div>
+            <span class="count" id="qrStatusTag">SẴN SÀNG XUẤT FILE</span>
+          </div>
+          <div class="previewArea">
+            <div class="previewTopBar">
+              <div class="previewBadges">
+                <span class="techPill" id="metaVersion">Ma trận: v—</span>
+                <span class="techPill" id="metaEcc">Sửa lỗi: H (30%)</span>
+                <span class="techPill" id="metaRes">Kích thước xuất: 1200 px</span>
+              </div>
+            </div>
+
+            <!-- Chế độ 1 mã chính -->
+            <div class="stageCard" id="singleStage">
+              <canvas id="qrCanvas" width="1200" height="1480"></canvas>
+            </div>
+
+            <!-- Chế độ hàng loạt -->
+            <div class="stageCard hidden" id="batchStage" style="justify-content:flex-start;">
+              <div id="batchContainer" class="batchGrid"></div>
+            </div>
+
+            <div class="actionBar" id="singleActions">
+              <button class="btn gold" type="button" onclick="downloadPng()">↓ &nbsp; Tải ảnh PNG</button>
+              <button class="btn light" type="button" onclick="copyQrToClipboard()">📋 &nbsp; Sao chép ảnh (Ctrl+V vào Word)</button>
+              <button class="btn" type="button" onclick="downloadSvg()">↓ &nbsp; Tải Vector SVG</button>
+              <button class="btn crimson" type="button" onclick="printQrSheet()">🖨 &nbsp; In thẻ A4</button>
+            </div>
+
+            <div class="actionBar hidden" id="batchActions">
+              <button class="btn gold" type="button" onclick="downloadAllBatchPng()">↓ &nbsp; Tải toàn bộ ảnh PNG</button>
+              <button class="btn crimson" type="button" onclick="printBatchSheet()">🖨 &nbsp; In toàn bộ trên khổ A4</button>
+            </div>
+
+            <div class="exportOptsBar">
+              <label>
+                Độ phân giải ảnh PNG:
+                <select id="exportSizeSelect" onchange="renderAll()">
+                  <option value="600">600 px (Gọn nhẹ · Chèn góc Giấy mời Word)</option>
+                  <option value="1200" selected>1200 px (Sắc nét · Trình chiếu &amp; Thẻ để bàn)</option>
+                  <option value="2000">2000 px (Siêu nét · In phông / Standee hội trường)</option>
+                </select>
+              </label>
+              <label>
+                Dàn trang khi in A4:
+                <select id="printLayoutSelect">
+                  <option value="1">1 thẻ lớn giữa trang A4 (Dán cửa / Bục phát biểu)</option>
+                  <option value="2" selected>2 thẻ ngang trên 1 trang A4 (Để bàn đại biểu)</option>
+                  <option value="4">4 thẻ gọn trên 1 trang A4 (Phát phiếu tài liệu)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="printSheet" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/qr-encoder.js"></script>
+  <script>
+    var state = {
+      mode: 'url',
+      logoMode: 'vpdu',
+      fgColor: '#111827',
+      bgColor: '#FFFFFF',
+      frameMode: 'card',
+      vpduLogoImg: null,
+      customLogoImg: null,
+      batchCanvases: []
+    };
+
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(function() { el.classList.remove('show'); }, 2800);
+    }
+
+    // Tải sẵn logo Văn phòng Đảng ủy từ tài nguyên cục bộ cùng tên miền
+    (function preloadVpduLogo() {
+      var img = new Image();
+      img.onload = function() {
+        state.vpduLogoImg = img;
+        renderAll();
+      };
+      img.onerror = function() {
+        renderAll();
+      };
+      img.src = './assets/logo.png';
+    })();
+
+    function switchMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll('.modeBtn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+      });
+      ['url', 'text', 'wifi', 'vcard', 'batch'].forEach(function(m) {
+        var pane = document.getElementById('pane-' + m);
+        if (pane) pane.classList.toggle('hidden', m !== mode);
+      });
+      var isBatch = mode === 'batch';
+      document.getElementById('singleStage').classList.toggle('hidden', isBatch);
+      document.getElementById('singleActions').classList.toggle('hidden', isBatch);
+      document.getElementById('batchStage').classList.toggle('hidden', !isBatch);
+      document.getElementById('batchActions').classList.toggle('hidden', !isBatch);
+
+      // Gợi ý tiêu đề thẻ phù hợp ngữ cảnh
+      var titleInp = document.getElementById('cardTitle');
+      if (titleInp && !isBatch) {
+        var defaults = {
+          url: 'TÀI LIỆU HỘI NGHỊ',
+          text: 'THÔNG TIN HƯỚNG DẪN ĐẠI BIỂU',
+          wifi: 'WI-FI PHÒNG HỌP ĐẢNG UỶ',
+          vcard: 'THÔNG TIN ĐẦU MỐI LIÊN HỆ'
+        };
+        var prevVals = Object.keys(defaults).map(function(k) { return defaults[k]; });
+        if (!titleInp.value.trim() || prevVals.indexOf(titleInp.value.trim()) !== -1) {
+          titleInp.value = defaults[mode] || 'TÀI LIỆU HỘI NGHỊ';
+        }
+      }
+      renderAll();
+    }
+
+    function setLogoMode(lMode) {
+      state.logoMode = lMode;
+      document.querySelectorAll('#logoModeGroup .presetChip').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-logo') === lMode);
+      });
+      renderAll();
+    }
+
+    function triggerCustomLogo() {
+      document.getElementById('customLogoFile').click();
+    }
+
+    function handleCustomLogoUpload(ev) {
+      var file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          state.customLogoImg = img;
+          setLogoMode('custom');
+          showToast('Đã chèn logo tải lên từ máy!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setQrColor(hex, fromPicker) {
+      state.fgColor = hex;
+      if (!fromPicker) {
+        document.getElementById('customFgPicker').value = hex;
+      }
+      document.querySelectorAll('#colorPresetGroup .presetChip[data-fg]').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-fg').toLowerCase() === hex.toLowerCase());
+      });
+      renderAll();
+    }
+
+    function setFrameMode(fMode) {
+      state.frameMode = fMode;
+      document.querySelectorAll('#frameStyleGroup .presetChip').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-frame') === fMode);
+      });
+      document.getElementById('cardLabelsBox').classList.toggle('hidden', fMode !== 'card');
+      renderAll();
+    }
+
+    function escapeWifiField(str) {
+      return String(str || '').replace(/([\\;,:"])/g, '\\$1');
+    }
+
+    function buildPayloadFromInputs() {
+      if (state.mode === 'url') {
+        var u = document.getElementById('inpUrl').value.trim();
+        var isGoogleDocDrive = /drive\.google\.com|docs\.google\.com/i.test(u);
+        document.getElementById('driveShareNotice').classList.toggle('hidden', !isGoogleDocDrive);
+        return u || 'https://vpdu-leninh.github.io/';
+      }
+      if (state.mode === 'text') {
+        var t = document.getElementById('inpText').value;
+        document.getElementById('txtByteCount').textContent = t.length + ' ký tự';
+        return t.trim() || 'Văn phòng Đảng ủy xã Lệ Ninh';
+      }
+      if (state.mode === 'wifi') {
+        var ssid = document.getElementById('wifiSsid').value.trim() || 'VP_DANGUY_LENINH';
+        var auth = document.getElementById('wifiAuth').value;
+        var passWrap = document.getElementById('wifiPassWrap');
+        passWrap.classList.toggle('hidden', auth === 'nopass');
+        var pass = auth === 'nopass' ? '' : document.getElementById('wifiPass').value;
+        return 'WIFI:T:' + auth + ';S:' + escapeWifiField(ssid) + (auth !== 'nopass' ? (';P:' + escapeWifiField(pass)) : '') + ';;';
+      }
+      if (state.mode === 'vcard') {
+        var name = document.getElementById('vcName').value.trim() || 'Văn phòng Đảng ủy';
+        var role = document.getElementById('vcRole').value.trim();
+        var phone = document.getElementById('vcPhone').value.trim();
+        var email = document.getElementById('vcEmail').value.trim();
+        var org = document.getElementById('vcOrg').value.trim() || 'Văn phòng Đảng ủy xã Lệ Ninh';
+        var lines = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'FN:' + name,
+          'N:' + name + ';;;;',
+          'ORG:' + org
+        ];
+        if (role) lines.push('TITLE:' + role);
+        if (phone) lines.push('TEL;TYPE=CELL,VOICE:' + phone);
+        if (email) lines.push('EMAIL;TYPE=WORK,INTERNET:' + email);
+        lines.push('END:VCARD');
+        return lines.join('\n');
+      }
+      return 'https://vpdu-leninh.github.io/';
+    }
+
+    function getActiveLogoImage() {
+      if (state.logoMode === 'vpdu') return state.vpduLogoImg;
+      if (state.logoMode === 'custom') return state.customLogoImg;
+      return null;
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      var words = String(text || '').trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return [];
+      var lines = [];
+      var cur = words[0];
+      for (var i = 1; i < words.length; i++) {
+        var test = cur + ' ' + words[i];
+        if (ctx.measureText(test).width <= maxWidth) {
+          cur = test;
+        } else {
+          lines.push(cur);
+          cur = words[i];
+        }
+      }
+      lines.push(cur);
+      return lines.slice(0, 3);
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      var rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function renderQrToCanvas(canvas, payload, opts) {
+      var o = opts || {};
+      var baseWidth = Number(o.width) || 1200;
+      var logoImg = getActiveLogoImage();
+      var eccLevel = logoImg ? 'H' : 'M';
+      var encoded = window.LeNinhQR.encodeMatrix(payload, { eccLevel: eccLevel });
+      var matrix = encoded.matrix;
+      var n = encoded.moduleCount;
+      var quietModules = 4;
+      var totalModules = n + quietModules * 2;
+      var ctx = canvas.getContext('2d');
+
+      if (o.frameMode === 'minimal') {
+        canvas.width = baseWidth;
+        canvas.height = baseWidth;
+        ctx.fillStyle = state.bgColor;
+        ctx.fillRect(0, 0, baseWidth, baseWidth);
+
+        var modPx = baseWidth / totalModules;
+        ctx.fillStyle = state.fgColor;
+        for (var r = 0; r < n; r++) {
+          for (var c = 0; c < n; c++) {
+            if (matrix[r][c]) {
+              var rx = Math.floor((c + quietModules) * modPx);
+              var ry = Math.floor((r + quietModules) * modPx);
+              var rw = Math.ceil((c + quietModules + 1) * modPx) - rx;
+              var rh = Math.ceil((r + quietModules + 1) * modPx) - ry;
+              ctx.fillRect(rx, ry, rw, rh);
+            }
+          }
+        }
+        if (logoImg) {
+          drawCenterLogo(ctx, logoImg, baseWidth / 2, baseWidth / 2, baseWidth * 0.205);
+        }
+        return encoded;
+      }
+
+      // Chế độ Khung thẻ Hội nghị trang trọng
+      var scale = baseWidth / 1200;
+      var headerTxt = String(o.cardHeader !== undefined ? o.cardHeader : document.getElementById('cardHeader').value).trim();
+      var titleTxt = String(o.cardTitle !== undefined ? o.cardTitle : document.getElementById('cardTitle').value).trim();
+      var footerTxt = String(o.cardFooter !== undefined ? o.cardFooter : document.getElementById('cardFooter').value).trim();
+
+      ctx.font = '800 ' + Math.round(44 * scale) + 'px Inter, "Segoe UI", Arial, sans-serif';
+      var titleLines = wrapCanvasText(ctx, titleTxt.toUpperCase(), 1020 * scale);
+      var extraTitleH = Math.max(0, titleLines.length - 1) * Math.round(52 * scale);
+      var cardHeight = Math.round(1470 * scale) + extraTitleH;
+
+      canvas.width = baseWidth;
+      canvas.height = cardHeight;
+
+      // Nền thẻ trắng kem trang trọng + khung viền kép đỏ đô & vàng kim
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, baseWidth, cardHeight);
+
+      var outerPad = Math.round(26 * scale);
+      drawRoundedRect(ctx, outerPad, outerPad, baseWidth - outerPad * 2, cardHeight - outerPad * 2, Math.round(28 * scale));
+      ctx.lineWidth = Math.max(2, Math.round(4 * scale));
+      ctx.strokeStyle = '#8B1B2E';
+      ctx.stroke();
+
+      var innerPad = Math.round(38 * scale);
+      drawRoundedRect(ctx, innerPad, innerPad, baseWidth - innerPad * 2, cardHeight - innerPad * 2, Math.round(20 * scale));
+      ctx.lineWidth = Math.max(1, Math.round(1.6 * scale));
+      ctx.strokeStyle = '#D9B372';
+      ctx.stroke();
+
+      var cursorY = Math.round(108 * scale);
+      if (headerTxt) {
+        ctx.fillStyle = '#8B1B2E';
+        ctx.font = '700 ' + Math.round(26 * scale) + 'px Inter, "Segoe UI", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(headerTxt.toUpperCase(), baseWidth / 2, cursorY);
+        cursorY += Math.round(24 * scale);
+
+        // Đường kẻ trang trí chuẩn hành chính
+        ctx.beginPath();
+        ctx.moveTo(baseWidth / 2 - Math.round(110 * scale), cursorY);
+        ctx.lineTo(baseWidth / 2 + Math.round(110 * scale), cursorY);
+        ctx.lineWidth = Math.max(1.5, Math.round(2.5 * scale));
+        ctx.strokeStyle = '#C99B49';
+        ctx.stroke();
+        cursorY += Math.round(58 * scale);
+      } else {
+        cursorY += Math.round(24 * scale);
+      }
+
+      if (titleLines.length > 0) {
+        ctx.fillStyle = '#1E1418';
+        ctx.font = '800 ' + Math.round(44 * scale) + 'px Inter, "Segoe UI", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        for (var tl = 0; tl < titleLines.length; tl++) {
+          ctx.fillText(titleLines[tl], baseWidth / 2, cursorY);
+          cursorY += Math.round(52 * scale);
+        }
+        cursorY += Math.round(14 * scale);
+      }
+
+      // Khung chứa QR chính giữa
+      var qrBoxSize = Math.round(920 * scale);
+      var qrBoxX = Math.round((baseWidth - qrBoxSize) / 2);
+      var qrBoxY = cursorY;
+
+      drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, Math.round(22 * scale));
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, Math.round(2 * scale));
+      ctx.strokeStyle = '#EFE3DC';
+      ctx.stroke();
+
+      var qrModPx = qrBoxSize / totalModules;
+      ctx.fillStyle = state.fgColor;
+      for (var i = 0; i < n; i++) {
+        for (var j = 0; j < n; j++) {
+          if (matrix[i][j]) {
+            var qx = Math.floor(qrBoxX + (j + quietModules) * qrModPx);
+            var qy = Math.floor(qrBoxY + (i + quietModules) * qrModPx);
+            var qw = Math.ceil(qrBoxX + (j + quietModules + 1) * qrModPx) - qx;
+            var qh = Math.ceil(qrBoxY + (i + quietModules + 1) * qrModPx) - qy;
+            ctx.fillRect(qx, qy, qw, qh);
+          }
+        }
+      }
+
+      if (logoImg) {
+        drawCenterLogo(ctx, logoImg, qrBoxX + qrBoxSize / 2, qrBoxY + qrBoxSize / 2, qrBoxSize * 0.205);
+      }
+
+      // Chân thẻ hướng dẫn quét
+      if (footerTxt) {
+        var footY = qrBoxY + qrBoxSize + Math.round(66 * scale);
+        ctx.fillStyle = '#5B454B';
+        ctx.font = '600 ' + Math.round(27 * scale) + 'px Inter, "Segoe UI", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(footerTxt, baseWidth / 2, footY);
+      }
+
+      return encoded;
+    }
+
+    function drawCenterLogo(ctx, img, cx, cy, diameter) {
+      var r = diameter / 2;
+      var pad = diameter * 0.11;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + pad, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = 'rgba(0,0,0,0.14)';
+      ctx.shadowBlur = pad * 0.8;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + pad * 0.35, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(1.5, diameter * 0.02);
+      ctx.strokeStyle = '#E8D0A9';
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(img, cx - r, cy - r, diameter, diameter);
+      ctx.restore();
+    }
+
+    function renderBatchList() {
+      var raw = document.getElementById('inpBatch').value;
+      var lines = String(raw || '').split(/\r?\n/).map(function(l) { return l.trim(); }).filter(Boolean);
+      var container = document.getElementById('batchContainer');
+      container.innerHTML = '';
+      state.batchCanvases = [];
+
+      var targetWidth = Number(document.getElementById('exportSizeSelect').value) || 1200;
+      lines.forEach(function(line, idx) {
+        var parts = line.split('|');
+        var title = parts.length > 1 ? parts[0].trim() : ('Mã QR #' + (idx + 1));
+        var content = parts.length > 1 ? parts.slice(1).join('|').trim() : parts[0].trim();
+        if (!content) return;
+
+        var wrap = document.createElement('div');
+        wrap.className = 'batchItem';
+        var cv = document.createElement('canvas');
+        try {
+          renderQrToCanvas(cv, content, {
+            width: targetWidth,
+            frameMode: state.frameMode,
+            cardTitle: title
+          });
+          var lbl = document.createElement('div');
+          lbl.className = 'batchItemTitle';
+          lbl.textContent = (idx + 1) + '. ' + title;
+
+          var dlBtn = document.createElement('button');
+          dlBtn.type = 'button';
+          dlBtn.className = 'presetChip';
+          dlBtn.textContent = '↓ Tải PNG';
+          dlBtn.onclick = function() {
+            triggerCanvasDownload(cv, sanitizeFileName(title) + '.png');
+          };
+
+          wrap.appendChild(cv);
+          wrap.appendChild(lbl);
+          wrap.appendChild(dlBtn);
+          container.appendChild(wrap);
+          state.batchCanvases.push({ title: title, canvas: cv });
+        } catch (err) {
+          var errDiv = document.createElement('div');
+          errDiv.className = 'warnBox';
+          errDiv.textContent = 'Dòng ' + (idx + 1) + ' quá dài hoặc không hợp lệ.';
+          container.appendChild(errDiv);
+        }
+      });
+
+      document.getElementById('metaVersion').textContent = 'Số lượng: ' + state.batchCanvases.length + ' mã';
+      document.getElementById('metaEcc').textContent = 'Sửa lỗi: ' + (getActiveLogoImage() ? 'H (30%)' : 'M (15%)');
+      document.getElementById('metaRes').textContent = 'Kích thước: ' + targetWidth + ' px';
+    }
+
+    function renderAll() {
+      var targetWidth = Number(document.getElementById('exportSizeSelect').value) || 1200;
+      if (state.mode === 'batch') {
+        renderBatchList();
+        return;
+      }
+      var payload = buildPayloadFromInputs();
+      var canvas = document.getElementById('qrCanvas');
+      try {
+        var info = renderQrToCanvas(canvas, payload, {
+          width: targetWidth,
+          frameMode: state.frameMode
+        });
+        document.getElementById('metaVersion').textContent = 'Ma trận: v' + info.version + ' (' + info.moduleCount + '×' + info.moduleCount + ')';
+        document.getElementById('metaEcc').textContent = 'Sửa lỗi: ' + info.eccLevel + (info.eccLevel === 'H' ? ' (30%)' : ' (15%)');
+        document.getElementById('metaRes').textContent = 'Kích thước xuất: ' + canvas.width + '×' + canvas.height + ' px';
+        document.getElementById('qrStatusTag').textContent = 'SẴN SÀNG XUẤT FILE';
+      } catch (e) {
+        document.getElementById('qrStatusTag').textContent = 'NỘI DUNG QUÁ DÀI';
+        showToast('Nội dung vượt quá dung lượng tối đa của 1 mã QR. Vui lòng rút gọn hoặc dùng đường dẫn.');
+      }
+    }
+
+    function sanitizeFileName(str) {
+      var clean = String(str || 'ma-qr-vpdu-le-ninh')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .replace(/[^a-zA-Z0-9_-]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .toLowerCase();
+      return clean || 'ma-qr-vpdu-le-ninh';
+    }
+
+    function triggerCanvasDownload(canvas, fileName) {
+      var link = document.createElement('a');
+      link.download = fileName;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function downloadPng() {
+      if (state.mode === 'batch') {
+        downloadAllBatchPng();
+        return;
+      }
+      var canvas = document.getElementById('qrCanvas');
+      var title = state.frameMode === 'card'
+        ? document.getElementById('cardTitle').value
+        : ('qr-' + state.mode);
+      var fname = sanitizeFileName(title) + '.png';
+      triggerCanvasDownload(canvas, fname);
+      showToast('Đã tải ảnh PNG (' + canvas.width + '×' + canvas.height + ' px)!');
+    }
+
+    function downloadAllBatchPng() {
+      if (!state.batchCanvases.length) {
+        showToast('Chưa có dòng dữ liệu hợp lệ để tải.');
+        return;
+      }
+      state.batchCanvases.forEach(function(item, idx) {
+        setTimeout(function() {
+          triggerCanvasDownload(item.canvas, (idx + 1) + '-' + sanitizeFileName(item.title) + '.png');
+        }, idx * 180);
+      });
+      showToast('Đang tải ' + state.batchCanvases.length + ' ảnh mã QR...');
+    }
+
+    function copyQrToClipboard() {
+      var targetCanvas = state.mode === 'batch'
+        ? (state.batchCanvases[0] && state.batchCanvases[0].canvas)
+        : document.getElementById('qrCanvas');
+      if (!targetCanvas) return;
+
+      if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+        showToast('Trình duyệt này không hỗ trợ chép ảnh trực tiếp. Đồng chí hãy bấm "Tải ảnh PNG".');
+        return;
+      }
+      targetCanvas.toBlob(function(blob) {
+        if (!blob) return;
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+          .then(function() {
+            showToast('Đã chép ảnh mã QR! Mở Word / Giấy mời / Zalo và bấm Ctrl+V để dán ngay.');
+          })
+          .catch(function() {
+            showToast('Không thể truy cập Clipboard. Đồng chí vui lòng bấm "Tải ảnh PNG".');
+          });
+      }, 'image/png');
+    }
+
+    function downloadSvg() {
+      var payload = buildPayloadFromInputs();
+      var logoImg = getActiveLogoImage();
+      var ecc = logoImg ? 'H' : 'M';
+      var encoded = window.LeNinhQR.encodeMatrix(payload, { eccLevel: ecc });
+      var matrix = encoded.matrix;
+      var n = encoded.moduleCount;
+      var quiet = 4;
+      var total = n + quiet * 2;
+      var size = 1000;
+      var mod = size / total;
+
+      var paths = [];
+      for (var r = 0; r < n; r++) {
+        for (var c = 0; c < n; c++) {
+          if (matrix[r][c]) {
+            var x = ((c + quiet) * mod).toFixed(2);
+            var y = ((r + quiet) * mod).toFixed(2);
+            var w = mod.toFixed(2);
+            paths.push('M' + x + ',' + y + 'h' + w + 'v' + w + 'h-' + w + 'z');
+          }
+        }
+      }
+
+      var logoSvg = '';
+      if (logoImg) {
+        try {
+          var tmp = document.createElement('canvas');
+          tmp.width = 240;
+          tmp.height = 240;
+          var tctx = tmp.getContext('2d');
+          drawCenterLogo(tctx, logoImg, 120, 120, 200);
+          var dataUri = tmp.toDataURL('image/png');
+          logoSvg = '<image x="380" y="380" width="240" height="240" href="' + dataUri + '" />';
+        } catch (e) {}
+      }
+
+      var svg = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '">\n' +
+        '  <rect width="100%" height="100%" fill="' + state.bgColor + '"/>\n' +
+        '  <path d="' + paths.join('') + '" fill="' + state.fgColor + '" shape-rendering="crispEdges"/>\n' +
+        (logoSvg ? ('  ' + logoSvg + '\n') : '') +
+        '</svg>';
+
+      var blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.download = sanitizeFileName(document.getElementById('cardTitle').value || 'ma-qr') + '.svg';
+      a.href = url;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      showToast('Đã tải tệp Vector SVG sắc nét!');
+    }
+
+    function printQrSheet() {
+      var layout = document.getElementById('printLayoutSelect').value || '2';
+      var count = Number(layout) || 1;
+      var sheet = document.getElementById('printSheet');
+      sheet.className = 'print-layout-' + count;
+      sheet.innerHTML = '';
+      var dataUrl = document.getElementById('qrCanvas').toDataURL('image/png');
+      for (var i = 0; i < count; i++) {
+        var img = document.createElement('img');
+        img.src = dataUrl;
+        img.alt = 'Thẻ mã QR in A4';
+        sheet.appendChild(img);
+      }
+      setTimeout(function() { window.print(); }, 80);
+    }
+
+    function printBatchSheet() {
+      if (!state.batchCanvases.length) {
+        showToast('Chưa có mã QR nào để in.');
+        return;
+      }
+      var layout = document.getElementById('printLayoutSelect').value || '2';
+      var sheet = document.getElementById('printSheet');
+      sheet.className = 'print-layout-' + (layout === '1' ? '1' : layout);
+      sheet.innerHTML = '';
+      state.batchCanvases.forEach(function(it) {
+        var img = document.createElement('img');
+        img.src = it.canvas.toDataURL('image/png');
+        img.alt = it.title;
+        sheet.appendChild(img);
+      });
+      setTimeout(function() { window.print(); }, 80);
+    }
+
+    function resetDefaults() {
+      document.getElementById('inpUrl').value = 'https://vpdu-leninh.github.io/';
+      document.getElementById('cardHeader').value = 'ĐẢNG UỶ XÃ LỆ NINH · VĂN PHÒNG';
+      document.getElementById('cardTitle').value = 'TÀI LIỆU HỘI NGHỊ';
+      document.getElementById('cardFooter').value = 'Quét mã bằng Camera hoặc Zalo để truy cập';
+      setLogoMode('vpdu');
+      setQrColor('#111827');
+      setFrameMode('card');
+      switchMode('url');
+      showToast('Đã đặt lại cấu hình mặc định!');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
