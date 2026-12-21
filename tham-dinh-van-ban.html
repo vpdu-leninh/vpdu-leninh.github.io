@@ -1279,6 +1279,11 @@
       while (cur && cur.nodeType === 1) { if (xLocal(cur) === ln) return true; cur = cur.parentNode; }
       return false;
     }
+    function xAncNode(node, ln) {
+      var cur = node ? node.parentNode : null;
+      while (cur && cur.nodeType === 1) { if (xLocal(cur) === ln) return cur; cur = cur.parentNode; }
+      return null;
+    }
     function xGetW(el, attr) {
       if (!el) return null;
       if (el.hasAttribute('w:' + attr)) return el.getAttribute('w:' + attr);
@@ -1701,10 +1706,12 @@
         }
       }
 
+      var foundSoP = null;
       for (var ni = 0; ni < Math.min(pInfos.length, 16); ni++) {
         var np = pInfos[ni], nr = np.text.trim();
         var ms = nr.match(/^Số(\s*)(:?)\s*(\d+|\.{2,}|…+)?\s*([-\/])\s*([A-Za-zĐđ]+)\s*([-\/])\s*([A-Za-zĐđ0-9]+)$/i);
         if (ms) {
+          foundSoP = np;
           var rawNumPart = ms[3] || '';
           var pad = /^\d+$/.test(rawNumPart) && Number(rawNumPart) > 0 && Number(rawNumPart) < 10 && rawNumPart.length === 1 ? ('0' + Number(rawNumPart)) : rawNumPart;
           var sufs = (unitMeta.acceptedSuffixes || [unitMeta.codeSuffix]).map(function(s) { return s.toUpperCase(); });
@@ -1727,10 +1734,12 @@
         }
       }
 
+      var foundDateP = null;
       for (var di = 0; di < Math.min(pInfos.length, 18); di++) {
         var dp2 = pInfos[di], dr = dp2.text.trim();
         var md = dr.match(/^([^,\n]{2,40}),\s*ngày(\s+)(\d{1,2}|\.{2,}|…+)?\s*tháng(\s+)(\d{1,2}|\.{2,}|…+)?\s*năm\s+(\d{4})$/i);
         if (md) {
+          foundDateP = dp2;
           var dToken = md[3] || '';
           var mToken = md[5] || '';
           var df = /^\d+$/.test(dToken) ? (Number(dToken) < 10 ? ('0' + Number(dToken)) : String(Number(dToken))) : dToken;
@@ -1751,6 +1760,44 @@
             });
           }
           break;
+        }
+      }
+
+      // Kiểm tra quy tắc: Địa điểm, ngày tháng năm luôn nằm cùng hàng ngang với Số, ký hiệu văn bản
+      if (foundSoP && foundDateP && foundSoP.inTable && foundDateP.inTable) {
+        var soTr = xAncNode(foundSoP.node, 'tr');
+        var dtTr = xAncNode(foundDateP.node, 'tr');
+        var soTc = xAncNode(foundSoP.node, 'tc');
+        var dtTc = xAncNode(foundDateP.node, 'tc');
+        if (soTr && dtTr && soTr !== dtTr) {
+          var tblNode = xAncNode(soTr, 'tbl');
+          var tblRows = tblNode ? xChildren(tblNode, 'tr') : [];
+          if (tblRows.indexOf(soTr) !== tblRows.indexOf(dtTr)) {
+            pushIssue({
+              code: 'HD05-CAN-HANG-SO-NGAY-THANG', autoFix: false,
+              location: 'Khung đầu trang (Bảng tiêu đề)',
+              title: 'Địa điểm, ngày tháng năm phải nằm cùng hàng ngang với Số, ký hiệu văn bản',
+              beforeDisplay: 'Số văn bản và Địa danh, ngày tháng đang nằm ở 2 hàng bảng khác nhau',
+              afterDisplay: 'Đặt Địa danh, ngày tháng năm cùng hàng ngang với Số, ký hiệu văn bản',
+              ruleRef: 'Phụ lục 1 và Phụ lục 2 Hướng dẫn số 05-HD/VPTW: Địa danh, ngày tháng năm ngang hàng với Số và ký hiệu.'
+            });
+          }
+        } else if (soTc && dtTc && soTc !== dtTc) {
+          var leftPs = xChildren(soTc, 'p');
+          var rightPs = xChildren(dtTc, 'p');
+          var soPosInCell = leftPs.indexOf(foundSoP.node);
+          var dtPosInCell = rightPs.indexOf(foundDateP.node);
+          if (soPosInCell >= 0 && dtPosInCell >= 0 && soPosInCell !== dtPosInCell) {
+            pushIssue({
+              code: 'HD05-CAN-HANG-SO-NGAY-THANG', autoFix: true,
+              fixAction: { kind: 'ALIGN_DATE_WITH_DOC_NUMBER', soPIndex: foundSoP.index, datePIndex: foundDateP.index, targetPos: soPosInCell, currentPos: dtPosInCell },
+              location: 'Khung đầu trang (Ô phải tiêu đề)',
+              title: 'Địa điểm, ngày tháng năm chưa nằm cùng hàng ngang với Số, ký hiệu văn bản',
+              beforeDisplay: 'Địa danh, ngày tháng ở dòng thứ ' + (dtPosInCell + 1) + ' (lệch so với dòng Số văn bản ở dòng thứ ' + (soPosInCell + 1) + ')',
+              afterDisplay: 'Căn chỉnh đồng bộ Địa danh, ngày tháng ngang hàng với Số, ký hiệu văn bản (dòng thứ ' + (soPosInCell + 1) + ')',
+              ruleRef: 'Phụ lục 1 và Phụ lục 2 Hướng dẫn số 05-HD/VPTW: Địa danh, ngày tháng năm luôn đặt cùng hàng ngang với Số, ký hiệu văn bản.'
+            });
+          }
         }
       }
 
@@ -2061,6 +2108,32 @@
           replacePText(xmlDoc, allP[act.pIndex], txt, act.rPatch || null, act.pPatch || null);
           if (act.insertSeparatorAfter) pendSep.push({ pNode: allP[act.pIndex], sep: act.insertSeparatorAfter });
           cnt++;
+        } else if (act.kind === 'ALIGN_DATE_WITH_DOC_NUMBER' && allP[act.datePIndex]) {
+          var dtPNode = allP[act.datePIndex];
+          var dtCell = xAncNode(dtPNode, 'tc');
+          if (dtCell) {
+            var curPs = xChildren(dtCell, 'p');
+            var curIdx = curPs.indexOf(dtPNode);
+            var diffLines = act.targetPos - curIdx;
+            if (diffLines > 0) {
+              for (var spI = 0; spI < diffLines; spI++) {
+                var blankP = xCreateW(xmlDoc, 'p');
+                applyPPatch(xmlDoc, blankP, { jc: 'center', firstLineTwips: 0, beforeTwips: 0, afterTwips: 0 }, null);
+                var blankR = xCreateW(xmlDoc, 'r');
+                applyRunPatch(xmlDoc, blankR, { fontFamily: 'Times New Roman', szHalfPt: 28 });
+                blankP.appendChild(blankR);
+                dtCell.insertBefore(blankP, dtPNode);
+              }
+              cnt++;
+            } else if (diffLines < 0) {
+              var toRemove = [];
+              for (var rmI = curIdx - 1; rmI >= 0 && toRemove.length < Math.abs(diffLines); rmI--) {
+                if (!getPText(curPs[rmI]).trim()) toRemove.push(curPs[rmI]);
+              }
+              toRemove.forEach(function(rp) { dtCell.removeChild(rp); });
+              if (toRemove.length) cnt++;
+            }
+          }
         }
       });
       pendSep.forEach(function(it) { insertSepAfterP(xmlDoc, it.pNode, it.sep, 28, it.sep === '-----'); });
@@ -2200,6 +2273,10 @@
         }
       });
 
+      var alignDateIssue = (state.issues || []).filter(function(i) {
+        return i.autoFix && i.selected && i.fixAction && i.fixAction.kind === 'ALIGN_DATE_WITH_DOC_NUMBER';
+      })[0] || null;
+
       function renderOneParagraph(pNode) {
         var idx = pIndexMap.get(pNode);
         var origText = getPText(pNode);
@@ -2209,10 +2286,20 @@
         var activeFixes = pIssues.filter(function(i) { return i.autoFix && i.selected; });
         var manualItems = pIssues.filter(function(i) { return !i.autoFix; });
 
-        if (!trimmed && !pIssues.length) return '<div class="a4Para" style="height:8px;"></div>';
+        var alignSpacerHtml = '';
+        if (alignDateIssue && idx === alignDateIssue.fixAction.datePIndex) {
+          var gap = alignDateIssue.fixAction.targetPos - alignDateIssue.fixAction.currentPos;
+          if (gap > 0) {
+            for (var gi = 0; gi < gap; gi++) {
+              alignSpacerHtml += '<div class="a4Para" style="height:20px;">' + (showBothWrongAndFix ? '<span class="a4Tag is-fix">+ CĂN NGANG SỐ</span>' : '') + '</div>';
+            }
+          }
+        }
+
+        if (!trimmed && !pIssues.length) return alignSpacerHtml + '<div class="a4Para" style="height:8px;"></div>';
 
         if (!activeFixes.length && !manualItems.length) {
-          return '<div class="a4Para" style="' + buildVisualParagraphStyleCss(fmt, null) + '">' + esc(origText) + '</div>';
+          return alignSpacerHtml + '<div class="a4Para" style="' + buildVisualParagraphStyleCss(fmt, null) + '">' + esc(origText) + '</div>';
         }
 
         // Tính nội dung & định dạng sau khi sửa
@@ -2253,7 +2340,7 @@
             '<span class="a4Tag is-man">KIỂM TRA TAY</span>' + esc(origText) +
           '</div>';
         }
-        return out;
+        return alignSpacerHtml + out;
       }
 
       var body = xDesc(xmlDoc, 'body')[0];
