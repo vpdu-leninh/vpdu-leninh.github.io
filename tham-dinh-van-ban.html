@@ -1755,6 +1755,7 @@
       }
 
       var titleIdx = -1;
+      var bodyStartIdx = 3;
       if (typeMeta.hasDocTypeHeading) {
         var expT = typeMeta.label.toUpperCase(), expTN = stripVn(expT);
         for (var ti = 0; ti < Math.min(pInfos.length, 22); ti++) {
@@ -1763,31 +1764,62 @@
           var tc = tp.text.trim();
           if (stripVn(tc).toUpperCase() === expTN) {
             titleIdx = ti;
-            if (tc !== expT || !tp.fmt.bold || tp.fmt.italic || tp.fmt.szHalfPt < 30 || tp.fmt.szHalfPt > 32 || tp.fmt.jc !== 'center') {
+            bodyStartIdx = ti + 1;
+            if (tc !== expT || !tp.fmt.bold || tp.fmt.italic || (tp.fmt.szHalfPt > 0 && (tp.fmt.szHalfPt < 30 || tp.fmt.szHalfPt > 32)) || tp.fmt.jc !== 'center') {
               pushIssue({
                 code: 'HD05-TEN-LOAI-VB', autoFix: true,
                 fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: tp.index, newText: expT, rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 30, bold: true, italic: false }, pPatch: { jc: 'center', firstLineTwips: 0 } },
                 proposedAfterText: expT, location: 'Đoạn #' + (tp.index + 1) + ' (Tên loại văn bản)',
                 title: 'Tên loại văn bản "' + expT + '" phải IN HOA 15–16pt đứng đậm, căn giữa',
-                beforeDisplay: '"' + tc + '"', afterDisplay: '"' + expT + '" (15pt, IN HOA, đậm, căn giữa)',
+                beforeDisplay: '"' + tc + '"' + describeFmtFlags(tp.fmt), afterDisplay: '"' + expT + '" (15pt, IN HOA, đậm, căn giữa)',
                 ruleRef: 'Mục I.5.2 và Phụ lục 2 Mục 5a Hướng dẫn số 05-HD/VPTW.'
               });
             }
-            var ap = pInfos[ti + 1];
-            if (ap && !ap.inTable && ap.text.trim() && !/^[-–—*]+$/.test(ap.text.trim())) {
-              var afterAp = pInfos[ti + 2] ? pInfos[ti + 2].text.trim() : '';
-              var has5 = /^-{5}$/.test(afterAp) || ap.fmt.hasBottomBorder;
-              if (!ap.fmt.bold || ap.fmt.italic || ap.fmt.szHalfPt < 28 || ap.fmt.szHalfPt > 30 || !has5) {
+
+            // Gom toàn bộ các dòng trích yếu (hỗ trợ người soạn Enter xuống nhiều dòng cân đối trước dấu -----)
+            var dashLineIdx = -1;
+            for (var dScan = ti + 1; dScan < Math.min(pInfos.length, ti + 8); dScan++) {
+              if (pInfos[dScan].inTable) break;
+              var dTxt = pInfos[dScan].text.trim();
+              if (/^[-–—]{3,12}$/.test(dTxt)) { dashLineIdx = dScan; break; }
+              if (/^[-–]\s*Căn\s+cứ(?=\s|$|:|,)/i.test(dTxt) || /^(Kính\s+gửi|Kính\s+trình)\s*:/i.test(dTxt)) break;
+            }
+            var absParagraphs = [];
+            if (dashLineIdx !== -1) {
+              for (var ai = ti + 1; ai < dashLineIdx; ai++) {
+                if (pInfos[ai].text.trim()) absParagraphs.push(pInfos[ai]);
+              }
+              bodyStartIdx = dashLineIdx + 1;
+            } else {
+              for (var ai2 = ti + 1; ai2 < Math.min(pInfos.length, ti + 5); ai2++) {
+                var candA = pInfos[ai2];
+                if (candA.inTable) break;
+                var ctA = candA.text.trim();
+                if (!ctA) continue;
+                if (/^[-–—*]{2,12}$/.test(ctA) || /^[-–]\s*Căn\s+cứ(?=\s|$|:|,)/i.test(ctA) || /^(Kính\s+gửi|Kính\s+trình)\s*:/i.test(ctA) || /^\d+\.\s/.test(ctA)) break;
+                if (candA.fmt.firstLineTwips >= 300 || candA.fmt.jc === 'both' || ctA.length > 160) break;
+                absParagraphs.push(candA);
+                bodyStartIdx = ai2 + 1;
+                if (/[.;]$/.test(ctA)) break;
+              }
+            }
+
+            var has5 = dashLineIdx !== -1 || (absParagraphs.length > 0 && absParagraphs[absParagraphs.length - 1].fmt.hasBottomBorder);
+            absParagraphs.forEach(function(ap, aOrd) {
+              var isLastAbs = aOrd === absParagraphs.length - 1;
+              var needSep = isLastAbs && !has5;
+              var badSzA = ap.fmt.szHalfPt > 0 && (ap.fmt.szHalfPt < 28 || ap.fmt.szHalfPt > 30);
+              if (!ap.fmt.bold || ap.fmt.italic || badSzA || ap.fmt.jc !== 'center' || needSep) {
                 pushIssue({
                   code: 'HD05-TRICH-YEU-VB', autoFix: true,
-                  fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: ap.index, newText: ap.text.trim(), rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: true, italic: false }, pPatch: { jc: 'center', firstLineTwips: 0 }, insertSeparatorAfter: !has5 ? '-----' : '' },
-                  proposedAfterText: ap.text.trim(), location: 'Đoạn #' + (ap.index + 1) + ' (Trích yếu nội dung)',
-                  title: 'Trích yếu phải chữ đứng ĐẬM 14–15pt (không nghiêng) + 05 dấu gạch nối (-----) bên dưới',
-                  beforeDisplay: '"' + ap.text.trim() + '"', afterDisplay: '"' + ap.text.trim() + '" (14pt, đứng, đậm + -----)',
+                  fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: ap.index, newText: ap.text.trim(), rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: true, italic: false }, pPatch: { jc: 'center', firstLineTwips: 0 }, insertSeparatorAfter: needSep ? '-----' : '' },
+                  proposedAfterText: ap.text.trim(), location: 'Đoạn #' + (ap.index + 1) + (absParagraphs.length > 1 ? (' (Trích yếu - dòng ' + (aOrd + 1) + '/' + absParagraphs.length + ')') : ' (Trích yếu nội dung)'),
+                  title: 'Trích yếu phải chữ đứng ĐẬM 14–15pt (không nghiêng), căn giữa' + (needSep ? ' + 05 dấu gạch nối (-----) bên dưới' : ''),
+                  beforeDisplay: '"' + ap.text.trim() + '"' + describeFmtFlags(ap.fmt), afterDisplay: '"' + ap.text.trim() + '" (14pt, đứng, đậm, căn giữa' + (needSep ? ' + -----' : '') + ')',
                   ruleRef: 'Mục I.5.2 và Phụ lục 2 Mục 5b Hướng dẫn số 05-HD/VPTW.'
                 });
               }
-            }
+            });
             break;
           }
         }
@@ -1830,7 +1862,7 @@
       });
 
       var bodyIdx = [], bodyProbs = [];
-      for (var bi = (titleIdx >= 0 ? titleIdx + 2 : 3); bi < pInfos.length; bi++) {
+      for (var bi = bodyStartIdx; bi < pInfos.length; bi++) {
         var bp2 = pInfos[bi];
         if (bp2.inTable) continue;
         var bt2 = bp2.text.trim();
