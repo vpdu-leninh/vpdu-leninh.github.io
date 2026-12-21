@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thẩm định thể thức văn bản (05-HD/VPTW) · Văn phòng Đảng uỷ xã Lệ Ninh</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="./assets/favicon.png?v=2">
+  <style>
+    :root {
+      --work-cream: #FBF7F3;
+      --work-cream-deep: #F4EAE5;
+      --work-text: #442B32;
+      --work-muted: #78646A;
+      --work-stroke: #E4D3CB;
+      --work-accent: #8F2635;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --err: #B91C1C;
+      --err-bg: #FEE2E2;
+      --info: #1D4ED8;
+      --info-bg: #DBEAFE;
+      --shadow: 0 16px 42px #24000680;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Inter, 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+    }
+    body {
+      background: #4E0B15;
+      background-image:
+        radial-gradient(circle at 10% 5%, #852130 0, transparent 40%),
+        radial-gradient(circle at 92% 96%, #6F1624 0, transparent 55%),
+        linear-gradient(150deg, #440812 10%, #6D1321 62%, #4A0915);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: .055;
+      pointer-events: none;
+      background: repeating-linear-gradient(45deg, transparent 0 28px, #ffde8c 28px 29px, transparent 29px 58px);
+      mask-image: linear-gradient(90deg, transparent 25%, black 100%);
+    }
+    .shell { max-width: 1750px; margin: 0 auto; min-height: 100vh; position: relative; z-index: 1; }
+    .main { padding: 22px 28px 36px; }
+    .heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 14px; flex-wrap: wrap; }
+    .heading .crumb { font-size: 12px; color: #f4c4bf; margin-bottom: 7px; letter-spacing: .4px; }
+    .heading h2 { font-size: 21px; font-weight: 800; margin: 0; letter-spacing: .05px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .soft-theme-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: .5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #ffd98e24;
+      border: 1px solid #ffd88c5c;
+      color: #ffe5ad;
+    }
+    .headRight { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid #d57d7e80;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: .15s;
+      background: #ffffff14;
+      color: #fff;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .btn.gold {
+      color: #5f1115;
+      border-color: #ffe1a2;
+      background: linear-gradient(125deg, #ffebbb, #eeb957);
+      box-shadow: 0 4px 12px #27000855;
+    }
+    .btn.crimson {
+      color: #fff;
+      border-color: #c25563;
+      background: linear-gradient(125deg, #981d2e, #75111f);
+    }
+    .btn.light {
+      color: #6b1b29;
+      border-color: #dec7bf;
+      background: #fff;
+    }
+    .btn.light:hover:not(:disabled) { background: #fdf5f0; }
+    .btn-sm { min-height: 30px; padding: 0 10px; font-size: 11.5px; border-radius: 8px; }
+
+    .card {
+      background: var(--work-cream);
+      color: var(--work-text);
+      border: 1px solid #e8d9d0;
+      border-radius: 18px;
+      box-shadow: 0 15px 42px #2400065c;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .panelTop {
+      padding: 13px 18px;
+      border-bottom: 1px solid #ffd4bb27;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: linear-gradient(105deg, #771623, #922332);
+      color: #fff;
+    }
+    .panelTitle { display: flex; gap: 9px; align-items: center; font-size: 14.5px; font-weight: 800; color: #fff; flex-wrap: wrap; }
+    .panelIcon {
+      background: #f8c96b25;
+      color: #ffe2a2;
+      width: 28px;
+      height: 28px;
+      border: 1px solid #f9c76b55;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .cardBody { padding: 16px 18px 18px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-done { background: var(--ok-bg); color: var(--ok); border-color: #86efac; }
+    .badge-soon { background: var(--warn-bg); color: var(--warn); border-color: #fcd34d; }
+    .badge-overdue { background: var(--err-bg); color: var(--err); border-color: #fca5a5; }
+    .badge-progress { background: var(--info-bg); color: var(--info); border-color: #93c5fd; }
+    .badge-idle { background: #F1E7E2; color: #6B555B; border-color: #DDD0C9; }
+
+    .uploadGrid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .dropzone {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 2px dashed #CFA89E;
+      background: #FFFDFB;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .dropzone:hover, .dropzone.is-dragover {
+      border-color: var(--work-accent);
+      background: #FDF1ED;
+    }
+    .dropIcon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: #F5DFDA; color: var(--work-accent); font-size: 22px; flex-shrink: 0;
+    }
+    .fileTitle { font-size: 13.5px; font-weight: 800; color: var(--work-text); word-break: break-word; }
+    .fileSub { font-size: 11.5px; color: var(--work-muted); margin-top: 4px; line-height: 1.45; }
+
+    .contextBox {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #F6ECE7;
+      border: 1px solid var(--work-stroke);
+    }
+    .formLabel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--work-text);
+      margin-bottom: 5px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #D7C1B8;
+      background: #fff;
+      color: var(--work-text);
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: 2px solid #8F263533;
+      border-color: var(--work-accent);
+    }
+
+    .layerBox {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #FFFDFB;
+      border: 1px solid var(--work-stroke);
+      border-left: 4px solid var(--work-accent);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .statsRow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .statPill {
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: #FFFDFB;
+      border: 1px solid var(--work-stroke);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .statPill .lbl { font-size: 12px; color: var(--work-muted); font-weight: 700; }
+    .statPill .val { font-size: 20px; font-weight: 800; color: var(--work-text); }
+    .statPill.is-selected .val { color: var(--ok); }
+    .statPill.is-manual .val { color: var(--warn); }
+    .statPill.is-learned .val { color: var(--info); }
+
+    .workspaceGrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .filterBar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--work-stroke);
+      background: #F6ECE7;
+    }
+    .pillBtn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #D7C1B8;
+      background: #fff;
+      color: var(--work-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pillBtn.active {
+      background: var(--work-accent);
+      border-color: var(--work-accent);
+      color: #fff;
+    }
+    .scrollPane {
+      max-height: 600px;
+      overflow-y: auto;
+      padding: 12px 14px;
+    }
+    .issueCard {
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: #FFFDFB;
+      border: 1px solid var(--work-stroke);
+      margin-bottom: 10px;
+    }
+    .issueCard.is-checked { border-left: 4px solid var(--ok); }
+    .issueCard.is-manual { border-left: 4px solid var(--warn); }
+    .issueCard.is-critical { border-left: 4px solid var(--err); }
+    .issueTop {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .issueCode {
+      font-family: monospace; font-size: 11px; font-weight: 700;
+      padding: 2px 6px; border-radius: 5px;
+      background: #F3E8E3; border: 1px solid var(--work-stroke);
+    }
+    .issueLoc { font-size: 11.5px; color: var(--work-muted); font-weight: 600; }
+    .issueTitle { font-size: 13px; font-weight: 800; margin: 6px 0 4px; color: var(--work-text); }
+    .issueGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; font-size: 12px; }
+    .issueBox {
+      padding: 7px 9px; border-radius: 8px; background: #F8F1ED; border: 1px solid var(--work-stroke);
+      word-break: break-word;
+    }
+    .issueBox .boxLbl { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--work-muted); margin-bottom: 2px; }
+    .issueRule { margin-top: 6px; font-size: 11.5px; color: var(--work-muted); line-height: 1.45; }
+    .issueInlineEdit { margin-top: 7px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .diffSectionTitle {
+      font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px;
+      color: var(--work-accent); margin: 4px 0 8px; padding-bottom: 4px;
+      border-bottom: 1px solid var(--work-stroke);
+    }
+    .diffItem {
+      padding: 10px 12px; border-radius: 10px;
+      background: #FFFDFB; border: 1px solid var(--work-stroke);
+      margin-bottom: 9px; font-size: 12.5px; line-height: 1.55;
+    }
+    .diffItemHead {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11px; color: var(--work-muted); margin-bottom: 4px; font-weight: 700;
+    }
+    .diffDel, .diffDelTag {
+      background: #FEE2E2; color: #B91C1C;
+      text-decoration: line-through; padding: 1px 4px; border-radius: 4px;
+    }
+    .diffIns, .diffInsTag {
+      background: #DCFCE7; color: #15803D;
+      text-decoration: none; font-weight: 700; padding: 1px 4px; border-radius: 4px;
+    }
+
+    /* ===== BẢN XEM TRƯỚC VĂN BẢN TRỰC QUAN A4 (PHẦN SAI & PHẦN SỬA) ===== */
+    .previewTabBar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 9px 14px; border-bottom: 1px solid var(--work-stroke); background: #F6ECE7;
+    }
+    .previewTabBtns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .a4SheetWrap {
+      background: #E8DDD7; padding: 16px 12px; border-radius: 10px;
+    }
+    .a4Sheet {
+      background: #FFFFFF; color: #111111;
+      max-width: 790px; margin: 0 auto;
+      padding: 26px 24px 30px 36px;
+      border-radius: 4px;
+      box-shadow: 0 6px 24px #00000024;
+      border: 1px solid #D5C6BE;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 14px; line-height: 1.45;
+    }
+    .a4PageMetaBar {
+      font-family: Inter, 'Segoe UI', sans-serif;
+      font-size: 11px; padding: 6px 10px; margin-bottom: 14px;
+      border-radius: 6px; background: #F8F4F2; border: 1px dashed #CDBBB2;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    }
+    .a4Table {
+      width: 100%; border-collapse: collapse; margin: 6px 0 10px;
+    }
+    .a4Table td { vertical-align: top; padding: 3px 6px; }
+    .a4Table.is-data-table td { border: 1px solid #333; padding: 5px 8px; font-size: 13px; }
+    .a4Para { margin: 3px 0; position: relative; }
+    .a4BlockErr {
+      background: #FEF2F2; border-left: 3px solid #DC2626;
+      padding: 3px 7px; border-radius: 4px; margin: 2px 0;
+    }
+    .a4BlockFix {
+      background: #F0FDF4; border-left: 3px solid #16A34A;
+      padding: 3px 7px; border-radius: 4px; margin: 2px 0 5px;
+    }
+    .a4BlockManual {
+      background: #FFFBEB; border-left: 3px solid #D97706;
+      padding: 3px 7px; border-radius: 4px; margin: 2px 0;
+    }
+    .a4Tag {
+      font-family: Inter, 'Segoe UI', sans-serif;
+      display: inline-block; font-size: 9.5px; font-weight: 800;
+      padding: 1px 5px; border-radius: 4px; margin-right: 5px; vertical-align: middle;
+      letter-spacing: .2px;
+    }
+    .a4Tag.is-err { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
+    .a4Tag.is-fix { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }
+    .a4Tag.is-man { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+    .a4Strike { text-decoration: line-through; color: #991B1B; opacity: .88; }
+    .a4Sep { text-align: center; font-weight: 700; margin: 2px 0 8px; letter-spacing: 1px; }
+    .exportBanner {
+      margin: 10px 14px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border: 1px solid #86efac;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #14532D;
+    }
+
+    .memoryGrid {
+      display: grid;
+      grid-template-columns: 6fr 6fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .chatBox {
+      border: 1px solid var(--work-stroke);
+      border-radius: 12px;
+      background: #FFFDFB;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .chatHead {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--work-stroke);
+      background: #F6ECE7;
+      display: flex; align-items: center; justify-content: space-between; font-size: 12.5px;
+    }
+    .chatMessages {
+      max-height: 190px;
+      overflow-y: auto;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .chatMsg {
+      padding: 8px 10px; border-radius: 9px; margin-bottom: 7px; line-height: 1.5; white-space: pre-wrap;
+    }
+    .chatMsg.is-user {
+      background: #FDF1ED; border: 1px solid #E8C5BD; margin-left: 24px;
+    }
+    .chatMsg.is-assistant {
+      background: #F8F1ED; border: 1px solid var(--work-stroke); margin-right: 16px;
+    }
+    .chatInputRow {
+      display: flex; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--work-stroke); background: #fff;
+    }
+    .ruleForm {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F6ECE7;
+      border: 1px solid var(--work-stroke);
+    }
+    .formRow3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .formRow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .learnedScroll { max-height: 470px; overflow-y: auto; }
+    .learnedItem {
+      padding: 10px 12px; border-radius: 10px;
+      background: #FFFDFB; border: 1px solid var(--work-stroke);
+      margin-bottom: 8px; font-size: 12px;
+    }
+    .learnedItem.is-disabled { opacity: 0.6; }
+    .emptyState {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--work-muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 99;
+      padding: 11px 16px;
+      border-radius: 11px;
+      background: #2D0B12;
+      color: #fff;
+      border: 1px solid #f5cf8988;
+      box-shadow: 0 10px 30px #00000066;
+      font-size: 12.5px;
+      font-weight: 700;
+      max-width: 420px;
+    }
+    .toast.is-err { background: #7F1D1D; border-color: #FCA5A5; }
+    .toast.is-ok { background: #14532D; border-color: #86EFAC; }
+
+    .botFoot {
+      text-align: center;
+      max-width: 1100px;
+      margin: 26px auto 12px;
+      padding: 12px 16px;
+      color: #e6bfc1;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    @media (max-width: 1080px) {
+      .uploadGrid, .workspaceGrid, .memoryGrid { grid-template-columns: 1fr; }
+      .statsRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main { padding: 16px; }
+    }
+    @media (max-width: 640px) {
+      .statsRow, .formRow3, .formRow2, .issueGrid { grid-template-columns: 1fr; }
+      .main { padding: 11px; }
+    }
+  </style>
+  <link rel="stylesheet" href="./assets/demo.css?v=1.0.2026">
+</head>
+<body>
+  <div class="shell">
+    <header class="suiteBanner">
+      <img class="suiteLogo" src="./assets/logo.png" alt="Logo Văn phòng Đảng uỷ xã Lệ Ninh">
+      <div class="suiteBrand">
+        <div class="suiteOverline">VĂN PHÒNG ĐẢNG UỶ XÃ LỆ NINH — TỈNH QUẢNG TRỊ</div>
+        <h1><span>CÔNG CỤ THẨM ĐỊNH THỂ THỨC VĂN BẢN ĐẢNG</span></h1>
+        <p><span>Chuẩn Hướng dẫn số 05-HD/VPTW (27/5/2026, thay thế 36-HD/VPTW) &amp; Quy định số 399-QĐ/TW (09/01/2026)</span></p>
+      </div>
+      <div class="suiteMeta">
+        <div class="suitePill"><span class="suiteDot" aria-hidden="true"></span> XỬ LÝ TẠI TRÌNH DUYỆT · 0 ĐỒNG</div>
+        <div class="suiteVersion">PHIÊN BẢN v1.0.2026</div>
+      </div>
+    </header>
+
+    <nav class="suiteNav" aria-label="Menu chức năng">
+      <a href="./index.html">⌂ Trang chủ</a>
+      <a href="./theo-doi-nhiem-vu.html">☑ Theo dõi nhiệm vụ</a>
+      <a href="./tham-dinh-van-ban.html" class="current" aria-current="page">✓ Thẩm định thể thức</a>
+      <a href="./tao-ma-qr.html">⊞ Tạo mã QR</a>
+      <a href="./giay-moi.html">✉ Tạo Giấy mời</a>
+      <a href="./lich-cong-tac.html">▦ Lịch công tác tuần</a>
+    </nav>
+
+    <main class="main">
+      <div class="heading">
+        <div>
+          <div class="crumb">TRANG CHỦ / THẨM ĐỊNH &amp; CHUẨN HÓA THỂ THỨC VĂN BẢN ĐẢNG (.DOCX)</div>
+          <h2>
+            Thẩm định Thể thức &amp; Tự động chuẩn hóa tệp Word (.docx)
+            <span class="soft-theme-tag">05-HD/VPTW · 399-QĐ/TW · KHÔNG GHI ĐÈ BẢN GỐC</span>
+          </h2>
+        </div>
+        <div class="headRight">
+          <button class="btn" type="button" id="btn-load-sample">📄 &nbsp; Nạp mẫu thử nghiệm (.docx)</button>
+          <button class="btn gold" type="button" id="btn-rescan" disabled>↻ &nbsp; Quét thẩm định lại</button>
+        </div>
+      </div>
+
+      <!-- KHỐI 1: TẢI FILE .DOCX & CHỌN CẶP (ĐƠN VỊ + LOẠI VĂN BẢN) -->
+      <section class="card">
+        <div class="panelTop">
+          <div class="panelTitle">
+            <span class="panelIcon">✓</span>
+            <span>Tệp văn bản cần thẩm định &amp; Phân lớp quy tắc (05-HD/VPTW + Đặc thù Đơn vị)</span>
+          </div>
+          <span class="badge badge-idle" style="background:#ffffff22; color:#ffe5ad; border-color:#ffd88c5c;">100% xử lý OpenXML tại máy người dùng</span>
+        </div>
+        <div class="cardBody">
+          <div class="uploadGrid">
+            <label for="doc-file-input" id="doc-dropzone" class="dropzone">
+              <input type="file" id="doc-file-input" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" />
+              <div class="dropIcon">📤</div>
+              <div style="min-width:0; flex:1;">
+                <div id="doc-file-name" class="fileTitle">Chọn hoặc kéo thả tệp Word (.docx) cần thẩm định vào đây</div>
+                <div id="doc-file-meta" class="fileSub">Hỗ trợ tệp .docx chuẩn OpenXML · Bảo toàn bảng biểu, hình ảnh, nội dung chuyên môn · Tuyệt đối không đưa tài liệu Mật / BMNN lên kho công khai</div>
+              </div>
+              <span class="btn crimson btn-sm" style="pointer-events:none;">Chọn tệp .docx</span>
+            </label>
+
+            <div class="contextBox">
+              <div style="margin-bottom:9px;">
+                <label class="formLabel" for="unit-select">
+                  <span>Đơn vị phát hành</span>
+                  <span id="detect-unit-badge" class="badge badge-idle">Chưa nhận diện</span>
+                </label>
+                <select id="unit-select" class="select"></select>
+              </div>
+              <div>
+                <label class="formLabel" for="type-select">
+                  <span>Loại văn bản</span>
+                  <span id="detect-type-badge" class="badge badge-idle">Chưa nhận diện</span>
+                </label>
+                <select id="type-select" class="select"></select>
+              </div>
+            </div>
+          </div>
+
+          <div id="layer-summary" class="layerBox"></div>
+
+          <div class="statsRow">
+            <div class="statPill"><span class="lbl">Tổng mục phát hiện</span><strong id="stat-total" class="val">0</strong></div>
+            <div class="statPill is-selected"><span class="lbl">Đã chọn sửa tự động (.docx)</span><strong id="stat-selected" class="val">0</strong></div>
+            <div class="statPill is-manual"><span class="lbl">Kiểm tra tay / Đối chiếu gốc</span><strong id="stat-manual" class="val">0</strong></div>
+            <div class="statPill is-learned"><span class="lbl">Quy tắc [Đã học] đang bật</span><strong id="stat-learned" class="val">0</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KHỐI 2: 2 CỘT XEM TRƯỚC LỖI & ĐỐI CHIẾU TRƯỚC/SAU + XUẤT .DOCX MỚI -->
+      <div class="workspaceGrid">
+        <section class="card" style="margin-bottom:0;">
+          <div class="panelTop">
+            <div class="panelTitle">
+              <span class="panelIcon">1</span>
+              <span>Danh sách Lỗi &amp; Đề xuất chỉnh sửa</span>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; cursor:pointer; color:#ffe5ad;">
+              <input type="checkbox" id="check-all-issues" checked />
+              <span>Chọn tất cả sửa tự động</span>
+            </label>
+          </div>
+          <div class="filterBar" id="issue-filters">
+            <button type="button" class="pillBtn active" data-filter="ALL">Tất cả</button>
+            <button type="button" class="pillBtn" data-filter="AUTO">Sửa tự động</button>
+            <button type="button" class="pillBtn" data-filter="MANUAL">Kiểm tra tay / Đối chiếu gốc</button>
+            <button type="button" class="pillBtn" data-filter="LEARNED">Quy tắc đã học</button>
+          </div>
+          <div id="issues-list" class="scrollPane">
+            <div class="emptyState">Tải tệp <code>.docx</code> lên hoặc bấm <strong>"Nạp mẫu thử nghiệm (.docx)"</strong> ở góc trên để bắt đầu kiểm tra theo Hướng dẫn 05-HD/VPTW.</div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-bottom:0;">
+          <div class="panelTop">
+            <div class="panelTitle">
+              <span class="panelIcon">2</span>
+              <span>Khung Đối chiếu Trước / Sau &amp; Xuất tệp mới</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" id="btn-export-report" class="btn btn-sm" disabled title="Tải biên bản đối chiếu lỗi &amp; mục kiểm tra tay (.txt)">Biên bản (.txt)</button>
+              <button type="button" id="btn-export-docx" class="btn gold btn-sm" disabled title="Xuất tệp .docx mới đã áp dụng các mục được chọn (không ghi đè bản gốc)">↓ Xuất .docx mới đã sửa</button>
+            </div>
+          </div>
+          <div class="previewTabBar">
+            <div class="previewTabBtns" id="preview-mode-tabs">
+              <button type="button" class="pillBtn active" data-pmode="VISUAL_BOTH">📄 Xem trước văn bản (Sai → Sửa)</button>
+              <button type="button" class="pillBtn" data-pmode="VISUAL_CLEAN">✓ Bản sạch sau sửa</button>
+              <button type="button" class="pillBtn" data-pmode="DIFF_LIST">⇄ Đối chiếu từng mục</button>
+            </div>
+            <span style="font-size:11px; color:var(--work-muted); font-weight:600;">
+              <span class="diffDelTag">Đỏ: Phần sai</span> · <span class="diffInsTag">Xanh: Phần sửa</span>
+            </span>
+          </div>
+          <div id="export-result-banner" class="exportBanner hidden"></div>
+          <div id="diff-preview" class="scrollPane">
+            <div class="emptyState">
+              Bản xem trước văn bản A4 (đánh dấu <span class="diffDelTag">phần sai</span> và <span class="diffInsTag">phần sửa</span>) cùng khung đối chiếu sẽ hiển thị tại đây ngay khi tải tệp <code>.docx</code>.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- KHỐI 3: TRAO ĐỔI NHIỀU LƯỢT & BỘ NHỚ QUY TẮC ĐÃ HỌC CÓ KIỂM SOÁT -->
+      <section class="card" style="margin-top:18px;">
+        <div class="panelTop">
+          <div class="panelTitle">
+            <span class="panelIcon">3</span>
+            <span>Góp ý nhiều lượt &amp; Bộ nhớ quy tắc đã học có kiểm soát [Đã học]</span>
+          </div>
+          <div style="display:flex; gap:7px; align-items:center; flex-wrap:wrap;">
+            <select id="memory-filter-scope" class="select" style="width:auto; min-width:190px; padding:5px 8px; font-size:12px;">
+              <option value="CURRENT">Khớp cặp (Đơn vị + Loại VB) đang chọn</option>
+              <option value="ALL">Tất cả quy tắc trong bộ nhớ</option>
+            </select>
+            <button type="button" id="btn-lr-undo" class="btn btn-sm" disabled>↶ Hoàn tác (<span id="undo-count">0</span>)</button>
+            <button type="button" id="btn-lr-export-json" class="btn btn-sm" title="Sao lưu bộ nhớ quy tắc ra tệp .json">Xuất bộ nhớ (.json)</button>
+            <label class="btn btn-sm" style="cursor:pointer;" title="Nạp bộ nhớ quy tắc từ tệp .json">
+              Nạp (.json)<input type="file" id="lr-import-json" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div class="cardBody">
+          <div class="memoryGrid">
+            <div>
+              <div class="chatBox">
+                <div class="chatHead">
+                  <strong>Trao đổi nhiều lượt để dạy quy tắc &amp; hỏi thể thức 05-HD/VPTW</strong>
+                  <button type="button" id="btn-chat-clear" class="btn light btn-sm">Xóa hội thoại</button>
+                </div>
+                <div id="chat-messages" class="chatMessages"></div>
+                <div class="chatInputRow">
+                  <textarea id="chat-input" class="textarea" rows="2" placeholder="VD: Đổi &quot;UBND xã&quot; thành &quot;Ủy ban nhân dân xã&quot; | hoặc hỏi: Chi bộ có được ban hành Hướng dẫn không?"></textarea>
+                  <button type="button" id="btn-chat-send" class="btn crimson btn-sm" style="align-self:stretch;">Gửi trao đổi</button>
+                </div>
+              </div>
+
+              <form id="form-learned-rule" class="ruleForm" action="javascript:void(0)">
+                <input type="hidden" id="lr-edit-id" value="" />
+                <div style="font-size:12.5px; font-weight:800; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+                  <span id="lr-form-heading">Lưu quy tắc mới vào bộ nhớ</span>
+                  <span class="badge badge-soon">[Đã học]</span>
+                </div>
+                <div class="formRow3">
+                  <div>
+                    <label class="formLabel" for="lr-scope-unit">Phạm vi Đơn vị</label>
+                    <select id="lr-scope-unit" class="select"></select>
+                  </div>
+                  <div>
+                    <label class="formLabel" for="lr-scope-doctype">Phạm vi Loại VB</label>
+                    <select id="lr-scope-doctype" class="select"></select>
+                  </div>
+                  <div>
+                    <label class="formLabel" for="lr-rule-kind">Kiểu quy tắc</label>
+                    <select id="lr-rule-kind" class="select">
+                      <option value="REPLACE_TEXT">Thay thế / chuẩn hóa cụm từ</option>
+                      <option value="FORBID_PHRASE">Cảnh báo cụm từ tránh dùng</option>
+                      <option value="REQUIRE_PHRASE">Kiểm tra cụm từ bắt buộc có</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="formRow2">
+                  <div>
+                    <label class="formLabel" for="lr-find-pattern">Hiện trạng / Mẫu cần phát hiện (*)</label>
+                    <input type="text" id="lr-find-pattern" class="input" placeholder="VD: kính đề nghị hoặc TM. ĐẢNG ỦY..." required />
+                  </div>
+                  <div>
+                    <label class="formLabel" for="lr-replace-with">Nội dung chuẩn hóa đề xuất</label>
+                    <input type="text" id="lr-replace-with" class="input" placeholder="VD: đề nghị hoặc T/M ĐẢNG UỶ..." />
+                  </div>
+                </div>
+                <div class="formRow2">
+                  <div>
+                    <label class="formLabel" for="lr-clause-ref">Căn cứ điều khoản / Nguồn</label>
+                    <input type="text" id="lr-clause-ref" class="input" placeholder="Để trống sẽ gắn 'Cần đối chiếu văn bản gốc'" />
+                  </div>
+                  <div>
+                    <label class="formLabel" for="lr-feedback-note">Ghi chú lịch sử lần sửa</label>
+                    <input type="text" id="lr-feedback-note" class="input" placeholder="VD: Thống nhất văn phong VPĐU" />
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; cursor:pointer;">
+                    <input type="checkbox" id="lr-case-sensitive" />
+                    <span>Phân biệt chữ HOA / thường</span>
+                  </label>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" id="btn-lr-reset" class="btn light btn-sm">Làm mới ô</button>
+                    <button type="submit" id="btn-lr-save" class="btn crimson btn-sm">Lưu vào bộ nhớ &amp; Áp dụng</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div>
+              <div id="learned-list" class="learnedScroll">
+                <div class="emptyState">Chưa có quy tắc tự học nào trong bộ nhớ trình duyệt. Lớp quy tắc chuẩn gốc Hướng dẫn 05-HD/VPTW và Quy định 399-QĐ/TW luôn kích hoạt mặc định.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="botFoot">
+      VĂN PHÒNG ĐẢNG UỶ XÃ LỆ NINH – TỈNH QUẢNG TRỊ · Phiên bản v1.0.2026<br>
+      Phần mềm hỗ trợ nghiệp vụ; văn bản phát hành phải được kiểm tra, phê duyệt theo quy định. Không đưa tài liệu mật lên kho công khai.
+    </div>
+  </div>
+
+  <div id="toast-box" class="toast hidden"></div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    var STORAGE_RULES_KEY = 'LN_DOC_AUDIT_LEARNED_RULES_V1';
+    var STORAGE_HIST_KEY = 'LN_DOC_AUDIT_LEARNED_HIST_V1';
+
+    var UNITS_CATALOG = [
+      {
+        key: 'DANG_UY',
+        label: 'Đảng ủy / Ban Thường vụ Đảng ủy xã Lệ Ninh',
+        parentHeader: 'ĐẢNG BỘ TỈNH QUẢNG TRỊ',
+        agencyHeader: 'ĐẢNG UỶ XÃ LỆ NINH',
+        acceptedAgencyAliases: ['ĐẢNG UỶ XÃ LỆ NINH', 'ĐẢNG ỦY XÃ LỆ NINH'],
+        codeSuffix: 'ĐU',
+        acceptedSuffixes: ['ĐU'],
+        placeName: 'Lệ Ninh',
+        signingRegime: 'COLLECTIVE_COMMITTEE',
+        allowedSignPrefixes: ['T/M ĐẢNG UỶ', 'T/M ĐẢNG ỦY', 'T/M BAN THƯỜNG VỤ', 'T/L BAN THƯỜNG VỤ'],
+        allowedSignTitles: ['BÍ THƯ', 'PHÓ BÍ THƯ', 'CHÁNH VĂN PHÒNG', 'PHÓ CHÁNH VĂN PHÒNG'],
+        forbiddenDocTypes: [],
+        btvOnlyDocTypes: ['CHI_THI', 'THONG_TRI', 'HUONG_DAN'],
+        authorityRef: 'Điều 10 khoản 2, khoản 3 và Điều 13 Quy định số 399-QĐ/TW (09/01/2026); Mục I.2.1.2c, I.7.1.4b-iii Hướng dẫn số 05-HD/VPTW (27/5/2026)',
+        recipientSaveLine: 'Lưu Văn phòng Đảng uỷ.'
+      },
+      {
+        key: 'VAN_PHONG_DANG_UY',
+        label: 'Văn phòng Đảng ủy xã Lệ Ninh',
+        parentHeader: 'ĐẢNG UỶ XÃ LỆ NINH',
+        agencyHeader: 'VĂN PHÒNG',
+        acceptedAgencyAliases: ['VĂN PHÒNG', 'VĂN PHÒNG ĐẢNG UỶ', 'VĂN PHÒNG ĐẢNG ỦY'],
+        codeSuffix: 'VPĐU',
+        acceptedSuffixes: ['VPĐU'],
+        placeName: 'Lệ Ninh',
+        signingRegime: 'HEAD_AGENCY',
+        allowedSignPrefixes: ['', 'K/T CHÁNH VĂN PHÒNG', 'Q. CHÁNH VĂN PHÒNG'],
+        allowedSignTitles: ['CHÁNH VĂN PHÒNG', 'PHÓ CHÁNH VĂN PHÒNG'],
+        forbiddenDocTypes: ['NGHI_QUYET', 'CHI_THI', 'THONG_TRI'],
+        btvOnlyDocTypes: [],
+        authorityRef: 'Điều 12, Điều 13 Quy định số 399-QĐ/TW; Mục I.2.1.3a (Ví dụ 4 tr. 5) và Mục I.7.1.1b, I.7.1.4c Hướng dẫn số 05-HD/VPTW',
+        recipientSaveLine: 'Lưu Văn phòng Đảng uỷ.'
+      },
+      {
+        key: 'UBKT_DANG_UY',
+        label: 'Ủy ban Kiểm tra Đảng ủy xã Lệ Ninh',
+        parentHeader: 'ĐẢNG UỶ XÃ LỆ NINH',
+        agencyHeader: 'UỶ BAN KIỂM TRA',
+        acceptedAgencyAliases: ['UỶ BAN KIỂM TRA', 'ỦY BAN KIỂM TRA', 'UỶ BAN KIỂM TRA ĐẢNG UỶ', 'ỦY BAN KIỂM TRA ĐẢNG ỦY'],
+        codeSuffix: 'UBKTĐU',
+        acceptedSuffixes: ['UBKTĐU', 'UBKT', 'CQUBKT'],
+        placeName: 'Lệ Ninh',
+        signingRegime: 'COLLECTIVE_UBKT',
+        allowedSignPrefixes: ['T/M UỶ BAN KIỂM TRA', 'T/M ỦY BAN KIỂM TRA'],
+        allowedSignTitles: ['CHỦ NHIỆM', 'PHÓ CHỦ NHIỆM'],
+        forbiddenDocTypes: ['NGHI_QUYET', 'CHI_THI', 'THONG_TRI'],
+        btvOnlyDocTypes: [],
+        authorityRef: 'Điều 7, Điều 12, Điều 13 Quy định số 399-QĐ/TW; Mục I.7.1.1a và I.7.1.4b-vi Hướng dẫn số 05-HD/VPTW',
+        recipientSaveLine: 'Lưu Uỷ ban Kiểm tra Đảng uỷ.'
+      },
+      {
+        key: 'BAN_XAY_DUNG_DANG',
+        label: 'Ban Xây dựng Đảng Đảng ủy xã Lệ Ninh',
+        parentHeader: 'ĐẢNG UỶ XÃ LỆ NINH',
+        agencyHeader: 'BAN XÂY DỰNG ĐẢNG',
+        acceptedAgencyAliases: ['BAN XÂY DỰNG ĐẢNG'],
+        codeSuffix: 'BXDĐ',
+        acceptedSuffixes: ['BXDĐ'],
+        placeName: 'Lệ Ninh',
+        signingRegime: 'HEAD_AGENCY',
+        allowedSignPrefixes: ['', 'K/T TRƯỞNG BAN', 'Q. TRƯỞNG BAN'],
+        allowedSignTitles: ['TRƯỞNG BAN', 'PHÓ TRƯỞNG BAN'],
+        forbiddenDocTypes: ['NGHI_QUYET', 'CHI_THI', 'THONG_TRI'],
+        btvOnlyDocTypes: [],
+        authorityRef: 'Điều 12, Điều 13 Quy định số 399-QĐ/TW; Mục I.3.1.2b-iv (Ban xây dựng đảng: BXDĐ) và Mục I.7.1.4c Hướng dẫn số 05-HD/VPTW',
+        recipientSaveLine: 'Lưu Ban Xây dựng Đảng.'
+      },
+      {
+        key: 'DANG_UY_TRUC_THUOC',
+        label: 'Đảng ủy cơ sở / Đảng ủy bộ phận trực thuộc',
+        parentHeader: 'ĐẢNG BỘ XÃ LỆ NINH',
+        agencyHeader: 'ĐẢNG UỶ ...',
+        acceptedAgencyAliases: ['ĐẢNG UỶ', 'ĐẢNG ỦY'],
+        codeSuffix: 'ĐU',
+        acceptedSuffixes: ['ĐU', 'ĐUQS', 'ĐUCA'],
+        placeName: 'Lệ Ninh',
+        signingRegime: 'COLLECTIVE_COMMITTEE',
+        allowedSignPrefixes: ['T/M ĐẢNG UỶ', 'T/M ĐẢNG ỦY', 'T/M BAN THƯỜNG VỤ'],
+        allowedSignTitles: ['BÍ THƯ', 'PHÓ BÍ THƯ'],
+        forbiddenDocTypes: ['CHI_THI', 'THONG_TRI'],
+        btvOnlyDocTypes: ['HUONG_DAN'],
+        authorityRef: 'Điều 11 khoản 2, khoản 3 và khoản 4c Quy định số 399-QĐ/TW; Mục I.2.1.2d, I.3.1.2b-iv, I.7.1.4b-iii Hướng dẫn số 05-HD/VPTW',
+        recipientSaveLine: 'Lưu Đảng uỷ.'
+      },
+      {
+        key: 'CHI_BO_TRUC_THUOC',
+        label: 'Chi bộ trực thuộc',
+        parentHeader: 'ĐẢNG BỘ XÃ LỆ NINH',
+        agencyHeader: 'CHI BỘ ...',
+        acceptedAgencyAliases: ['CHI BỘ'],
+        codeSuffix: 'CB',
+        acceptedSuffixes: ['CB'],
+        placeName: 'Lệ Ninh',
+        signingRegime: 'COLLECTIVE_CELL',
+        allowedSignPrefixes: ['T/M CHI BỘ', 'T/M CHI UỶ', 'T/M CHI ỦY'],
+        allowedSignTitles: ['BÍ THƯ', 'PHÓ BÍ THƯ'],
+        forbiddenDocTypes: ['CHI_THI', 'QUY_DINH', 'THONG_TRI', 'HUONG_DAN'],
+        btvOnlyDocTypes: [],
+        authorityRef: 'Điều 11 khoản 4b Quy định số 399-QĐ/TW; Mục I.2.1.2đ, I.3.1.2b-iv (Chi bộ: CB), I.7.1.4b-iv và I.8.1.2 Hướng dẫn số 05-HD/VPTW',
+        recipientSaveLine: 'Lưu Chi bộ.'
+      }
+    ];
+
+    var DOC_TYPES_CATALOG = [
+      { key: 'CONG_VAN', label: 'Công văn', abbr: 'CV', hasDocTypeHeading: false, requiresKinhGui: true, requiresKinhTrinh: false },
+      { key: 'THONG_BAO', label: 'Thông báo', abbr: 'TB', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'GIAY_MOI', label: 'Giấy mời', abbr: 'GM', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'BAO_CAO', label: 'Báo cáo', abbr: 'BC', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'KET_LUAN', label: 'Kết luận', abbr: 'KL', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'TO_TRINH', label: 'Tờ trình', abbr: 'TTr', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: true },
+      { key: 'KE_HOACH', label: 'Kế hoạch', abbr: 'KH', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'NGHI_QUYET', label: 'Nghị quyết', abbr: 'NQ', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'QUYET_DINH', label: 'Quyết định', abbr: 'QĐ', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'QUY_DINH', label: 'Quy định', abbr: 'QĐ', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'QUY_CHE', label: 'Quy chế', abbr: 'QC', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'CHI_THI', label: 'Chỉ thị', abbr: 'CT', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'CHUONG_TRINH', label: 'Chương trình', abbr: 'CTr', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'HUONG_DAN', label: 'Hướng dẫn', abbr: 'HD', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'THONG_TRI', label: 'Thông tri', abbr: 'TT', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false },
+      { key: 'BIEN_BAN', label: 'Biên bản', abbr: 'BB', hasDocTypeHeading: true, requiresKinhGui: false, requiresKinhTrinh: false }
+    ];
+
+    var state = {
+      fileName: '',
+      rawZipBytes: null,
+      parsedZip: null,
+      documentXmlStr: '',
+      selectedUnit: 'VAN_PHONG_DANG_UY',
+      selectedDocType: 'BAO_CAO',
+      detectedUnit: '',
+      detectedDocType: '',
+      issueFilter: 'ALL',
+      previewMode: 'VISUAL_BOTH',
+      issues: [],
+      diffReady: false,
+      learnedRules: [],
+      undoHistory: [],
+      chatHistory: []
+    };
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    var toastTimer = null;
+    function showToast(msg, kind) {
+      var box = $('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.className = 'toast' + (kind === 'error' ? ' is-err' : (kind === 'success' ? ' is-ok' : ''));
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { box.classList.add('hidden'); }, 4000);
+    }
+
+    function loadMemoryFromStorage() {
+      try {
+        var rRaw = localStorage.getItem(STORAGE_RULES_KEY);
+        var hRaw = localStorage.getItem(STORAGE_HIST_KEY);
+        var rArr = rRaw ? JSON.parse(rRaw) : [];
+        var hArr = hRaw ? JSON.parse(hRaw) : [];
+        state.learnedRules = Array.isArray(rArr) ? rArr : [];
+        state.undoHistory = Array.isArray(hArr) ? hArr : [];
+      } catch (e) {
+        state.learnedRules = [];
+        state.undoHistory = [];
+      }
+    }
+
+    function saveMemoryToStorage(prevSnapshot, actionLabel) {
+      if (prevSnapshot !== null && prevSnapshot !== undefined) {
+        state.undoHistory.push({
+          snapId: 'SNAP_' + Date.now(),
+          at: new Date().toLocaleString('vi-VN'),
+          action: actionLabel || 'Cập nhật bộ nhớ',
+          rulesSnapshot: prevSnapshot
+        });
+        if (state.undoHistory.length > 25) state.undoHistory = state.undoHistory.slice(-25);
+      }
+      try {
+        localStorage.setItem(STORAGE_RULES_KEY, JSON.stringify(state.learnedRules.slice(0, 200)));
+        localStorage.setItem(STORAGE_HIST_KEY, JSON.stringify(state.undoHistory));
+      } catch (e) {}
+    }
+
+    /* ---------- OPENXML ZIP READER / WRITER (THUẦN JS) ---------- */
+    var CRC32_TBL = (function() {
+      var t = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[n] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32Bytes(bytes) {
+      var crc = 0xFFFFFFFF;
+      for (var i = 0; i < bytes.length; i++) crc = CRC32_TBL[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function readStreamBytesAsync(readable) {
+      var reader = readable.getReader();
+      var chunks = [];
+      var total = 0;
+      function pump() {
+        return reader.read().then(function(res) {
+          if (res.done) {
+            var out = new Uint8Array(total);
+            var pos = 0;
+            for (var i = 0; i < chunks.length; i++) { out.set(chunks[i], pos); pos += chunks[i].length; }
+            return out;
+          }
+          var val = res.value instanceof Uint8Array ? res.value : new Uint8Array(res.value);
+          chunks.push(val);
+          total += val.length;
+          return pump();
+        });
+      }
+      return pump();
+    }
+
+    function inflateRawAsync(compBytes) {
+      if (typeof DecompressionStream === 'undefined') {
+        return Promise.reject(new Error('Trình duyệt chưa hỗ trợ DecompressionStream cho .docx.'));
+      }
+      var ds = new DecompressionStream('deflate-raw');
+      var w = ds.writable.getWriter();
+      w.write(compBytes);
+      w.close();
+      return readStreamBytesAsync(ds.readable);
+    }
+
+    function deflateRawAsync(plainBytes) {
+      if (typeof CompressionStream === 'undefined') return Promise.resolve({ method: 0, bytes: plainBytes });
+      var cs = new CompressionStream('deflate-raw');
+      var w = cs.writable.getWriter();
+      w.write(plainBytes);
+      w.close();
+      return readStreamBytesAsync(cs.readable).then(function(comp) { return { method: 8, bytes: comp }; });
+    }
+
+    function parseDocxZipAsync(arrOrBuf) {
+      var u8 = arrOrBuf instanceof Uint8Array ? arrOrBuf : new Uint8Array(arrOrBuf);
+      var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+      if (u8.length < 22 || dv.getUint32(0, true) !== 0x04034b50) {
+        return Promise.reject(new Error('Tệp không phải định dạng Word OpenXML (.docx) hợp lệ (nếu là .doc cũ, vui lòng Save As sang .docx).'));
+      }
+      var eocd = -1;
+      for (var i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd === -1) return Promise.reject(new Error('Không tìm thấy mục lục ZIP trong tệp .docx.'));
+      var total = dv.getUint16(eocd + 10, true);
+      var cdOff = dv.getUint32(eocd + 16, true);
+      var dec = new TextDecoder('utf-8');
+      var entries = [];
+      var ptr = cdOff;
+
+      for (var idx = 0; idx < total; idx++) {
+        if (ptr + 46 > u8.length || dv.getUint32(ptr, true) !== 0x02014b50) break;
+        var verMade = dv.getUint16(ptr + 4, true);
+        var verNeed = dv.getUint16(ptr + 6, true);
+        var flags = dv.getUint16(ptr + 8, true);
+        var method = dv.getUint16(ptr + 10, true);
+        var modTime = dv.getUint16(ptr + 12, true);
+        var modDate = dv.getUint16(ptr + 14, true);
+        var crc = dv.getUint32(ptr + 16, true);
+        var compSz = dv.getUint32(ptr + 20, true);
+        var uncompSz = dv.getUint32(ptr + 24, true);
+        var nLen = dv.getUint16(ptr + 28, true);
+        var exLen = dv.getUint16(ptr + 30, true);
+        var cmLen = dv.getUint16(ptr + 32, true);
+        var extAttr = dv.getUint32(ptr + 38, true);
+        var locOff = dv.getUint32(ptr + 42, true);
+
+        var nameBytes = u8.subarray(ptr + 46, ptr + 46 + nLen);
+        var fName = dec.decode(nameBytes);
+        ptr += 46 + nLen + exLen + cmLen;
+
+        if (locOff + 30 > u8.length || dv.getUint32(locOff, true) !== 0x04034b50) {
+          return Promise.reject(new Error('Header của "' + fName + '" trong tệp .docx không hợp lệ.'));
+        }
+        var lN = dv.getUint16(locOff + 26, true);
+        var lEx = dv.getUint16(locOff + 28, true);
+        var dStart = locOff + 30 + lN + lEx;
+        entries.push({
+          name: fName,
+          nameBytes: new Uint8Array(nameBytes),
+          verMadeBy: verMade,
+          verNeeded: verNeed,
+          flags: flags,
+          method: method,
+          modTime: modTime,
+          modDate: modDate,
+          crc32: crc,
+          compSize: compSz,
+          uncompSize: uncompSz,
+          extAttr: extAttr,
+          rawCompressed: new Uint8Array(u8.subarray(dStart, dStart + compSz)),
+          xmlText: null
+        });
+      }
+
+      return Promise.all(entries.map(function(ent) {
+        if (!/^word\/(document|header\d*|footer\d*)\.xml$/i.test(ent.name)) return Promise.resolve();
+        if (ent.method === 0) { ent.xmlText = dec.decode(ent.rawCompressed); return Promise.resolve(); }
+        if (ent.method === 8) return inflateRawAsync(ent.rawCompressed).then(function(p) { ent.xmlText = dec.decode(p); });
+        return Promise.reject(new Error('Phương thức nén không hỗ trợ (' + ent.method + ') tại ' + ent.name));
+      })).then(function() {
+        var docEnt = entries.filter(function(e) { return e.name === 'word/document.xml'; })[0];
+        if (!docEnt || !docEnt.xmlText) throw new Error('Tệp .docx thiếu thành phần word/document.xml.');
+        return { entries: entries, documentXml: docEnt.xmlText };
+      });
+    }
+
+    function rebuildDocxZipBytesAsync(parsedZip, modMap) {
+      var enc = new TextEncoder();
+      var map = modMap || {};
+      return Promise.all(parsedZip.entries.map(function(ent) {
+        if (!Object.prototype.hasOwnProperty.call(map, ent.name)) {
+          return Promise.resolve({
+            nameBytes: ent.nameBytes || enc.encode(ent.name),
+            verMadeBy: ent.verMadeBy || 20,
+            verNeeded: ent.verNeeded || 20,
+            flags: (ent.flags & (~0x0008)) | 0x0800,
+            method: ent.method,
+            modTime: ent.modTime || 0,
+            modDate: ent.modDate || 0x5821,
+            crc32: ent.crc32,
+            compBytes: ent.rawCompressed,
+            uncompSize: ent.uncompSize,
+            extAttr: ent.extAttr || 0
+          });
+        }
+        var plain = enc.encode(String(map[ent.name]));
+        var crc = crc32Bytes(plain);
+        return deflateRawAsync(plain).then(function(res) {
+          return {
+            nameBytes: enc.encode(ent.name),
+            verMadeBy: 20,
+            verNeeded: 20,
+            flags: 0x0800,
+            method: res.method,
+            modTime: ent.modTime || 0,
+            modDate: ent.modDate || 0x5821,
+            crc32: crc,
+            compBytes: res.bytes,
+            uncompSize: plain.length,
+            extAttr: ent.extAttr || 0
+          };
+        });
+      })).then(function(prep) {
+        var locTot = 0, cdTot = 0;
+        prep.forEach(function(p) { locTot += 30 + p.nameBytes.length + p.compBytes.length; cdTot += 46 + p.nameBytes.length; });
+        var out = new Uint8Array(locTot + cdTot + 22);
+        var dv = new DataView(out.buffer);
+        var locPos = 0, offsets = [];
+        prep.forEach(function(p) {
+          offsets.push(locPos);
+          dv.setUint32(locPos, 0x04034b50, true);
+          dv.setUint16(locPos + 4, p.verNeeded, true);
+          dv.setUint16(locPos + 6, p.flags, true);
+          dv.setUint16(locPos + 8, p.method, true);
+          dv.setUint16(locPos + 10, p.modTime, true);
+          dv.setUint16(locPos + 12, p.modDate, true);
+          dv.setUint32(locPos + 14, p.crc32, true);
+          dv.setUint32(locPos + 18, p.compBytes.length, true);
+          dv.setUint32(locPos + 22, p.uncompSize, true);
+          dv.setUint16(locPos + 26, p.nameBytes.length, true);
+          dv.setUint16(locPos + 28, 0, true);
+          out.set(p.nameBytes, locPos + 30);
+          out.set(p.compBytes, locPos + 30 + p.nameBytes.length);
+          locPos += 30 + p.nameBytes.length + p.compBytes.length;
+        });
+        var cdStart = locPos, cdPos = cdStart;
+        prep.forEach(function(p, i) {
+          dv.setUint32(cdPos, 0x02014b50, true);
+          dv.setUint16(cdPos + 4, p.verMadeBy, true);
+          dv.setUint16(cdPos + 6, p.verNeeded, true);
+          dv.setUint16(cdPos + 8, p.flags, true);
+          dv.setUint16(cdPos + 10, p.method, true);
+          dv.setUint16(cdPos + 12, p.modTime, true);
+          dv.setUint16(cdPos + 14, p.modDate, true);
+          dv.setUint32(cdPos + 16, p.crc32, true);
+          dv.setUint32(cdPos + 20, p.compBytes.length, true);
+          dv.setUint32(cdPos + 24, p.uncompSize, true);
+          dv.setUint16(cdPos + 28, p.nameBytes.length, true);
+          dv.setUint16(cdPos + 30, 0, true);
+          dv.setUint16(cdPos + 32, 0, true);
+          dv.setUint16(cdPos + 34, 0, true);
+          dv.setUint16(cdPos + 36, 0, true);
+          dv.setUint32(cdPos + 38, p.extAttr, true);
+          dv.setUint32(cdPos + 42, offsets[i], true);
+          out.set(p.nameBytes, cdPos + 46);
+          cdPos += 46 + p.nameBytes.length;
+        });
+        dv.setUint32(cdPos, 0x06054b50, true);
+        dv.setUint16(cdPos + 4, 0, true);
+        dv.setUint16(cdPos + 6, 0, true);
+        dv.setUint16(cdPos + 8, prep.length, true);
+        dv.setUint16(cdPos + 10, prep.length, true);
+        dv.setUint32(cdPos + 12, cdPos - cdStart, true);
+        dv.setUint32(cdPos + 16, cdStart, true);
+        dv.setUint16(cdPos + 20, 0, true);
+        return out;
+      });
+    }
+
+    function buildSampleDefectiveDocxBytesAsync() {
+      var enc = new TextEncoder();
+      var fileMap = {
+        '[Content_Types].xml':
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+            '<Default Extension="xml" ContentType="application/xml"/>' +
+            '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '</Types>',
+        '_rels/.rels':
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '</Relationships>',
+        'word/_rels/document.xml.rels':
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>',
+        'word/document.xml':
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+            '<w:body>' +
+              '<w:tbl>' +
+                '<w:tr>' +
+                  '<w:tc>' +
+                    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:b/><w:sz w:val="26"/></w:rPr><w:t>ĐẢNG UỶ XÃ LỆ NINH</w:t></w:r></w:p>' +
+                    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="26"/></w:rPr><w:t>VĂN PHÒNG</w:t></w:r></w:p>' +
+                    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="26"/></w:rPr><w:t>Số: 5/BC-VPĐU</w:t></w:r></w:p>' +
+                  '</w:tc>' +
+                  '<w:tc>' +
+                    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="26"/></w:rPr><w:t>Đảng Cộng sản Việt Nam</w:t></w:r></w:p>' +
+                    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="26"/></w:rPr><w:t>Lệ Ninh, ngày 3 tháng 2 năm 2026</w:t></w:r></w:p>' +
+                  '</w:tc>' +
+                '</w:tr>' +
+              '</w:tbl>' +
+              '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="26"/></w:rPr><w:t>BÁO CÁO</w:t></w:r></w:p>' +
+              '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:i/><w:sz w:val="26"/></w:rPr><w:t>Kết quả công tác văn phòng tháng 02 và nhiệm vụ trọng tâm tháng 3 năm 2026</w:t></w:r></w:p>' +
+              '<w:p><w:r><w:rPr><w:i/><w:sz w:val="26"/></w:rPr><w:t>- Căn cứ Hướng dẫn số 36-HD/VPTW ngày 04/3/2018 về thể thức văn bản của Đảng</w:t></w:r></w:p>' +
+              '<w:p><w:r><w:rPr><w:i/><w:sz w:val="26"/></w:rPr><w:t>- Căn cứ Chương trình công tác năm 2026 của Ban Thường vụ Đảng uỷ xã Lệ Ninh,</w:t></w:r></w:p>' +
+              '<w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="26"/></w:rPr><w:t>Trong tháng 02 năm 2026, Văn phòng Đảng uỷ xã Lệ Ninh đã chủ động tham mưu Chương trình làm việc, phục vụ chu đáo các hội nghị của Thường trực, Ban Thường vụ Đảng uỷ và đôn đốc tiến độ thực hiện nhiệm vụ tại các đơn vị.</w:t></w:r></w:p>' +
+              '<w:tbl>' +
+                '<w:tr><w:tc><w:p><w:r><w:rPr><w:b/><w:sz w:val="24"/></w:rPr><w:t>TT</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:rPr><w:b/><w:sz w:val="24"/></w:rPr><w:t>Nội dung số liệu bảng biểu (bảo toàn 100%)</w:t></w:r></w:p></w:tc></w:tr>' +
+                '<w:tr><w:tc><w:p><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t>01</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t>Đã thẩm định và phát hành 18 văn bản đúng tiến độ</w:t></w:r></w:p></w:tc></w:tr>' +
+              '</w:tbl>' +
+              '<w:tbl>' +
+                '<w:tr>' +
+                  '<w:tc>' +
+                    '<w:p><w:r><w:rPr><w:b/><w:i/><w:sz w:val="24"/></w:rPr><w:t>Nơi nhận:</w:t></w:r></w:p>' +
+                    '<w:p><w:r><w:rPr><w:sz w:val="26"/></w:rPr><w:t>- Thường trực Đảng uỷ (để b/c),</w:t></w:r></w:p>' +
+                    '<w:p><w:r><w:rPr><w:sz w:val="26"/></w:rPr><w:t>- Các ban xây dựng Đảng,</w:t></w:r></w:p>' +
+                    '<w:p><w:r><w:rPr><w:sz w:val="26"/></w:rPr><w:t>- Lưu Văn phòng Đảng uỷ</w:t></w:r></w:p>' +
+                  '</w:tc>' +
+                  '<w:tc>' +
+                    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="26"/></w:rPr><w:t>KT. CHÁNH VĂN PHÒNG</w:t></w:r></w:p>' +
+                    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="26"/></w:rPr><w:t>PHÓ CHÁNH VĂN PHÒNG</w:t></w:r></w:p>' +
+                    '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="26"/></w:rPr><w:t>Đồng chí Nguyễn Thị Phương</w:t></w:r></w:p>' +
+                  '</w:tc>' +
+                '</w:tr>' +
+              '</w:tbl>' +
+              '<w:sectPr>' +
+                '<w:pgSz w:w="12240" w:h="15840"/>' +
+                '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>' +
+              '</w:sectPr>' +
+            '</w:body>' +
+          '</w:document>'
+      };
+      var names = Object.keys(fileMap);
+      var entries = names.map(function(nm) {
+        var plain = enc.encode(fileMap[nm]);
+        return {
+          name: nm, nameBytes: enc.encode(nm), verMadeBy: 20, verNeeded: 20, flags: 0x0800,
+          method: 0, modTime: 0, modDate: 0x5821, crc32: crc32Bytes(plain),
+          compSize: plain.length, uncompSize: plain.length, extAttr: 0, rawCompressed: plain
+        };
+      });
+      return rebuildDocxZipBytesAsync({ entries: entries }, fileMap);
+    }
+
+    /* ---------- XML PARSING & OPENXML PATCHING ---------- */
+    var W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    function xLocal(n) { return n ? (n.localName || String(n.nodeName || '').replace(/^.*:/, '')) : ''; }
+    function xChildren(p, ln) {
+      var out = [];
+      if (!p || !p.childNodes) return out;
+      for (var i = 0; i < p.childNodes.length; i++) {
+        var c = p.childNodes[i];
+        if (c && c.nodeType === 1 && xLocal(c) === ln) out.push(c);
+      }
+      return out;
+    }
+    function xFirst(p, ln) { var l = xChildren(p, ln); return l.length ? l[0] : null; }
+    function xDesc(root, ln) {
+      var out = [];
+      (function walk(n) {
+        if (!n || !n.childNodes) return;
+        for (var i = 0; i < n.childNodes.length; i++) {
+          var c = n.childNodes[i];
+          if (c && c.nodeType === 1) { if (xLocal(c) === ln) out.push(c); walk(c); }
+        }
+      })(root);
+      return out;
+    }
+    function xHasAnc(node, ln) {
+      var cur = node ? node.parentNode : null;
+      while (cur && cur.nodeType === 1) { if (xLocal(cur) === ln) return true; cur = cur.parentNode; }
+      return false;
+    }
+    function xGetW(el, attr) {
+      if (!el) return null;
+      if (el.hasAttribute('w:' + attr)) return el.getAttribute('w:' + attr);
+      if (el.hasAttribute(attr)) return el.getAttribute(attr);
+      if (el.getAttributeNS) {
+        var v = el.getAttributeNS(W_NS, attr);
+        if (v !== null && v !== '') return v;
+      }
+      if (el.attributes) {
+        for (var i = 0; i < el.attributes.length; i++) {
+          var a = el.attributes[i];
+          var aLoc = a.localName || String(a.name || '').replace(/^.*:/, '');
+          if (aLoc === attr) return a.value;
+        }
+      }
+      return null;
+    }
+    function xSetW(el, attr, val) {
+      if (!el) return;
+      if (el.hasAttribute(attr) && !el.hasAttribute('w:' + attr)) el.removeAttribute(attr);
+      el.setAttribute('w:' + attr, String(val));
+    }
+    function xCreateW(doc, ln) {
+      return doc.createElementNS ? doc.createElementNS(W_NS, 'w:' + ln) : doc.createElement('w:' + ln);
+    }
+    function xEnsureW(doc, parent, ln, first) {
+      var ex = xFirst(parent, ln);
+      if (ex) return ex;
+      var c = xCreateW(doc, ln);
+      if (first && parent.firstChild) parent.insertBefore(c, parent.firstChild);
+      else parent.appendChild(c);
+      return c;
+    }
+    function xRemoveW(parent, ln) { xChildren(parent, ln).forEach(function(c) { parent.removeChild(c); }); }
+
+    function getPText(pNode) {
+      var runs = xChildren(pNode, 'r');
+      if (!runs.length) runs = xDesc(pNode, 'r');
+      var buf = [];
+      runs.forEach(function(r) {
+        for (var i = 0; i < r.childNodes.length; i++) {
+          var c = r.childNodes[i];
+          if (!c || c.nodeType !== 1) continue;
+          var ln = xLocal(c);
+          if (ln === 't') buf.push(c.textContent || '');
+          else if (ln === 'tab') buf.push('\t');
+          else if (ln === 'br') buf.push('\n');
+        }
+      });
+      return buf.join('');
+    }
+
+    function inspectPFmt(pNode) {
+      var pPr = xFirst(pNode, 'pPr');
+      var jc = pPr ? xFirst(pPr, 'jc') : null;
+      var ind = pPr ? xFirst(pPr, 'ind') : null;
+      var sp = pPr ? xFirst(pPr, 'spacing') : null;
+      var pBdr = pPr ? xFirst(pPr, 'pBdr') : null;
+      var runs = xChildren(pNode, 'r');
+      var textRuns = runs.filter(function(r) { return xChildren(r, 't').length > 0 && getPText(r).trim() !== ''; });
+      var sr = textRuns[0] || runs[0] || null;
+      if (textRuns.length > 1) {
+        var bestLen = -1;
+        textRuns.forEach(function(r) {
+          var l = getPText(r).trim().length;
+          if (l > bestLen) { bestLen = l; sr = r; }
+        });
+      }
+      var rPr = sr ? xFirst(sr, 'rPr') : null;
+      var pRPr = pPr ? xFirst(pPr, 'rPr') : null;
+      var on = function(n) {
+        if (!n) return false;
+        var v = xGetW(n, 'val');
+        if (v === null || v === undefined) return true;
+        var s = String(v).trim().toLowerCase();
+        return s !== '0' && s !== 'false' && s !== 'none' && s !== 'off' && s !== 'no';
+      };
+      var nonTnr = [];
+      runs.forEach(function(r) {
+        var rp = xFirst(r, 'rPr');
+        var rf = rp ? xFirst(rp, 'rFonts') : null;
+        if (!rf) return;
+        ['ascii', 'hAnsi', 'cs'].forEach(function(k) {
+          var fv = xGetW(rf, k);
+          if (fv && fv.toLowerCase() !== 'times new roman' && nonTnr.indexOf(fv) === -1) nonTnr.push(fv);
+        });
+      });
+      var uNode = (rPr && xFirst(rPr, 'u')) || (pRPr && xFirst(pRPr, 'u')) || null;
+      var szNode = (rPr && xFirst(rPr, 'sz')) || (pRPr && xFirst(pRPr, 'sz')) || null;
+      var bNode = (rPr && xFirst(rPr, 'b')) || (!rPr && pRPr && xFirst(pRPr, 'b')) || null;
+      var iNode = (rPr && xFirst(rPr, 'i')) || (!rPr && pRPr && xFirst(pRPr, 'i')) || null;
+      var anyUnderline = runs.some(function(r) {
+        var rp = xFirst(r, 'rPr');
+        var un = rp ? xFirst(rp, 'u') : null;
+        return !!(un && xGetW(un, 'val') && xGetW(un, 'val') !== 'none');
+      });
+      return {
+        jc: jc ? (xGetW(jc, 'val') || '') : '',
+        firstLineTwips: ind ? Number(xGetW(ind, 'firstLine') || 0) : 0,
+        afterTwips: sp ? Number(xGetW(sp, 'after') || 0) : 0,
+        beforeTwips: sp ? Number(xGetW(sp, 'before') || 0) : 0,
+        hasBottomBorder: !!(pBdr && xFirst(pBdr, 'bottom')),
+        bold: on(bNode),
+        italic: on(iNode),
+        underline: anyUnderline || !!(uNode && xGetW(uNode, 'val') && xGetW(uNode, 'val') !== 'none'),
+        szHalfPt: szNode ? Number(xGetW(szNode, 'val') || 0) : 0,
+        szRawAttr: szNode ? (xGetW(szNode, 'val') || '') : '',
+        iRawAttr: iNode ? (xGetW(iNode, 'val') === null ? '(không có val -> bật)' : ('val="' + xGetW(iNode, 'val') + '"')) : '',
+        nonTnrFonts: nonTnr
+      };
+    }
+
+    function applyRunPatch(doc, rNode, patch) {
+      if (!rNode || !patch) return;
+      var rPr = xEnsureW(doc, rNode, 'rPr', true);
+      if (patch.fontFamily) {
+        var rf = xEnsureW(doc, rPr, 'rFonts', true);
+        xSetW(rf, 'ascii', patch.fontFamily);
+        xSetW(rf, 'hAnsi', patch.fontFamily);
+        xSetW(rf, 'cs', patch.fontFamily);
+        ['asciiTheme', 'hAnsiTheme', 'cstheme', 'eastAsiaTheme'].forEach(function(t) { rf.removeAttribute('w:' + t); rf.removeAttribute(t); });
+      }
+      if (patch.colorBlack) {
+        var col = xEnsureW(doc, rPr, 'color', false);
+        xSetW(col, 'val', '000000');
+      }
+      if (patch.bold !== undefined) {
+        xRemoveW(rPr, 'b'); xRemoveW(rPr, 'bCs');
+        if (patch.bold) { rPr.appendChild(xCreateW(doc, 'b')); rPr.appendChild(xCreateW(doc, 'bCs')); }
+      }
+      if (patch.italic !== undefined) {
+        xRemoveW(rPr, 'i'); xRemoveW(rPr, 'iCs');
+        if (patch.italic) { rPr.appendChild(xCreateW(doc, 'i')); rPr.appendChild(xCreateW(doc, 'iCs')); }
+      }
+      if (patch.underline !== undefined) {
+        xRemoveW(rPr, 'u');
+        if (patch.underline) {
+          var u = xCreateW(doc, 'u');
+          xSetW(u, 'val', typeof patch.underline === 'string' ? patch.underline : 'single');
+          rPr.appendChild(u);
+        }
+      }
+      if (patch.szHalfPt) {
+        xSetW(xEnsureW(doc, rPr, 'sz', false), 'val', patch.szHalfPt);
+        xSetW(xEnsureW(doc, rPr, 'szCs', false), 'val', patch.szHalfPt);
+      }
+    }
+
+    function applyPPatch(doc, pNode, pPatch, rPatch) {
+      if (pPatch) {
+        var pPr = xEnsureW(doc, pNode, 'pPr', true);
+        if (pPatch.jc) xSetW(xEnsureW(doc, pPr, 'jc', false), 'val', pPatch.jc);
+        if (pPatch.firstLineTwips !== undefined) xSetW(xEnsureW(doc, pPr, 'ind', false), 'firstLine', pPatch.firstLineTwips);
+        if (pPatch.afterTwips !== undefined || pPatch.lineTwips !== undefined) {
+          var sp = xEnsureW(doc, pPr, 'spacing', false);
+          if (pPatch.beforeTwips !== undefined) xSetW(sp, 'before', pPatch.beforeTwips);
+          if (pPatch.afterTwips !== undefined) xSetW(sp, 'after', pPatch.afterTwips);
+          if (pPatch.lineTwips !== undefined) {
+            xSetW(sp, 'line', pPatch.lineTwips);
+            xSetW(sp, 'lineRule', pPatch.lineRule || 'exact');
+          }
+        }
+        if (pPatch.bottomSingleBorder) {
+          var pBdr = xEnsureW(doc, pPr, 'pBdr', false);
+          var btm = xEnsureW(doc, pBdr, 'bottom', false);
+          xSetW(btm, 'val', 'single'); xSetW(btm, 'sz', '6'); xSetW(btm, 'space', '1'); xSetW(btm, 'color', '000000');
+        }
+      }
+      if (rPatch) xDesc(pNode, 'r').forEach(function(r) { applyRunPatch(doc, r, rPatch); });
+    }
+
+    function replacePText(doc, pNode, newText, rPatch, pPatch) {
+      var runs = xChildren(pNode, 'r');
+      var target = null;
+      runs.forEach(function(r) {
+        var tNodes = xChildren(r, 't');
+        var hasDraw = xDesc(r, 'drawing').length > 0 || xDesc(r, 'pict').length > 0;
+        if (!target && (tNodes.length > 0 || !hasDraw)) target = r;
+        else if (target && !hasDraw && tNodes.length > 0) pNode.removeChild(r);
+      });
+      if (!target) { target = xCreateW(doc, 'r'); pNode.appendChild(target); }
+      ['t', 'tab', 'br'].forEach(function(ln) { xRemoveW(target, ln); });
+      String(newText).split('\n').forEach(function(line, idx) {
+        if (idx > 0) target.appendChild(xCreateW(doc, 'br'));
+        var t = xCreateW(doc, 't');
+        t.setAttribute('xml:space', 'preserve');
+        t.textContent = line;
+        target.appendChild(t);
+      });
+      applyPPatch(doc, pNode, pPatch || null, rPatch || null);
+    }
+
+    function insertSepAfterP(doc, pNode, sepTxt, szHalfPt, isBold) {
+      if (!pNode || !pNode.parentNode) return;
+      var nxt = pNode.nextSibling;
+      while (nxt && nxt.nodeType !== 1) nxt = nxt.nextSibling;
+      if (nxt && xLocal(nxt) === 'p' && /^[-–—*]{1,12}$/.test(getPText(nxt).trim())) return;
+      var np = xCreateW(doc, 'p');
+      replacePText(doc, np, sepTxt, { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: szHalfPt || 28, bold: !!isBold, italic: false }, { jc: 'center', firstLineTwips: 0, beforeTwips: 0, afterTwips: 120 });
+      if (pNode.nextSibling) pNode.parentNode.insertBefore(np, pNode.nextSibling);
+      else pNode.parentNode.appendChild(np);
+    }
+
+    function describeFmtFlags(fmt) {
+      if (!fmt) return '';
+      var parts = [];
+      if (fmt.szHalfPt > 0) parts.push((fmt.szHalfPt / 2) + 'pt [XML sz=' + fmt.szHalfPt + ']');
+      if (fmt.bold) parts.push('đậm');
+      if (fmt.italic) parts.push('nghiêng' + (fmt.iRawAttr ? (' [XML i ' + fmt.iRawAttr + ']') : ''));
+      if (fmt.underline) parts.push('gạch chân');
+      return parts.length ? (' (' + parts.join(', ') + ')') : '';
+    }
+
+    function stripVn(s) {
+      return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+    }
+    function twipsToMm(tw) {
+      return (Math.round((Number(tw || 0) / 56.6929) * 10) / 10).toString().replace('.', ',') + ' mm';
+    }
+
+    function detectUnitAndType(pInfos) {
+      var headerSlice = [];
+      for (var k = 0; k < Math.min(pInfos.length, 14); k++) {
+        var tk = pInfos[k].text.trim();
+        if (!tk) continue;
+        if (/^[-–]\s*/.test(tk) && !/^[-–]\s*$/.test(tk)) continue;
+        if (/^(Kính\s+gửi|Kính\s+trình)\s*:/i.test(tk)) break;
+        headerSlice.push(tk);
+      }
+      var topHeader = headerSlice.join('\n');
+      var top = pInfos.slice(0, 18).map(function(p) { return p.text.trim(); }).filter(Boolean).join('\n');
+      var normHeader = stripVn(topHeader).toUpperCase();
+      var norm = stripVn(top).toUpperCase();
+      var dUnit = '', dType = '';
+
+      // 1. Ưu tiên nhận diện từ dòng Số & ký hiệu (hỗ trợ cả Số bỏ trống chờ đóng số: "Số       -CV/ĐU")
+      var cm = top.match(/\bSố\s*:?\s*(?:\d+|\.{2,}|…+|\s*)\s*[-\/]\s*([A-Za-zĐđ]+)\s*[-\/]\s*([A-Za-zĐđ0-9]+)/i);
+      if (cm) {
+        var a = cm[1].toUpperCase(), b = cm[2].toUpperCase();
+        DOC_TYPES_CATALOG.forEach(function(t) { if (!dType && (t.abbr.toUpperCase() === a || t.abbr.toUpperCase() === b)) dType = t.key; });
+        UNITS_CATALOG.forEach(function(u) {
+          var sufs = (u.acceptedSuffixes || [u.codeSuffix]).map(function(x) { return x.toUpperCase(); });
+          if (!dUnit && (sufs.indexOf(b) !== -1 || sufs.indexOf(a) !== -1)) dUnit = u.key;
+        });
+      }
+
+      // 2. Nếu chưa thấy từ Số & ký hiệu, chỉ kiểm tra phần tiêu đề cơ quan phía trên (trước Kính gửi)
+      if (!dUnit) {
+        if (/\bUY BAN KIEM TRA\b/.test(normHeader)) dUnit = 'UBKT_DANG_UY';
+        else if (/\bBAN XAY DUNG DANG\b/.test(normHeader)) dUnit = 'BAN_XAY_DUNG_DANG';
+        else if (/\bVAN PHONG\b/.test(normHeader)) dUnit = 'VAN_PHONG_DANG_UY';
+        else if (/\bCHI BO\b/.test(normHeader)) dUnit = 'CHI_BO_TRUC_THUOC';
+        else if (/\bDANG BO XA LE NINH\b/.test(normHeader) && /\bDANG UY\b/.test(normHeader)) dUnit = 'DANG_UY_TRUC_THUOC';
+        else if (/\bDANG UY XA LE NINH\b/.test(normHeader)) dUnit = 'DANG_UY';
+      }
+
+      // 3. Nhận diện loại văn bản
+      if (!dType) {
+        for (var i = 0; i < Math.min(pInfos.length, 16); i++) {
+          var lc = pInfos[i].text.trim(), ln = stripVn(lc).toUpperCase();
+          for (var j = 0; j < DOC_TYPES_CATALOG.length; j++) {
+            var tm = DOC_TYPES_CATALOG[j], tn = stripVn(tm.label).toUpperCase();
+            if (ln === tn || (tm.hasDocTypeHeading && ln.indexOf(tn + ' ') === 0 && lc === lc.toUpperCase())) { dType = tm.key; break; }
+          }
+          if (dType) break;
+        }
+        if (!dType && /\bKINH GUI\s*:/.test(norm)) dType = 'CONG_VAN';
+      }
+      return { unitKey: dUnit, docTypeKey: dType };
+    }
+
+    function analyzeDocxXml(xmlString, opts) {
+      var o = opts || {};
+      var dp = o.domParser || new DOMParser();
+      var xmlDoc = dp.parseFromString(xmlString, 'application/xml');
+      if (xmlDoc.getElementsByTagName('parsererror').length) throw new Error('Cấu trúc XML trong word/document.xml bị lỗi.');
+      var allP = xDesc(xmlDoc, 'p');
+      var pInfos = allP.map(function(p, idx) {
+        return { index: idx, node: p, inTable: xHasAnc(p, 'tbl'), text: getPText(p), fmt: inspectPFmt(p) };
+      });
+      var det = detectUnitAndType(pInfos);
+      var unitMeta = UNITS_CATALOG.filter(function(u) { return u.key === (o.unitKey || det.unitKey || 'DANG_UY'); })[0] || UNITS_CATALOG[0];
+      var typeMeta = DOC_TYPES_CATALOG.filter(function(t) { return t.key === (o.docTypeKey || det.docTypeKey || 'BAO_CAO'); })[0] || DOC_TYPES_CATALOG[0];
+      var learned = Array.isArray(o.learnedRules) ? o.learnedRules : state.learnedRules;
+      var issues = [];
+      var pushIssue = function(it) {
+        issues.push(Object.assign({
+          id: 'ISS_' + (issues.length + 1) + '_' + it.code,
+          selected: !!it.autoFix,
+          layer: 'BASE_05HD',
+          layerLabel: 'Gốc 05-HD/VPTW',
+          severity: 'warning',
+          customReplacement: it.proposedAfterText !== undefined ? it.proposedAfterText : undefined
+        }, it));
+      };
+
+      if ((unitMeta.forbiddenDocTypes || []).indexOf(typeMeta.key) !== -1) {
+        pushIssue({
+          code: 'QD399-THAM-QUYEN', layer: 'UNIT_TYPE_399', layerLabel: 'Đặc thù Đơn vị · 399-QĐ/TW',
+          severity: 'critical', autoFix: false,
+          location: 'Thẩm quyền ban hành (' + unitMeta.label + ')',
+          title: 'Đơn vị không có thẩm quyền ban hành thể loại "' + typeMeta.label + '"',
+          beforeDisplay: unitMeta.label + ' phát hành: ' + typeMeta.label,
+          afterDisplay: 'Chuyển trình cấp có thẩm quyền hoặc đổi sang thể loại phù hợp (Công văn, Báo cáo, Thông báo, Kế hoạch, Tờ trình...)',
+          ruleRef: unitMeta.authorityRef
+        });
+      } else if ((unitMeta.btvOnlyDocTypes || []).indexOf(typeMeta.key) !== -1) {
+        var fullU = stripVn(pInfos.map(function(x) { return x.text; }).join('\n')).toUpperCase();
+        if (!/\bBAN THUONG VU\b/.test(fullU)) {
+          pushIssue({
+            code: 'QD399-THAM-QUYEN-BTV', layer: 'UNIT_TYPE_399', layerLabel: 'Đặc thù Đơn vị · 399-QĐ/TW',
+            autoFix: false, location: 'Thẩm quyền ký ban hành (' + typeMeta.label + ')',
+            title: 'Thể loại "' + typeMeta.label + '" thuộc thẩm quyền Ban Thường vụ (T/M BAN THƯỜNG VỤ)',
+            beforeDisplay: 'Chưa thấy ghi rõ "BAN THƯỜNG VỤ" / "T/M BAN THƯỜNG VỤ"',
+            afterDisplay: 'Kiểm tra chủ thể ban hành là Ban Thường vụ Đảng ủy và ghi quyền hạn ký "T/M BAN THƯỜNG VỤ"',
+            ruleRef: unitMeta.authorityRef
+          });
+        }
+      }
+
+      xDesc(xmlDoc, 'sectPr').forEach(function(sect, sIdx) {
+        var pgSz = xFirst(sect, 'pgSz');
+        var ori = pgSz ? (xGetW(pgSz, 'orient') || 'portrait') : 'portrait';
+        var w = pgSz ? Number(xGetW(pgSz, 'w') || 0) : 0, h = pgSz ? Number(xGetW(pgSz, 'h') || 0) : 0;
+        var ew = ori === 'landscape' ? 16838 : 11906, eh = ori === 'landscape' ? 11906 : 16838;
+        if (!pgSz || Math.abs(w - ew) > 85 || Math.abs(h - eh) > 85) {
+          pushIssue({
+            code: 'HD05-KHO-GIAY-A4', autoFix: true,
+            fixAction: { kind: 'FIX_PAGE_SIZE', sectIndex: sIdx, w: ew, h: eh, orient: ori },
+            location: 'Cấu trúc trang (Section ' + (sIdx + 1) + ')',
+            title: 'Khổ giấy chưa đúng chuẩn A4 (210 × 297 mm)',
+            beforeDisplay: w ? (twipsToMm(w) + ' × ' + twipsToMm(h)) : 'Chưa khai báo A4',
+            afterDisplay: ori === 'landscape' ? '297 × 210 mm (A4 ngang)' : '210 × 297 mm (A4 đứng)',
+            ruleRef: 'Mục IV.3 Hướng dẫn số 05-HD/VPTW (tr. 28).'
+          });
+        }
+        var pgMar = xFirst(sect, 'pgMar');
+        var mT = pgMar ? Number(xGetW(pgMar, 'top') || 0) : 0, mB = pgMar ? Number(xGetW(pgMar, 'bottom') || 0) : 0;
+        var mL = pgMar ? Number(xGetW(pgMar, 'left') || 0) : 0, mR = pgMar ? Number(xGetW(pgMar, 'right') || 0) : 0;
+        if (!pgMar || Math.abs(mT - 1134) > 50 || Math.abs(mB - 1134) > 50 || Math.abs(mL - 1701) > 50 || Math.abs(mR - 850) > 50) {
+          pushIssue({
+            code: 'HD05-DINH-LE-TRANG', autoFix: true,
+            fixAction: { kind: 'FIX_PAGE_MARGINS', sectIndex: sIdx, top: 1134, bottom: 1134, left: 1701, right: 850 },
+            location: 'Định lề trang A4 (Section ' + (sIdx + 1) + ')',
+            title: 'Định lề trang chưa khớp chuẩn 20 – 20 – 30 – 15 mm',
+            beforeDisplay: 'Trên ' + twipsToMm(mT) + ' · Dưới ' + twipsToMm(mB) + ' · Trái ' + twipsToMm(mL) + ' · Phải ' + twipsToMm(mR),
+            afterDisplay: 'Trên 20 mm · Dưới 20 mm · Trái 30 mm · Phải 15 mm',
+            ruleRef: 'Mục IV.4 và Phụ lục 1 Hướng dẫn số 05-HD/VPTW.'
+          });
+        }
+      });
+
+      var badFonts = [];
+      pInfos.forEach(function(pi) { pi.fmt.nonTnrFonts.forEach(function(f) { if (badFonts.indexOf(f) === -1) badFonts.push(f); }); });
+      if (badFonts.length) {
+        pushIssue({
+          code: 'HD05-PHONG-CHU', autoFix: true, fixAction: { kind: 'NORMALIZE_ALL_FONTS_TNR' },
+          location: 'Phông chữ toàn văn bản',
+          title: 'Phát hiện phông chữ khác Times New Roman (' + badFonts.join(', ') + ')',
+          beforeDisplay: 'Phông hiện tại: ' + badFonts.join(', '),
+          afterDisplay: 'Times New Roman (Unicode), màu đen',
+          ruleRef: 'Mục IV.1, IV.2 và Phụ lục 2 Hướng dẫn số 05-HD/VPTW.'
+        });
+      }
+
+      var mottoP = null;
+      for (var mi = 0; mi < Math.min(pInfos.length, 15); mi++) {
+        if (/\bDANG CONG SAN VIET NAM\b/.test(stripVn(pInfos[mi].text.trim()).toUpperCase())) { mottoP = pInfos[mi]; break; }
+      }
+      if (!mottoP) {
+        pushIssue({
+          code: 'HD05-TIEU-DE-DANG-THIEU', severity: 'critical', autoFix: false,
+          location: 'Đầu trang 1 (Ô phải)', title: 'Thiếu tiêu đề "ĐẢNG CỘNG SẢN VIỆT NAM"',
+          beforeDisplay: '(Không tìm thấy tiêu đề Đảng)', afterDisplay: 'ĐẢNG CỘNG SẢN VIỆT NAM (15pt, IN HOA, đứng, đậm, gạch ngang dưới)',
+          ruleRef: 'Mục I.1 và Phụ lục 2 Mục 1 Hướng dẫn số 05-HD/VPTW.'
+        });
+      } else if (mottoP.text.trim() !== 'ĐẢNG CỘNG SẢN VIỆT NAM' || (mottoP.fmt.szHalfPt > 0 && mottoP.fmt.szHalfPt !== 30) || !mottoP.fmt.bold || mottoP.fmt.italic) {
+        pushIssue({
+          code: 'HD05-TIEU-DE-DANG', autoFix: true,
+          fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: mottoP.index, newText: 'ĐẢNG CỘNG SẢN VIỆT NAM', rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 30, bold: true, italic: false }, pPatch: { jc: 'center', bottomSingleBorder: !mottoP.fmt.hasBottomBorder } },
+          proposedAfterText: 'ĐẢNG CỘNG SẢN VIỆT NAM',
+          location: 'Đoạn #' + (mottoP.index + 1) + ' (Tiêu đề Đảng)',
+          title: 'Tiêu đề "ĐẢNG CỘNG SẢN VIỆT NAM" chưa đúng IN HOA 15pt đứng đậm',
+          beforeDisplay: '"' + mottoP.text.trim() + '"', afterDisplay: '"ĐẢNG CỘNG SẢN VIỆT NAM" (15pt, IN HOA, đứng, đậm, kẻ ngang dưới)',
+          ruleRef: 'Mục I.1 và Phụ lục 2 Mục 1 Hướng dẫn số 05-HD/VPTW.'
+        });
+      }
+
+      for (var hi = 0; hi < Math.min(pInfos.length, 10); hi++) {
+        var hp = pInfos[hi], ht = hp.text.trim();
+        if (!ht) continue;
+        var hu = stripVn(ht).toUpperCase(), expP = stripVn(unitMeta.parentHeader).toUpperCase();
+        if (hu === expP && (hp.fmt.bold || hp.fmt.italic || (hp.fmt.szHalfPt > 0 && hp.fmt.szHalfPt !== 28) || ht !== ht.toUpperCase())) {
+          pushIssue({
+            code: 'HD05-CO-QUAN-CAP-TREN', layer: 'UNIT_TYPE_399', layerLabel: 'Đặc thù Đơn vị · 05-HD', autoFix: true,
+            fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: hp.index, newText: ht.toUpperCase(), rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: false, italic: false }, pPatch: { jc: 'center' } },
+            proposedAfterText: ht.toUpperCase(), location: 'Đoạn #' + (hp.index + 1) + ' (Cơ quan cấp trên)',
+            title: 'Tên cơ quan cấp trên phải IN HOA 14pt đứng, KHÔNG in đậm',
+            beforeDisplay: '"' + ht + '"', afterDisplay: '"' + ht.toUpperCase() + '" (14pt, đứng, không đậm)',
+            ruleRef: 'Mục I.2.2 và Phụ lục 2 Mục 2a Hướng dẫn số 05-HD/VPTW.'
+          });
+        }
+        var mAl = (unitMeta.acceptedAgencyAliases || []).some(function(al) {
+          var an = stripVn(al).toUpperCase();
+          return hu === an || (unitMeta.key === 'CHI_BO_TRUC_THUOC' && hu.indexOf('CHI BO ') === 0) || (unitMeta.key === 'DANG_UY_TRUC_THUOC' && hu.indexOf('DANG UY ') === 0 && hu.indexOf('XA LE NINH') === -1);
+        });
+        if (mAl && hu !== expP) {
+          var nxtA = pInfos[hi + 1] ? pInfos[hi + 1].text.trim() : '';
+          var hasStar = nxtA === '*' || /\*$/.test(ht);
+          if (!hp.fmt.bold || hp.fmt.italic || (hp.fmt.szHalfPt > 0 && hp.fmt.szHalfPt !== 28) || ht !== ht.toUpperCase() || !hasStar) {
+            pushIssue({
+              code: 'HD05-CO-QUAN-BAN-HANH', layer: 'UNIT_TYPE_399', layerLabel: 'Đặc thù Đơn vị · 05-HD', autoFix: true,
+              fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: hp.index, newText: ht.toUpperCase(), rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: true, italic: false }, pPatch: { jc: 'center' }, insertSeparatorAfter: !hasStar ? '*' : '' },
+              proposedAfterText: ht.toUpperCase(), location: 'Đoạn #' + (hp.index + 1) + ' (Cơ quan ban hành)',
+              title: 'Tên cơ quan ban hành phải IN HOA 14pt đứng đậm + dấu sao (*) bên dưới',
+              beforeDisplay: '"' + ht + '"', afterDisplay: '"' + ht.toUpperCase() + '" (14pt, đậm + * bên dưới)',
+              ruleRef: 'Mục I.2.2 và Phụ lục 2 Mục 2b Hướng dẫn số 05-HD/VPTW.'
+            });
+          }
+        }
+      }
+
+      for (var ni = 0; ni < Math.min(pInfos.length, 16); ni++) {
+        var np = pInfos[ni], nr = np.text.trim();
+        var ms = nr.match(/^Số(\s*)(:?)\s*(\d+|\.{2,}|…+)?\s*([-\/])\s*([A-Za-zĐđ]+)\s*([-\/])\s*([A-Za-zĐđ0-9]+)$/i);
+        if (ms) {
+          var rawNumPart = ms[3] || '';
+          var pad = /^\d+$/.test(rawNumPart) && Number(rawNumPart) > 0 && Number(rawNumPart) < 10 && rawNumPart.length === 1 ? ('0' + Number(rawNumPart)) : rawNumPart;
+          var sufs = (unitMeta.acceptedSuffixes || [unitMeta.codeSuffix]).map(function(s) { return s.toUpperCase(); });
+          var sufOk = sufs.indexOf(ms[7].toUpperCase()) !== -1;
+          var numDisplay = pad ? (' ' + pad) : (ms[1] ? ms[1] : '     ');
+          var targetSo = 'Số' + numDisplay + '-' + typeMeta.abbr + '/' + (sufOk ? ms[7].toUpperCase() : unitMeta.codeSuffix);
+          if (ms[2] === ':' || pad !== rawNumPart || ms[4] !== '-' || ms[6] !== '/' || ms[5].toUpperCase() !== typeMeta.abbr.toUpperCase() || !sufOk || (np.fmt.szHalfPt > 0 && np.fmt.szHalfPt !== 28) || np.fmt.bold || np.fmt.italic) {
+            pushIssue({
+              code: 'HD05-SO-KY-HIEU', layer: (!sufOk || ms[5].toUpperCase() !== typeMeta.abbr.toUpperCase()) ? 'UNIT_TYPE_399' : 'BASE_05HD',
+              layerLabel: (!sufOk || ms[5].toUpperCase() !== typeMeta.abbr.toUpperCase()) ? 'Đặc thù Đơn vị · 05-HD' : 'Gốc 05-HD/VPTW',
+              autoFix: true,
+              fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: np.index, newText: targetSo, rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: false, italic: false }, pPatch: { jc: 'center' } },
+              proposedAfterText: targetSo, location: 'Đoạn #' + (np.index + 1) + ' (Số và ký hiệu)',
+              title: 'Số & ký hiệu chưa đúng chuẩn 05-HD/VPTW' + (ms[2] === ':' ? ' (dư dấu hai chấm ":")' : ''),
+              beforeDisplay: '"' + nr + '"' + describeFmtFlags(np.fmt), afterDisplay: '"' + targetSo + '" (14pt, đứng, không dấu ":")',
+              ruleRef: 'Mục I.3.2.2 và Phụ lục 2 Mục 3 Hướng dẫn số 05-HD/VPTW.'
+            });
+          }
+          break;
+        }
+      }
+
+      for (var di = 0; di < Math.min(pInfos.length, 18); di++) {
+        var dp2 = pInfos[di], dr = dp2.text.trim();
+        var md = dr.match(/^([^,\n]{2,40}),\s*ngày(\s+)(\d{1,2}|\.{2,}|…+)?\s*tháng(\s+)(\d{1,2}|\.{2,}|…+)?\s*năm\s+(\d{4})$/i);
+        if (md) {
+          var dToken = md[3] || '';
+          var mToken = md[5] || '';
+          var df = /^\d+$/.test(dToken) ? (Number(dToken) < 10 ? ('0' + Number(dToken)) : String(Number(dToken))) : dToken;
+          var mf = /^\d+$/.test(mToken) ? (Number(mToken) < 3 ? ('0' + Number(mToken)) : String(Number(mToken))) : mToken;
+          var plN = stripVn(md[1].trim()).toUpperCase();
+          var pl = (plN === 'XA LE NINH' || plN === 'LE NINH') ? 'Lệ Ninh' : md[1].trim();
+          var dayPart = df ? (' ' + df + ' ') : (md[2] || '      ');
+          var monthPart = mf ? (' ' + mf + ' ') : (md[4] || '    ');
+          var tgtD = pl + ', ngày' + dayPart + 'tháng' + monthPart + 'năm ' + md[6];
+          if (dr !== tgtD || !dp2.fmt.italic || dp2.fmt.bold || (dp2.fmt.szHalfPt > 0 && dp2.fmt.szHalfPt !== 28)) {
+            pushIssue({
+              code: 'HD05-DIA-DANH-NGAY-THANG', autoFix: true,
+              fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: dp2.index, newText: tgtD, rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: false, italic: true } },
+              proposedAfterText: tgtD, location: 'Đoạn #' + (dp2.index + 1) + ' (Địa danh & ngày tháng)',
+              title: 'Địa danh, ngày tháng cần 14pt in nghiêng, thêm 0 cho ngày < 10 và tháng 01, 02',
+              beforeDisplay: '"' + dr + '"' + describeFmtFlags(dp2.fmt), afterDisplay: '"' + tgtD + '" (14pt, in nghiêng)',
+              ruleRef: 'Mục I.4.2.2 và Phụ lục 2 Mục 4 Hướng dẫn số 05-HD/VPTW.'
+            });
+          }
+          break;
+        }
+      }
+
+      var titleIdx = -1;
+      if (typeMeta.hasDocTypeHeading) {
+        var expT = typeMeta.label.toUpperCase(), expTN = stripVn(expT);
+        for (var ti = 0; ti < Math.min(pInfos.length, 22); ti++) {
+          var tp = pInfos[ti];
+          if (tp.inTable) continue;
+          var tc = tp.text.trim();
+          if (stripVn(tc).toUpperCase() === expTN) {
+            titleIdx = ti;
+            if (tc !== expT || !tp.fmt.bold || tp.fmt.italic || tp.fmt.szHalfPt < 30 || tp.fmt.szHalfPt > 32 || tp.fmt.jc !== 'center') {
+              pushIssue({
+                code: 'HD05-TEN-LOAI-VB', autoFix: true,
+                fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: tp.index, newText: expT, rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 30, bold: true, italic: false }, pPatch: { jc: 'center', firstLineTwips: 0 } },
+                proposedAfterText: expT, location: 'Đoạn #' + (tp.index + 1) + ' (Tên loại văn bản)',
+                title: 'Tên loại văn bản "' + expT + '" phải IN HOA 15–16pt đứng đậm, căn giữa',
+                beforeDisplay: '"' + tc + '"', afterDisplay: '"' + expT + '" (15pt, IN HOA, đậm, căn giữa)',
+                ruleRef: 'Mục I.5.2 và Phụ lục 2 Mục 5a Hướng dẫn số 05-HD/VPTW.'
+              });
+            }
+            var ap = pInfos[ti + 1];
+            if (ap && !ap.inTable && ap.text.trim() && !/^[-–—*]+$/.test(ap.text.trim())) {
+              var afterAp = pInfos[ti + 2] ? pInfos[ti + 2].text.trim() : '';
+              var has5 = /^-{5}$/.test(afterAp) || ap.fmt.hasBottomBorder;
+              if (!ap.fmt.bold || ap.fmt.italic || ap.fmt.szHalfPt < 28 || ap.fmt.szHalfPt > 30 || !has5) {
+                pushIssue({
+                  code: 'HD05-TRICH-YEU-VB', autoFix: true,
+                  fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: ap.index, newText: ap.text.trim(), rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: true, italic: false }, pPatch: { jc: 'center', firstLineTwips: 0 }, insertSeparatorAfter: !has5 ? '-----' : '' },
+                  proposedAfterText: ap.text.trim(), location: 'Đoạn #' + (ap.index + 1) + ' (Trích yếu nội dung)',
+                  title: 'Trích yếu phải chữ đứng ĐẬM 14–15pt (không nghiêng) + 05 dấu gạch nối (-----) bên dưới',
+                  beforeDisplay: '"' + ap.text.trim() + '"', afterDisplay: '"' + ap.text.trim() + '" (14pt, đứng, đậm + -----)',
+                  ruleRef: 'Mục I.5.2 và Phụ lục 2 Mục 5b Hướng dẫn số 05-HD/VPTW.'
+                });
+              }
+            }
+            break;
+          }
+        }
+      } else if (typeMeta.key === 'CONG_VAN' && !pInfos.slice(0, 22).some(function(p) { return /\bKính\s+gửi\s*:/i.test(p.text); })) {
+        pushIssue({
+          code: 'HD05-CONG-VAN-KINH-GUI', layer: 'UNIT_TYPE_399', layerLabel: 'Đặc thù Công văn · 05-HD', autoFix: false,
+          location: 'Phần mở đầu Công văn', title: 'Công văn thiếu dòng "Kính gửi:" (14pt, in nghiêng)',
+          beforeDisplay: '(Chưa có dòng Kính gửi:)', afterDisplay: 'Bổ sung "Kính gửi: ..." cỡ 14pt in nghiêng',
+          ruleRef: 'Phụ lục 2 Mục 5b và Mục 10a Hướng dẫn số 05-HD/VPTW.'
+        });
+      }
+      if (typeMeta.requiresKinhTrinh && !pInfos.slice(0, 25).some(function(p) { return /\bKính\s+(trình|gửi)\s*:/i.test(p.text); })) {
+        pushIssue({
+          code: 'HD05-TO-TRINH-KINH-TRINH', layer: 'UNIT_TYPE_399', layerLabel: 'Đặc thù Tờ trình · 05-HD', autoFix: false,
+          location: 'Phần mở đầu Tờ trình', title: 'Tờ trình nên có dòng "Kính trình:" hoặc "Kính gửi:" (14pt nghiêng)',
+          beforeDisplay: '(Chưa có dòng Kính trình / Kính gửi)', afterDisplay: 'Bổ sung "Kính trình: ..." cỡ 14pt in nghiêng',
+          ruleRef: 'Phụ lục 2 Mục 10a Hướng dẫn số 05-HD/VPTW.'
+        });
+      }
+
+      var basisIdx = [], checkedOld = {};
+      pInfos.forEach(function(pi, i) { if (!pi.inTable && /^[-–]\s*Căn\s+cứ(?=\s|$|:|,)/i.test(pi.text.trim())) basisIdx.push(i); });
+      basisIdx.forEach(function(pos, ord) {
+        var bp = pInfos[pos], bt = bp.text.trim(), nxt = bt.replace(/^[–]\s*/, '- '), isLast = ord === basisIdx.length - 1;
+        if (/36-HD\/VPTW/i.test(nxt)) { checkedOld[bp.index] = true; nxt = nxt.replace(/Hướng dẫn(?:\s+số)?\s*36-HD\/VPTW(?:\s*ngày\s*0?4\/0?3\/2018|\s*ngày\s*0?4\s*tháng\s*0?3\s*năm\s*2018)?/gi, 'Hướng dẫn số 05-HD/VPTW ngày 27/5/2026').replace(/36-HD\/VPTW/gi, '05-HD/VPTW'); }
+        if (/66-QĐ\/TW/i.test(nxt)) { checkedOld[bp.index] = true; nxt = nxt.replace(/Quy định(?:\s+số)?\s*66-QĐ\/TW(?:\s*ngày\s*0?6\/0?2\/2017)?/gi, 'Quy định số 399-QĐ/TW ngày 09/01/2026').replace(/66-QĐ\/TW/gi, '399-QĐ/TW'); }
+        if (!isLast && !/;\s*$/.test(nxt)) nxt = nxt.replace(/[.,:]?\s*$/, ';');
+        else if (isLast && !/[;,]\s*$/.test(nxt)) nxt = nxt.replace(/[.]?\s*$/, ',');
+        if (nxt !== bt || bp.fmt.italic || bp.fmt.szHalfPt !== 28) {
+          pushIssue({
+            code: /36-HD|66-QĐ/i.test(bt) ? 'HD05-CAN-CU-HET-HIEU-LUC' : 'HD05-DONG-CAN-CU',
+            severity: /36-HD|66-QĐ/i.test(bt) ? 'critical' : 'warning', autoFix: true,
+            fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: bp.index, newText: nxt, rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: false, italic: false }, pPatch: { jc: 'both', firstLineTwips: 567, afterTwips: 120, lineTwips: 380, lineRule: 'exact' } },
+            proposedAfterText: nxt, location: 'Đoạn #' + (bp.index + 1) + ' (Dòng căn cứ)',
+            title: /36-HD|66-QĐ/i.test(bt) ? 'Viện dẫn văn bản thể thức cũ đã hết hiệu lực (36-HD/VPTW hoặc 66-QĐ/TW)' : 'Dòng căn cứ phải chữ đứng 14pt và đúng dấu câu cuối dòng (; / ,)',
+            beforeDisplay: '"' + bt + '"', afterDisplay: '"' + nxt + '" (14pt, đứng, lùi 10 mm)',
+            ruleRef: 'Quy định số 399-QĐ/TW & Mục I.6.2, Phụ lục 2 Mục 6 Hướng dẫn số 05-HD/VPTW.'
+          });
+        }
+      });
+
+      var bodyIdx = [], bodyProbs = [];
+      for (var bi = (titleIdx >= 0 ? titleIdx + 2 : 3); bi < pInfos.length; bi++) {
+        var bp2 = pInfos[bi];
+        if (bp2.inTable) continue;
+        var bt2 = bp2.text.trim();
+        if (!bt2 || /^[-–—*]+$/.test(bt2) || /^[-–]\s*Căn\s+cứ(?=\s|$|:|,)/i.test(bt2) || /^(Nơi\s+nhận|Kính\s+gửi|Kính\s+trình)\s*:/i.test(bt2)) continue;
+        if (bt2.length < 35 && bt2 === bt2.toUpperCase()) continue;
+        if (bi > pInfos.length - 6 && bt2.length < 35 && bp2.fmt.bold) continue;
+        var bSz = bp2.fmt.szHalfPt > 0 && (bp2.fmt.szHalfPt < 28 || bp2.fmt.szHalfPt > 30);
+        var bJc = bp2.fmt.jc !== 'both', bInd = bp2.fmt.firstLineTwips < 450 || bp2.fmt.firstLineTwips > 720, bSp = (bp2.fmt.afterTwips + bp2.fmt.beforeTwips) < 110;
+        if (bSz || bJc || bInd || bSp) {
+          bodyIdx.push(bp2.index);
+          if (bSz && bodyProbs.indexOf('cỡ chữ') === -1) bodyProbs.push('cỡ chữ');
+          if (bJc && bodyProbs.indexOf('chưa căn đều 2 bên') === -1) bodyProbs.push('chưa căn đều 2 bên');
+          if (bInd && bodyProbs.indexOf('chưa lùi đầu dòng 10 mm') === -1) bodyProbs.push('chưa lùi đầu dòng 10 mm');
+          if (bSp && bodyProbs.indexOf('cách đoạn < 6pt') === -1) bodyProbs.push('cách đoạn < 6pt');
+        }
+      }
+      if (bodyIdx.length) {
+        pushIssue({
+          code: 'HD05-THE-THUC-NOI-DUNG', autoFix: true, fixAction: { kind: 'FORMAT_BODY_PARAGRAPHS', pIndices: bodyIdx },
+          location: bodyIdx.length + ' đoạn nội dung chính',
+          title: 'Đoạn văn nội dung chưa đúng 14pt, Justify, lùi đầu dòng 10 mm, cách đoạn ≥ 6pt',
+          beforeDisplay: bodyIdx.length + ' đoạn đang bị: ' + bodyProbs.join(', '),
+          afterDisplay: '14pt đứng, căn đều 2 bên, lùi 10 mm, cách đoạn 6pt, giãn dòng 19pt (giữ nguyên bảng biểu)',
+          ruleRef: 'Mục I.6.2 và Phụ lục 2 Mục 6 Hướng dẫn số 05-HD/VPTW.'
+        });
+      }
+
+      pInfos.forEach(function(pi, idx) {
+        var st = pi.text.trim();
+        if (!st || st.length > 80) return;
+        var ma = st.match(/^(TM|KT|TL)\.?\s+(.+)$/i);
+        if (ma) {
+          var pr = ma[1].toUpperCase(), sp = pr === 'TM' ? 'T/M' : (pr === 'KT' ? 'K/T' : 'T/L');
+          var fx = (unitMeta.signingRegime === 'HEAD_AGENCY' && sp === 'T/M') ? ((unitMeta.allowedSignTitles && unitMeta.allowedSignTitles[0]) || 'CHÁNH VĂN PHÒNG') : (sp + ' ' + ma[2].trim().toUpperCase());
+          pushIssue({
+            code: 'HD05-QUYEN-HAN-KY', layer: 'UNIT_TYPE_399', layerLabel: 'Đặc thù Đơn vị · 05-HD', severity: 'critical', autoFix: true,
+            fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: pi.index, newText: fx, rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: true, italic: false }, pPatch: { jc: 'center', firstLineTwips: 0 } },
+            proposedAfterText: fx, location: 'Đoạn #' + (pi.index + 1) + ' (Quyền hạn ký)',
+            title: 'Quyền hạn ký phải có dấu gạch chéo ("T/M", "K/T", "T/L"), không dùng dấu chấm',
+            beforeDisplay: '"' + st + '"', afterDisplay: '"' + fx + '" (14pt, IN HOA, đậm)',
+            ruleRef: 'Mục I.7.1.4 Hướng dẫn số 05-HD/VPTW; ' + unitMeta.authorityRef
+          });
+        }
+        var mt = st.match(/^(Đồng\s+chí|Đ\/c|ThS\.?|TS\.?|PGS\.?\s*TS\.?|GS\.?\s*TS\.?)\s+([A-ZÀ-ỸĐ][a-zà-ỹđ]+(?:\s+[A-ZÀ-ỸĐ][a-zà-ỹđ]+){1,5})$/);
+        if (mt && idx > pInfos.length - 12) {
+          pushIssue({
+            code: 'HD05-HO-TEN-NGUOI-KY', autoFix: true,
+            fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: pi.index, newText: mt[2].trim(), rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: true, italic: false }, pPatch: { jc: 'center', firstLineTwips: 0 } },
+            proposedAfterText: mt[2].trim(), location: 'Đoạn #' + (pi.index + 1) + ' (Họ tên người ký)',
+            title: 'Không ghi danh xưng "Đồng chí", học hàm, học vị trước họ và tên người ký',
+            beforeDisplay: '"' + st + '"', afterDisplay: '"' + mt[2].trim() + '" (14pt, đứng, đậm)',
+            ruleRef: 'Mục I.7.2 và Phụ lục 2 Mục 7c Hướng dẫn số 05-HD/VPTW.'
+          });
+        }
+      });
+
+      for (var nni = 0; nni < pInfos.length; nni++) {
+        var nnp = pInfos[nni], nnt = nnp.text.trim();
+        if (/^Nơi\s+nhận\s*:?$/i.test(nnt)) {
+          if (nnt !== 'Nơi nhận:' || nnp.fmt.bold || nnp.fmt.italic || !nnp.fmt.underline || (nnp.fmt.szHalfPt > 0 && nnp.fmt.szHalfPt !== 28)) {
+            pushIssue({
+              code: 'HD05-NOI-NHAN-TIEU-DE', autoFix: true,
+              fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: nnp.index, newText: 'Nơi nhận:', rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: false, italic: false, underline: 'single' }, pPatch: { jc: 'left', firstLineTwips: 0 } },
+              proposedAfterText: 'Nơi nhận:', location: 'Đoạn #' + (nnp.index + 1) + ' (Nơi nhận)',
+              title: '"Nơi nhận:" phải cỡ 14pt đứng, CÓ gạch chân (không đậm, không nghiêng)',
+              beforeDisplay: '"' + nnt + '"' + describeFmtFlags(nnp.fmt) + (!nnp.fmt.underline ? ' [chưa gạch chân]' : ''),
+              afterDisplay: '"Nơi nhận:" (14pt, đứng, gạch chân)',
+              ruleRef: 'Mục I.9.2.5 và Phụ lục 2 Mục 9a Hướng dẫn số 05-HD/VPTW.'
+            });
+          }
+          var rItems = [];
+          for (var ri = nni + 1; ri < Math.min(pInfos.length, nni + 18); ri++) {
+            var rpi = pInfos[ri], rc = rpi.text.trim();
+            if (!rc) continue;
+            if (/^[-–+]\s*/.test(rc) || /^Lưu\b/i.test(rc)) rItems.push(rpi);
+            else if (rpi.node.parentNode !== nnp.node.parentNode) break;
+          }
+          rItems.forEach(function(rpi, ord) {
+            var roRaw = rpi.text.trim();
+            var ro = roRaw.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ');
+            var rf = ro.replace(/^[–+]\s*/, '- ');
+            if (!/^-\s+/.test(rf)) rf = '- ' + rf;
+            var isSave = /^-\s*Lưu\b/i.test(rf) || ord === rItems.length - 1;
+            var hasValidSemiWithNote = !isSave && /;\s*\([^)]+\)\s*$/.test(rf);
+            if (!hasValidSemiWithNote) {
+              rf = rf.replace(/[.,;:]?\s*$/, '') + (isSave ? '.' : ';');
+            }
+            if (rf !== ro || (rpi.fmt.szHalfPt > 0 && rpi.fmt.szHalfPt !== 24) || rpi.fmt.bold || rpi.fmt.italic) {
+              pushIssue({
+                code: 'HD05-NOI-NHAN-DANH-SACH', autoFix: true,
+                fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: rpi.index, newText: rf, rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 24, bold: false, italic: false }, pPatch: { jc: 'left', firstLineTwips: 0, afterTwips: 40 } },
+                proposedAfterText: rf, location: 'Đoạn #' + (rpi.index + 1) + ' (Danh sách nơi nhận)',
+                title: isSave ? 'Dòng Lưu nơi nhận cỡ 12pt đứng, kết thúc bằng dấu chấm (.)' : 'Dòng nơi nhận cỡ 12pt đứng, kết thúc bằng dấu chấm phẩy (;)',
+                beforeDisplay: '"' + ro + '"' + describeFmtFlags(rpi.fmt),
+                afterDisplay: '"' + rf + '" (12pt, đứng)',
+                ruleRef: 'Mục I.9.2.5 và Phụ lục 2 Mục 9b Hướng dẫn số 05-HD/VPTW.'
+              });
+            }
+          });
+          break;
+        }
+      }
+
+      var activeLR = learned.filter(function(r) {
+        return r && r.enabled !== false && (!r.scopeUnit || r.scopeUnit === 'ALL' || r.scopeUnit === unitMeta.key) &&
+          (!r.scopeDocType || r.scopeDocType === 'ALL' || r.scopeDocType === typeMeta.key) && String(r.findPattern || '').trim().length >= 2;
+      });
+      activeLR.forEach(function(lr) {
+        var pat = String(lr.findPattern || '').trim();
+        var rx = new RegExp(pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), lr.caseSensitive ? 'g' : 'gi');
+        var refL = lr.clauseRef || 'Quy tắc đã học tại đơn vị (Cần đối chiếu văn bản gốc)';
+        if (lr.ruleKind === 'REQUIRE_PHRASE') {
+          if (!pInfos.some(function(pi) { rx.lastIndex = 0; return rx.test(pi.text); })) {
+            pushIssue({
+              code: lr.id || 'LR05-BAT-BUOC', layer: 'LEARNED_MEMORY', layerLabel: 'Đã học · Bộ nhớ', learnedRuleId: lr.id,
+              autoFix: false, location: 'Toàn văn bản', title: lr.title || ('Thiếu cụm từ bắt buộc: "' + pat + '"'),
+              beforeDisplay: '(Chưa thấy "' + pat + '")', afterDisplay: 'Bổ sung: "' + pat + '"',
+              ruleRef: '[Nguồn quy tắc đã học] ' + refL
+            });
+          }
+          return;
+        }
+        pInfos.forEach(function(pi) {
+          if (!pi.text) return;
+          rx.lastIndex = 0;
+          if (!rx.test(pi.text)) return;
+          rx.lastIndex = 0;
+          if (lr.ruleKind === 'REPLACE_TEXT') {
+            var rep = pi.text.replace(rx, String(lr.replaceWith || ''));
+            if (rep !== pi.text) {
+              pushIssue({
+                code: lr.id || 'LR05-THAY-THE', layer: 'LEARNED_MEMORY', layerLabel: 'Đã học · Bộ nhớ', learnedRuleId: lr.id,
+                autoFix: true, fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: pi.index, newText: rep },
+                proposedAfterText: rep, location: 'Đoạn #' + (pi.index + 1),
+                title: lr.title || ('Quy tắc đã học: "' + pat + '" → "' + (lr.replaceWith || '') + '"'),
+                beforeDisplay: '"' + pi.text.trim() + '"', afterDisplay: '"' + rep.trim() + '"',
+                ruleRef: '[Nguồn quy tắc đã học] ' + refL
+              });
+            }
+          } else {
+            pushIssue({
+              code: lr.id || 'LR05-TRANH-DUNG', layer: 'LEARNED_MEMORY', layerLabel: 'Đã học · Bộ nhớ', learnedRuleId: lr.id,
+              autoFix: false, location: 'Đoạn #' + (pi.index + 1),
+              title: lr.title || ('Cần tránh cụm từ: "' + pat + '"'),
+              beforeDisplay: '"' + pi.text.trim() + '"', afterDisplay: 'Biên tập lại cụm từ "' + pat + '"',
+              ruleRef: '[Nguồn quy tắc đã học] ' + refL
+            });
+          }
+        });
+      });
+
+      return { detectedUnit: det.unitKey, detectedDocType: det.docTypeKey, unitMeta: unitMeta, typeMeta: typeMeta, activeLearnedCount: activeLR.length, issues: issues };
+    }
+
+    function applySelectedFixesAsync(parsedZip, selectedIssues) {
+      var dp = new DOMParser(), xs = new XMLSerializer();
+      var xmlDoc = dp.parseFromString(parsedZip.documentXml, 'application/xml');
+      var allP = xDesc(xmlDoc, 'p'), allSect = xDesc(xmlDoc, 'sectPr'), pendSep = [], cnt = 0;
+
+      (selectedIssues || []).forEach(function(iss) {
+        if (!iss || !iss.autoFix || !iss.selected || !iss.fixAction) return;
+        var act = iss.fixAction;
+        if (act.kind === 'FIX_PAGE_SIZE' && allSect[act.sectIndex]) {
+          var psz = xEnsureW(xmlDoc, allSect[act.sectIndex], 'pgSz', false);
+          xSetW(psz, 'w', act.w); xSetW(psz, 'h', act.h);
+          if (act.orient === 'landscape') xSetW(psz, 'orient', 'landscape');
+          cnt++;
+        } else if (act.kind === 'FIX_PAGE_MARGINS' && allSect[act.sectIndex]) {
+          var pmar = xEnsureW(xmlDoc, allSect[act.sectIndex], 'pgMar', false);
+          xSetW(pmar, 'top', act.top); xSetW(pmar, 'bottom', act.bottom); xSetW(pmar, 'left', act.left); xSetW(pmar, 'right', act.right);
+          cnt++;
+        } else if (act.kind === 'NORMALIZE_ALL_FONTS_TNR') {
+          xDesc(xmlDoc, 'r').forEach(function(r) { applyRunPatch(xmlDoc, r, { fontFamily: 'Times New Roman', colorBlack: true }); });
+          cnt++;
+        } else if (act.kind === 'FORMAT_BODY_PARAGRAPHS') {
+          (act.pIndices || []).forEach(function(pi) {
+            if (allP[pi]) applyPPatch(xmlDoc, allP[pi], { jc: 'both', firstLineTwips: 567, beforeTwips: 0, afterTwips: 120, lineTwips: 380, lineRule: 'exact' }, { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28 });
+          });
+          cnt++;
+        } else if (act.kind === 'PATCH_PARAGRAPH' && allP[act.pIndex]) {
+          var txt = iss.customReplacement !== undefined ? String(iss.customReplacement) : String(act.newText);
+          replacePText(xmlDoc, allP[act.pIndex], txt, act.rPatch || null, act.pPatch || null);
+          if (act.insertSeparatorAfter) pendSep.push({ pNode: allP[act.pIndex], sep: act.insertSeparatorAfter });
+          cnt++;
+        }
+      });
+      pendSep.forEach(function(it) { insertSepAfterP(xmlDoc, it.pNode, it.sep, 28, it.sep === '-----'); });
+      var ser = xs.serializeToString(xmlDoc);
+      if (ser.indexOf('<?xml') !== 0) ser = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + ser;
+      var modMap = { 'word/document.xml': ser };
+      return rebuildDocxZipBytesAsync(parsedZip, modMap).then(function(bytes) { return { docxBytes: bytes, appliedCount: cnt }; });
+    }
+
+    function diffHtml(a, b) {
+      var ta = String(a || '').split(/(\s+)/), tb = String(b || '').split(/(\s+)/);
+      var p = 0, s = 0;
+      while (p < ta.length && p < tb.length && ta[p] === tb[p]) p++;
+      while (s < ta.length - p && s < tb.length - p && ta[ta.length - 1 - s] === tb[tb.length - 1 - s]) s++;
+      var midO = ta.slice(p, ta.length - s).join(''), midN = tb.slice(p, tb.length - s).join('');
+      return esc(ta.slice(0, p).join('')) +
+        (midO ? '<del class="diffDel">' + esc(midO) + '</del>' : '') +
+        (midO && midN ? ' ' : '') +
+        (midN ? '<ins class="diffIns">' + esc(midN) + '</ins>' : '') +
+        esc(s > 0 ? ta.slice(ta.length - s).join('') : '');
+    }
+
+    /* ---------- UI RENDERING & MEMORY CONTROLS ---------- */
+    function populateSelects() {
+      $('unit-select').innerHTML = UNITS_CATALOG.map(function(u) {
+        return '<option value="' + esc(u.key) + '"' + (u.key === state.selectedUnit ? ' selected' : '') + '>' + esc(u.label) + ' (/' + esc(u.codeSuffix) + ')</option>';
+      }).join('');
+      $('type-select').innerHTML = DOC_TYPES_CATALOG.map(function(t) {
+        return '<option value="' + esc(t.key) + '"' + (t.key === state.selectedDocType ? ' selected' : '') + '>' + esc(t.label) + ' (-' + esc(t.abbr) + '/)</option>';
+      }).join('');
+      $('lr-scope-unit').innerHTML = '<option value="ALL">Tất cả đơn vị phát hành</option>' +
+        UNITS_CATALOG.map(function(u) { return '<option value="' + esc(u.key) + '">' + esc(u.label) + '</option>'; }).join('');
+      $('lr-scope-unit').value = state.selectedUnit;
+      $('lr-scope-doctype').innerHTML = '<option value="ALL">Tất cả loại văn bản</option>' +
+        DOC_TYPES_CATALOG.map(function(t) { return '<option value="' + esc(t.key) + '">' + esc(t.label) + '</option>'; }).join('');
+      $('lr-scope-doctype').value = state.selectedDocType;
+    }
+
+    function renderLayerSummary() {
+      var u = UNITS_CATALOG.filter(function(x) { return x.key === state.selectedUnit; })[0] || UNITS_CATALOG[0];
+      var t = DOC_TYPES_CATALOG.filter(function(x) { return x.key === state.selectedDocType; })[0] || DOC_TYPES_CATALOG[0];
+      var activeL = state.learnedRules.filter(function(r) {
+        return r && r.enabled !== false && (!r.scopeUnit || r.scopeUnit === 'ALL' || r.scopeUnit === u.key) && (!r.scopeDocType || r.scopeDocType === 'ALL' || r.scopeDocType === t.key);
+      });
+      var forb = (u.forbiddenDocTypes || []).indexOf(t.key) !== -1;
+      $('layer-summary').innerHTML =
+        '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:10px;">' +
+          '<div><strong style="color:var(--work-accent);">Lớp 1 — Chuẩn gốc 05-HD/VPTW (27/5/2026):</strong> Khổ A4 · Lề Trái 30 – Phải 15 – Trên 20 – Dưới 20 mm · Times New Roman đen · Tiêu đề Đảng 15pt đậm gạch ngang · Số không dấu <code>:</code> · Ngày &lt;10 và tháng 01, 02 thêm <code>0</code> · Quyền hạn ký <code>T/M, K/T, T/L</code> · <code>Nơi nhận:</code> 14pt gạch chân + 12pt (<code>;</code> / <code>.</code>).</div>' +
+          '<div><strong>Lớp 2 — Đặc thù (' + esc(u.label) + ' + ' + esc(t.label) + '):</strong> Ký hiệu <code>Số 01-' + esc(t.abbr) + '/' + esc(u.codeSuffix) + '</code> · Lưu: <code>' + esc(u.recipientSaveLine) + '</code> · ' +
+          (forb ? '<span class="badge badge-overdue">Cảnh báo 399-QĐ/TW: Không thuộc thẩm quyền</span>' : '<span class="badge badge-done">Đúng thẩm quyền 399-QĐ/TW</span>') +
+          ' · Bộ nhớ áp dụng: <strong>' + activeL.length + ' quy tắc [Đã học]</strong>.</div>' +
+        '</div>';
+      $('stat-learned').textContent = String(activeL.length);
+    }
+
+    function runAudit(autoSelectDetected) {
+      if (!state.parsedZip || !state.documentXmlStr) return;
+      $('export-result-banner').classList.add('hidden');
+      var res = analyzeDocxXml(state.documentXmlStr, {
+        unitKey: autoSelectDetected ? '' : state.selectedUnit,
+        docTypeKey: autoSelectDetected ? '' : state.selectedDocType,
+        learnedRules: state.learnedRules
+      });
+      state.detectedUnit = res.detectedUnit || '';
+      state.detectedDocType = res.detectedDocType || '';
+      if (autoSelectDetected) {
+        if (res.detectedUnit) state.selectedUnit = res.detectedUnit;
+        if (res.detectedDocType) state.selectedDocType = res.detectedDocType;
+        $('unit-select').value = state.selectedUnit;
+        $('type-select').value = state.selectedDocType;
+        $('lr-scope-unit').value = state.selectedUnit;
+        $('lr-scope-doctype').value = state.selectedDocType;
+        res = analyzeDocxXml(state.documentXmlStr, { unitKey: state.selectedUnit, docTypeKey: state.selectedDocType, learnedRules: state.learnedRules });
+      }
+      $('detect-unit-badge').textContent = state.detectedUnit ? ('Tự nhận diện: ' + res.unitMeta.codeSuffix) : 'Chọn thủ công';
+      $('detect-unit-badge').className = 'badge ' + (state.detectedUnit ? 'badge-done' : 'badge-idle');
+      $('detect-type-badge').textContent = state.detectedDocType ? ('Tự nhận diện: ' + res.typeMeta.label) : 'Chọn thủ công';
+      $('detect-type-badge').className = 'badge ' + (state.detectedDocType ? 'badge-done' : 'badge-idle');
+      state.issues = res.issues;
+      $('btn-rescan').disabled = false;
+      $('btn-export-report').disabled = false;
+      renderLayerSummary();
+      renderIssuesAndDiff();
+      renderLearnedList();
+    }
+
+    function buildVisualParagraphStyleCss(fmt, isFixOverride) {
+      var st = [];
+      var jc = (isFixOverride && isFixOverride.jc) || fmt.jc || 'left';
+      st.push('text-align:' + (jc === 'both' ? 'justify' : jc));
+      var sz = (isFixOverride && isFixOverride.szHalfPt) || fmt.szHalfPt || 28;
+      st.push('font-size:' + Math.max(11, Math.min(16, sz / 2)) + 'pt');
+      var bold = (isFixOverride && isFixOverride.bold !== undefined) ? isFixOverride.bold : fmt.bold;
+      var italic = (isFixOverride && isFixOverride.italic !== undefined) ? isFixOverride.italic : fmt.italic;
+      var underline = (isFixOverride && isFixOverride.underline !== undefined) ? isFixOverride.underline : fmt.underline;
+      if (bold) st.push('font-weight:700');
+      if (italic) st.push('font-style:italic');
+      if (underline || (isFixOverride && isFixOverride.bottomSingleBorder) || fmt.hasBottomBorder) {
+        st.push('text-decoration:underline');
+      }
+      var ind = (isFixOverride && isFixOverride.firstLineTwips !== undefined) ? isFixOverride.firstLineTwips : fmt.firstLineTwips;
+      if (ind >= 300) st.push('text-indent:24px');
+      return st.join(';');
+    }
+
+    function renderA4VisualPreviewHtml(showBothWrongAndFix) {
+      if (!state.documentXmlStr) return '';
+      var dp = new DOMParser();
+      var xmlDoc = dp.parseFromString(state.documentXmlStr, 'application/xml');
+      if (xmlDoc.getElementsByTagName('parsererror').length) return '';
+
+      var allP = xDesc(xmlDoc, 'p');
+      var pIndexMap = new Map();
+      allP.forEach(function(pNode, idx) { pIndexMap.set(pNode, idx); });
+
+      var issuesByP = {};
+      var pageIssues = [];
+      var bodyFormatIssue = null;
+      (state.issues || []).forEach(function(iss) {
+        if (!iss.fixAction) {
+          pageIssues.push(iss);
+          return;
+        }
+        var k = iss.fixAction.kind;
+        if (k === 'PATCH_PARAGRAPH') {
+          var idx = iss.fixAction.pIndex;
+          if (!issuesByP[idx]) issuesByP[idx] = [];
+          issuesByP[idx].push(iss);
+        } else if (k === 'FORMAT_BODY_PARAGRAPHS') {
+          bodyFormatIssue = iss;
+          (iss.fixAction.pIndices || []).forEach(function(pi) {
+            if (!issuesByP[pi]) issuesByP[pi] = [];
+            issuesByP[pi].push(iss);
+          });
+        } else {
+          pageIssues.push(iss);
+        }
+      });
+
+      function renderOneParagraph(pNode) {
+        var idx = pIndexMap.get(pNode);
+        var origText = getPText(pNode);
+        var trimmed = origText.trim();
+        var fmt = inspectPFmt(pNode);
+        var pIssues = issuesByP[idx] || [];
+        var activeFixes = pIssues.filter(function(i) { return i.autoFix && i.selected; });
+        var manualItems = pIssues.filter(function(i) { return !i.autoFix; });
+
+        if (!trimmed && !pIssues.length) return '<div class="a4Para" style="height:8px;"></div>';
+
+        if (!activeFixes.length && !manualItems.length) {
+          return '<div class="a4Para" style="' + buildVisualParagraphStyleCss(fmt, null) + '">' + esc(origText) + '</div>';
+        }
+
+        // Tính nội dung & định dạng sau khi sửa
+        var fixedText = origText;
+        var fixStyle = {};
+        var sepToInsert = '';
+        activeFixes.forEach(function(iss) {
+          if (iss.fixAction.kind === 'PATCH_PARAGRAPH') {
+            fixedText = (iss.customReplacement !== undefined && iss.customReplacement !== null)
+              ? String(iss.customReplacement)
+              : String(iss.fixAction.newText);
+            if (iss.fixAction.rPatch) Object.assign(fixStyle, iss.fixAction.rPatch);
+            if (iss.fixAction.pPatch) Object.assign(fixStyle, iss.fixAction.pPatch);
+            if (iss.fixAction.insertSeparatorAfter) sepToInsert = iss.fixAction.insertSeparatorAfter;
+          } else if (iss.fixAction.kind === 'FORMAT_BODY_PARAGRAPHS') {
+            Object.assign(fixStyle, { jc: 'both', firstLineTwips: 567, szHalfPt: 28 });
+          }
+        });
+
+        var out = '';
+        if (showBothWrongAndFix && activeFixes.length) {
+          var codeTags = activeFixes.map(function(i) { return esc(i.code); }).join(', ');
+          out += '<div class="a4BlockErr" style="' + buildVisualParagraphStyleCss(fmt, null) + '">' +
+            '<span class="a4Tag is-err">SAI · ' + codeTags + '</span>' +
+            '<span class="a4Strike">' + esc(origText) + '</span>' +
+          '</div>';
+        }
+        if (activeFixes.length) {
+          var fixTag = showBothWrongAndFix ? '<span class="a4Tag is-fix">SỬA CHUẨN 05-HD</span>' : '';
+          out += '<div class="' + (showBothWrongAndFix ? 'a4BlockFix' : 'a4Para') + '" style="' + buildVisualParagraphStyleCss(fmt, fixStyle) + '">' +
+            fixTag + esc(fixedText) +
+          '</div>';
+          if (sepToInsert) {
+            out += '<div class="a4Sep">' + (showBothWrongAndFix ? '<span class="a4Tag is-fix">+ CHÈN</span>' : '') + esc(sepToInsert) + '</div>';
+          }
+        } else if (manualItems.length) {
+          out += '<div class="a4BlockManual" style="' + buildVisualParagraphStyleCss(fmt, null) + '">' +
+            '<span class="a4Tag is-man">KIỂM TRA TAY</span>' + esc(origText) +
+          '</div>';
+        }
+        return out;
+      }
+
+      var body = xDesc(xmlDoc, 'body')[0];
+      var bodyHtml = '';
+      if (body) {
+        for (var ci = 0; ci < body.childNodes.length; ci++) {
+          var ch = body.childNodes[ci];
+          if (!ch || ch.nodeType !== 1) continue;
+          var ln = xLocal(ch);
+          if (ln === 'p') {
+            bodyHtml += renderOneParagraph(ch);
+          } else if (ln === 'tbl') {
+            var rows = xChildren(ch, 'tr');
+            var firstRowCells = rows.length ? xChildren(rows[0], 'tc') : [];
+            var tblText = getPText(ch);
+            var isHeaderOrFooterTbl = rows.length <= 2 && firstRowCells.length === 2 && /ĐẢNG|Nơi nhận|K\/T|T\/M|CHÁNH VĂN PHÒNG|BÍ THƯ/i.test(tblText);
+            bodyHtml += '<table class="a4Table' + (isHeaderOrFooterTbl ? '' : ' is-data-table') + '">';
+            rows.forEach(function(tr) {
+              bodyHtml += '<tr>';
+              var cells = xChildren(tr, 'tc');
+              var cellW = cells.length ? Math.floor(100 / cells.length) : 100;
+              cells.forEach(function(tc) {
+                bodyHtml += '<td style="width:' + cellW + '%;">';
+                xChildren(tc, 'p').forEach(function(cp) { bodyHtml += renderOneParagraph(cp); });
+                bodyHtml += '</td>';
+              });
+              bodyHtml += '</tr>';
+            });
+            bodyHtml += '</table>';
+          }
+        }
+      }
+
+      var layoutTopFixes = (state.issues || []).filter(function(i) {
+        return i.autoFix && i.selected && i.fixAction && i.fixAction.kind !== 'PATCH_PARAGRAPH' && i.fixAction.kind !== 'FORMAT_BODY_PARAGRAPHS';
+      });
+      var topAlerts = (state.issues || []).filter(function(i) {
+        return !i.autoFix && (i.code.indexOf('QD399') === 0 || i.code.indexOf('HD05-TIEU-DE-DANG-THIEU') === 0 || i.code.indexOf('HD05-CONG-VAN') === 0);
+      });
+
+      var metaHtml = '<div class="a4PageMetaBar">' +
+        '<div><strong>Trang A4 (05-HD/VPTW):</strong> ' +
+        (layoutTopFixes.length
+          ? layoutTopFixes.map(function(l) {
+              return showBothWrongAndFix
+                ? '<span class="a4Tag is-err">' + esc(l.beforeDisplay) + '</span> → <span class="a4Tag is-fix">' + esc(l.afterDisplay) + '</span>'
+                : '<span class="a4Tag is-fix">✓ ' + esc(l.afterDisplay) + '</span>';
+            }).join(' ')
+          : '<span class="a4Tag is-fix">✓ Khổ A4, Lề 20-20-30-15 mm, Phông Times New Roman</span>') +
+        '</div>' +
+        (topAlerts.length ? ('<div>' + topAlerts.map(function(a) { return '<span class="a4Tag is-man">⚠ ' + esc(a.title) + '</span>'; }).join(' ') + '</div>') : '') +
+      '</div>';
+
+      return '<div class="a4SheetWrap"><div class="a4Sheet">' + metaHtml + bodyHtml + '</div></div>';
+    }
+
+    function renderDiffOnly() {
+      if (!state.parsedZip) { state.diffReady = false; $('btn-export-docx').disabled = true; return; }
+      var sel = state.issues.filter(function(i) { return i.autoFix && i.selected; });
+      var man = state.issues.filter(function(i) { return !i.autoFix; });
+      state.diffReady = true;
+      $('btn-export-docx').disabled = false;
+
+      if (state.previewMode === 'VISUAL_BOTH' || state.previewMode === 'VISUAL_CLEAN') {
+        $('diff-preview').innerHTML = renderA4VisualPreviewHtml(state.previewMode === 'VISUAL_BOTH');
+        return;
+      }
+
+      var lay = sel.filter(function(i) { return i.fixAction && i.fixAction.kind !== 'PATCH_PARAGRAPH'; });
+      var txt = sel.filter(function(i) { return i.fixAction && i.fixAction.kind === 'PATCH_PARAGRAPH'; });
+      var html = '';
+      if (!sel.length) {
+        html += '<div class="diffItem">Chưa có mục sửa tự động nào được chọn (hoặc văn bản đã đạt chuẩn). Khi bấm xuất vẫn tạo bản sao <code>.docx</code> mới giữ nguyên bản gốc.</div>';
+      } else {
+        if (lay.length) {
+          html += '<div class="diffSectionTitle">A. Thay đổi cấu trúc trang &amp; định dạng XML (' + lay.length + ' mục)</div>';
+          lay.forEach(function(i) {
+            html += '<div class="diffItem"><div class="diffItemHead"><span>' + esc(i.code) + ' · ' + esc(i.location) + '</span><span>' + esc(i.layerLabel) + '</span></div>' +
+              '<div><del class="diffDel">' + esc(i.beforeDisplay) + '</del> &rarr; <ins class="diffIns">' + esc(i.afterDisplay) + '</ins></div></div>';
+          });
+        }
+        if (txt.length) {
+          html += '<div class="diffSectionTitle">B. Đối chiếu Trước / Sau từng dòng thể thức &amp; nội dung (' + txt.length + ' mục)</div>';
+          txt.forEach(function(i) {
+            var rb = String(i.beforeDisplay || '').replace(/^"|"(\s*\([^)]*\))?$/g, '');
+            var ra = String(i.customReplacement !== undefined ? i.customReplacement : i.fixAction.newText);
+            html += '<div class="diffItem"><div class="diffItemHead"><span>' + esc(i.code) + ' · ' + esc(i.location) + '</span><span>' + esc(i.layerLabel) + '</span></div>' +
+              '<div>' + diffHtml(rb, ra) + '</div>' +
+              (i.fixAction.insertSeparatorAfter ? '<div style="margin-top:4px;font-size:11.5px;"><ins class="diffIns">+ Chèn dòng phân cách căn giữa: ' + esc(i.fixAction.insertSeparatorAfter) + '</ins></div>' : '') +
+              '</div>';
+          });
+        }
+      }
+      if (man.length) {
+        html += '<div class="diffSectionTitle">C. Mục cần kiểm tra tay / đối chiếu văn bản gốc (' + man.length + ' mục)</div>';
+        man.forEach(function(m) {
+          html += '<div class="diffItem" style="border-left:3.5px solid var(--warn);"><div class="diffItemHead"><span>' + esc(m.code) + ' · ' + esc(m.location) + '</span><span>Kiểm tra tay</span></div>' +
+            '<div><strong>Lưu ý:</strong> ' + esc(m.title) + ' — ' + esc(m.afterDisplay) + '</div></div>';
+        });
+      }
+      $('diff-preview').innerHTML = html;
+    }
+
+    function renderIssuesAndDiff() {
+      var all = state.issues || [], sel = all.filter(function(i) { return i.autoFix && i.selected; }), man = all.filter(function(i) { return !i.autoFix; });
+      $('stat-total').textContent = String(all.length);
+      $('stat-selected').textContent = String(sel.length);
+      $('stat-manual').textContent = String(man.length);
+      var autoAll = all.filter(function(i) { return i.autoFix; });
+      $('check-all-issues').checked = autoAll.length > 0 && sel.length === autoAll.length;
+
+      var vis = all.filter(function(i) {
+        if (state.issueFilter === 'AUTO') return !!i.autoFix;
+        if (state.issueFilter === 'MANUAL') return !i.autoFix;
+        if (state.issueFilter === 'LEARNED') return i.layer === 'LEARNED_MEMORY';
+        return true;
+      });
+      if (!state.parsedZip) {
+        $('issues-list').innerHTML = '<div class="emptyState">Tải tệp <code>.docx</code> lên hoặc bấm <strong>"Nạp mẫu thử nghiệm (.docx)"</strong> để bắt đầu.</div>';
+      } else if (!all.length) {
+        $('issues-list').innerHTML = '<div class="emptyState" style="color:var(--ok);font-weight:800;">Văn bản đã đạt chuẩn thể thức 05-HD/VPTW &amp; 399-QĐ/TW (0 lỗi phát hiện).</div>';
+      } else if (!vis.length) {
+        $('issues-list').innerHTML = '<div class="emptyState">Không có mục nào thuộc nhóm lọc này.</div>';
+      } else {
+        $('issues-list').innerHTML = vis.map(function(iss) {
+          var bCls = iss.layer === 'LEARNED_MEMORY' ? 'badge-soon' : (iss.layer === 'UNIT_TYPE_399' ? 'badge-progress' : 'badge-idle');
+          var cCls = 'issueCard ' + (iss.severity === 'critical' ? 'is-critical' : (iss.autoFix ? (iss.selected ? 'is-checked' : '') : 'is-manual'));
+          var afterTxt = iss.customReplacement !== undefined ? ('"' + iss.customReplacement + '"') : iss.afterDisplay;
+          return '<div class="' + cCls + '">' +
+            '<div class="issueTop">' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                (iss.autoFix ? '<input type="checkbox" class="da-cb" data-id="' + esc(iss.id) + '"' + (iss.selected ? ' checked' : '') + ' />' : '<span class="badge badge-soon">Kiểm tra tay</span>') +
+                '<span class="issueCode">' + esc(iss.code) + '</span>' +
+                '<span class="badge ' + bCls + '">' + esc(iss.layerLabel) + '</span>' +
+              '</div>' +
+              '<span class="issueLoc">' + esc(iss.location) + '</span>' +
+            '</div>' +
+            '<div class="issueTitle">' + esc(iss.title) + '</div>' +
+            '<div class="issueGrid">' +
+              '<div class="issueBox"><div class="boxLbl">Hiện trạng</div><div>' + esc(iss.beforeDisplay) + '</div></div>' +
+              '<div class="issueBox"><div class="boxLbl">Đề xuất chuẩn 05-HD</div><div>' + esc(afterTxt) + '</div></div>' +
+            '</div>' +
+            (iss.autoFix && iss.fixAction && iss.fixAction.kind === 'PATCH_PARAGRAPH'
+              ? '<div class="issueInlineEdit">' +
+                  '<input type="text" class="input da-custom-inp" style="flex:1;min-width:180px;padding:5px 8px;" data-id="' + esc(iss.id) + '" value="' + esc(iss.customReplacement !== undefined ? iss.customReplacement : iss.fixAction.newText) + '" />' +
+                  '<button type="button" class="btn light btn-sm da-teach-btn" data-id="' + esc(iss.id) + '">+ Lưu thành quy tắc</button>' +
+                '</div>'
+              : '') +
+            '<div class="issueRule"><strong>Căn cứ:</strong> ' + esc(iss.ruleRef) + '</div>' +
+          '</div>';
+        }).join('');
+
+        $('issues-list').querySelectorAll('.da-cb').forEach(function(cb) {
+          cb.addEventListener('change', function() {
+            var id = cb.getAttribute('data-id');
+            state.issues.forEach(function(x) { if (x.id === id) x.selected = cb.checked; });
+            renderIssuesAndDiff();
+          });
+        });
+        $('issues-list').querySelectorAll('.da-custom-inp').forEach(function(inp) {
+          inp.addEventListener('input', function() {
+            var id = inp.getAttribute('data-id');
+            state.issues.forEach(function(x) { if (x.id === id) x.customReplacement = inp.value; });
+            renderDiffOnly();
+          });
+        });
+        $('issues-list').querySelectorAll('.da-teach-btn').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var id = btn.getAttribute('data-id');
+            var f = state.issues.filter(function(x) { return x.id === id; })[0];
+            if (!f || !f.fixAction) return;
+            $('lr-edit-id').value = '';
+            $('lr-scope-unit').value = state.selectedUnit;
+            $('lr-scope-doctype').value = state.selectedDocType;
+            $('lr-rule-kind').value = 'REPLACE_TEXT';
+            $('lr-find-pattern').value = String(f.beforeDisplay || '').replace(/^"|"(\s*\(.*\))?$/g, '').trim();
+            $('lr-replace-with').value = String(f.customReplacement !== undefined ? f.customReplacement : f.fixAction.newText).trim();
+            $('lr-clause-ref').value = f.ruleRef || 'Cần đối chiếu văn bản gốc';
+            $('lr-feedback-note').value = 'Lưu từ chỉnh sửa trực tiếp trên màn hình xem trước';
+            $('lr-find-pattern').focus();
+            showToast('Đã điền sẵn mẫu xuống mục 3. Bấm "Lưu vào bộ nhớ & Áp dụng".');
+          });
+        });
+      }
+      renderDiffOnly();
+    }
+
+    function renderChat() {
+      var box = $('chat-messages');
+      if (!state.chatHistory.length) {
+        box.innerHTML = '<div class="chatMsg is-assistant">Đồng chí có thể trao đổi nhiều lượt để hỏi quy định 05-HD/VPTW, 399-QĐ/TW hoặc dạy quy tắc mới theo mẫu: <code>Đổi "cụm từ cũ" thành "cụm từ chuẩn"</code>, <code>Tránh dùng "..."</code>, <code>Bắt buộc có "..."</code>.</div>';
+        return;
+      }
+      box.innerHTML = state.chatHistory.map(function(m) {
+        return '<div class="chatMsg ' + (m.role === 'user' ? 'is-user' : 'is-assistant') + '">' + esc(m.text) + '</div>';
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleConsultTurn() {
+      var msg = $('chat-input').value.trim();
+      if (!msg) return;
+      $('chat-input').value = '';
+      state.chatHistory.push({ role: 'user', text: msg });
+
+      var proposed = null;
+      var mArr = msg.match(/["“']([^"”'\n]{2,120})["”']\s*(?:->|=>|thành|sang|bằng)\s*["“']([^"”'\n]{0,160})["”']/i) ||
+                 msg.match(/(?:đổi|sửa|thay|chuẩn hóa)\s+["“']?([^"”'\n]{2,80}?)["”']?\s+(?:thành|sang)\s+["“']?([^"”'\n.;]{1,120})["”']?/i);
+      if (mArr && mArr[1] && mArr[1].trim() !== (mArr[2] || '').trim()) {
+        proposed = { ruleKind: 'REPLACE_TEXT', findPattern: mArr[1].trim(), replaceWith: (mArr[2] || '').trim(), clauseRef: 'Quy tắc đã học tại đơn vị (Cần đối chiếu văn bản gốc)' };
+      } else {
+        var mForb = msg.match(/(?:không dùng|tránh dùng|bỏ chữ|cấm dùng)\s+["“']([^"”'\n]{2,120})["”']/i);
+        if (mForb && mForb[1]) proposed = { ruleKind: 'FORBID_PHRASE', findPattern: mForb[1].trim(), replaceWith: '', clauseRef: 'Quy tắc văn phong tham mưu (Cần đối chiếu văn bản gốc)' };
+        else {
+          var mReq = msg.match(/(?:bắt buộc có|phải có|luôn có)\s+["“']([^"”'\n]{2,120})["”']/i);
+          if (mReq && mReq[1]) proposed = { ruleKind: 'REQUIRE_PHRASE', findPattern: mReq[1].trim(), replaceWith: '', clauseRef: 'Quy tắc kiểm tra thành phần (Cần đối chiếu văn bản gốc)' };
+        }
+      }
+
+      var reply = '';
+      if (proposed) {
+        $('lr-edit-id').value = '';
+        $('lr-scope-unit').value = state.selectedUnit;
+        $('lr-scope-doctype').value = state.selectedDocType;
+        $('lr-rule-kind').value = proposed.ruleKind;
+        $('lr-find-pattern').value = proposed.findPattern;
+        $('lr-replace-with').value = proposed.replaceWith;
+        $('lr-clause-ref').value = proposed.clauseRef;
+        $('lr-feedback-note').value = 'Trích xuất từ trao đổi thẩm định';
+        reply = 'Đã trích xuất dự thảo quy tắc cho cặp (' + state.selectedUnit + ' + ' + state.selectedDocType + '):\n• Mẫu: "' + proposed.findPattern + '"' +
+          (proposed.replaceWith ? (' → "' + proposed.replaceWith + '"') : '') + '\n• Căn cứ: ' + proposed.clauseRef + '\nĐồng chí kiểm tra biểu mẫu bên dưới và bấm "Lưu vào bộ nhớ & Áp dụng".';
+      } else {
+        var u = UNITS_CATALOG.filter(function(x) { return x.key === state.selectedUnit; })[0] || UNITS_CATALOG[0];
+        var t = DOC_TYPES_CATALOG.filter(function(x) { return x.key === state.selectedDocType; })[0] || DOC_TYPES_CATALOG[0];
+        var forb = (u.forbiddenDocTypes || []).indexOf(t.key) !== -1;
+        reply = 'Ngữ cảnh đang chọn: ' + u.label + ' + ' + t.label + '.\n' +
+          '• Thẩm quyền theo Quy định 399-QĐ/TW: ' + (forb ? 'KHÔNG thuộc thẩm quyền ban hành loại văn bản này.' : 'Hợp lệ.') + ' (' + u.authorityRef + ').\n' +
+          '• Ký hiệu chuẩn 05-HD/VPTW: Số 01-' + t.abbr + '/' + u.codeSuffix + ' (không có dấu ":" sau chữ Số).\n' +
+          '• Nếu muốn dạy quy tắc mới vào bộ nhớ, gõ theo mẫu: Đổi "từ cũ" thành "từ chuẩn". Các điều khoản ngoài 05-HD/VPTW và 399-QĐ/TW sẽ được ghi rõ "Cần đối chiếu văn bản gốc".';
+      }
+      state.chatHistory.push({ role: 'assistant', text: reply });
+      renderChat();
+    }
+
+    function renderLearnedList() {
+      $('undo-count').textContent = String(state.undoHistory.length);
+      $('btn-lr-undo').disabled = state.undoHistory.length === 0;
+      var scopeMode = $('memory-filter-scope').value;
+      var rules = state.learnedRules.filter(function(r) {
+        if (scopeMode === 'ALL') return true;
+        return (!r.scopeUnit || r.scopeUnit === 'ALL' || r.scopeUnit === state.selectedUnit) &&
+               (!r.scopeDocType || r.scopeDocType === 'ALL' || r.scopeDocType === state.selectedDocType);
+      });
+      if (!rules.length) {
+        $('learned-list').innerHTML = '<div class="emptyState">Chưa có quy tắc [Đã học] nào trong phạm vi đang lọc. Quy tắc gốc 05-HD/VPTW &amp; 399-QĐ/TW vẫn luôn kích hoạt.</div>';
+        return;
+      }
+      var uMap = { ALL: 'Mọi đơn vị' }; UNITS_CATALOG.forEach(function(u) { uMap[u.key] = u.codeSuffix; });
+      var tMap = { ALL: 'Mọi loại VB' }; DOC_TYPES_CATALOG.forEach(function(t) { tMap[t.key] = t.label; });
+      $('learned-list').innerHTML = rules.map(function(r) {
+        var revs = Array.isArray(r.revisions) ? r.revisions.length : 1;
+        return '<div class="learnedItem' + (r.enabled === false ? ' is-disabled' : '') + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+              '<span class="badge ' + (r.enabled !== false ? 'badge-done' : 'badge-idle') + '">' + (r.enabled !== false ? 'Đang bật' : 'Đã tắt') + '</span>' +
+              '<span class="badge badge-soon">[Đã học]</span>' +
+              '<span class="badge badge-progress">' + esc(uMap[r.scopeUnit] || r.scopeUnit) + ' · ' + esc(tMap[r.scopeDocType] || r.scopeDocType) + '</span>' +
+            '</div>' +
+            '<div style="display:flex;gap:5px;">' +
+              '<button type="button" class="btn light btn-sm lr-toggle" data-id="' + esc(r.id) + '">' + (r.enabled !== false ? 'Tạm tắt' : 'Bật lại') + '</button>' +
+              '<button type="button" class="btn light btn-sm lr-edit" data-id="' + esc(r.id) + '">Sửa</button>' +
+              '<button type="button" class="btn light btn-sm lr-del" data-id="' + esc(r.id) + '" style="color:var(--err);">Gỡ</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="font-weight:800;margin-bottom:2px;">' + esc(r.title) + '</div>' +
+          '<div style="color:var(--work-muted);">Mẫu: <code>' + esc(r.findPattern) + '</code>' + (r.ruleKind === 'REPLACE_TEXT' ? (' → <code>' + esc(r.replaceWith) + '</code>') : '') + '</div>' +
+          '<div style="font-size:11px;color:var(--work-muted);margin-top:3px;"><strong>Căn cứ:</strong> ' + esc(r.clauseRef || 'Cần đối chiếu văn bản gốc') + ' · Lịch sử: ' + revs + ' lần lưu (' + esc(r.updatedAt || '') + ')</div>' +
+        '</div>';
+      }).join('');
+
+      $('learned-list').querySelectorAll('.lr-toggle').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var id = b.getAttribute('data-id'), snap = state.learnedRules.map(function(x) { return Object.assign({}, x); });
+          state.learnedRules = state.learnedRules.map(function(x) { return x.id === id ? Object.assign({}, x, { enabled: x.enabled === false }) : x; });
+          saveMemoryToStorage(snap, 'Bật/Tắt quy tắc ' + id);
+          renderLayerSummary(); renderLearnedList(); if (state.parsedZip) runAudit(false);
+        });
+      });
+      $('learned-list').querySelectorAll('.lr-edit').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var r = state.learnedRules.filter(function(x) { return x.id === b.getAttribute('data-id'); })[0];
+          if (!r) return;
+          $('lr-edit-id').value = r.id;
+          $('lr-form-heading').textContent = 'Chỉnh sửa quy tắc (' + r.id + ')';
+          $('lr-scope-unit').value = r.scopeUnit || 'ALL';
+          $('lr-scope-doctype').value = r.scopeDocType || 'ALL';
+          $('lr-rule-kind').value = r.ruleKind || 'REPLACE_TEXT';
+          $('lr-find-pattern').value = r.findPattern || '';
+          $('lr-replace-with').value = r.replaceWith || '';
+          $('lr-clause-ref').value = r.clauseRef || '';
+          $('lr-case-sensitive').checked = !!r.caseSensitive;
+          $('lr-find-pattern').focus();
+        });
+      });
+      $('learned-list').querySelectorAll('.lr-del').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var id = b.getAttribute('data-id');
+          if (!window.confirm('Gỡ quy tắc "' + id + '" khỏi bộ nhớ? (Có thể Hoàn tác nếu cần).')) return;
+          var snap = state.learnedRules.map(function(x) { return Object.assign({}, x); });
+          state.learnedRules = state.learnedRules.filter(function(x) { return x.id !== id; });
+          saveMemoryToStorage(snap, 'Gỡ quy tắc ' + id);
+          renderLayerSummary(); renderLearnedList(); if (state.parsedZip) runAudit(false);
+        });
+      });
+    }
+
+    function downloadBlob(blob, name) {
+      var u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(u); }, 3500);
+    }
+
+    function loadDocxBytes(bytes, name) {
+      state.fileName = name || 'Van_ban.docx';
+      state.rawZipBytes = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+      $('doc-file-name').textContent = state.fileName;
+      $('doc-file-meta').textContent = 'Đang đọc cấu trúc OpenXML (.docx)...';
+      return parseDocxZipAsync(state.rawZipBytes).then(function(parsed) {
+        state.parsedZip = parsed;
+        state.documentXmlStr = parsed.documentXml;
+        $('doc-file-meta').textContent = 'Dung lượng: ' + Math.max(1, Math.round(state.rawZipBytes.length / 1024)) + ' KB · ' + parsed.entries.length + ' thành phần OpenXML · Không ghi đè tệp gốc';
+        runAudit(true);
+        showToast('Đã thẩm định "' + state.fileName + '" theo 05-HD/VPTW!', 'success');
+      }).catch(function(err) {
+        state.parsedZip = null;
+        $('doc-file-meta').textContent = 'Lỗi: ' + err.message;
+        showToast(err.message, 'error');
+      });
+    }
+
+    /* ---------- INIT & EVENTS ---------- */
+    loadMemoryFromStorage();
+    populateSelects();
+    renderLayerSummary();
+    renderChat();
+    renderLearnedList();
+
+    $('doc-file-input').addEventListener('change', function() {
+      var f = $('doc-file-input').files && $('doc-file-input').files[0];
+      if (!f) return;
+      f.arrayBuffer().then(function(buf) { loadDocxBytes(new Uint8Array(buf), f.name); });
+      $('doc-file-input').value = '';
+    });
+    ['dragenter', 'dragover'].forEach(function(ev) {
+      $('doc-dropzone').addEventListener(ev, function(e) { e.preventDefault(); $('doc-dropzone').classList.add('is-dragover'); });
+    });
+    ['dragleave', 'drop'].forEach(function(ev) {
+      $('doc-dropzone').addEventListener(ev, function(e) { e.preventDefault(); $('doc-dropzone').classList.remove('is-dragover'); });
+    });
+    $('doc-dropzone').addEventListener('drop', function(e) {
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) f.arrayBuffer().then(function(buf) { loadDocxBytes(new Uint8Array(buf), f.name); });
+    });
+    $('btn-load-sample').addEventListener('click', function() {
+      buildSampleDefectiveDocxBytesAsync().then(function(b) { loadDocxBytes(b, 'Mau_BaoCao_VPDU_ThuNghiem_05HD.docx'); });
+    });
+    $('btn-rescan').addEventListener('click', function() { runAudit(false); showToast('Đã quét thẩm định lại.'); });
+    $('unit-select').addEventListener('change', function() {
+      state.selectedUnit = $('unit-select').value;
+      if (!$('lr-edit-id').value) $('lr-scope-unit').value = state.selectedUnit;
+      renderLayerSummary(); renderLearnedList(); if (state.parsedZip) runAudit(false);
+    });
+    $('type-select').addEventListener('change', function() {
+      state.selectedDocType = $('type-select').value;
+      if (!$('lr-edit-id').value) $('lr-scope-doctype').value = state.selectedDocType;
+      renderLayerSummary(); renderLearnedList(); if (state.parsedZip) runAudit(false);
+    });
+    $('check-all-issues').addEventListener('change', function() {
+      var c = $('check-all-issues').checked;
+      state.issues.forEach(function(i) { if (i.autoFix) i.selected = c; });
+      renderIssuesAndDiff();
+    });
+    $('issue-filters').querySelectorAll('[data-filter]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        state.issueFilter = b.getAttribute('data-filter');
+        $('issue-filters').querySelectorAll('[data-filter]').forEach(function(x) { x.classList.toggle('active', x === b); });
+        renderIssuesAndDiff();
+      });
+    });
+    $('preview-mode-tabs').querySelectorAll('[data-pmode]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        state.previewMode = b.getAttribute('data-pmode') || 'VISUAL_BOTH';
+        $('preview-mode-tabs').querySelectorAll('[data-pmode]').forEach(function(x) { x.classList.toggle('active', x === b); });
+        renderDiffOnly();
+      });
+    });
+    $('btn-export-docx').addEventListener('click', function() {
+      if (!state.parsedZip || !state.diffReady) return;
+      var sel = state.issues.filter(function(i) { return i.autoFix && i.selected; });
+      var man = state.issues.filter(function(i) { return !i.autoFix || (i.autoFix && !i.selected); });
+      applySelectedFixesAsync(state.parsedZip, sel).then(function(res) {
+        var outName = String(state.fileName || 'Van_ban').replace(/\.docx$/i, '') + '_Chuan05HD.docx';
+        downloadBlob(new Blob([res.docxBytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), outName);
+        $('export-result-banner').innerHTML =
+          '<strong>✓ Đã xuất tệp mới: <code>' + esc(outName) + '</code></strong> (bản gốc được giữ nguyên)<br>' +
+          '• Đã sửa tự động trên XML: <strong>' + sel.length + ' mục</strong> · Bảng biểu &amp; nội dung chuyên môn được bảo toàn.<br>' +
+          '• Mục cần kiểm tra tay: <strong>' + man.length + ' mục</strong>' + (man.length ? (' (' + man.map(function(m) { return esc(m.code); }).join(', ') + ')') : '.');
+        $('export-result-banner').classList.remove('hidden');
+        showToast('Đã xuất ' + outName, 'success');
+      }).catch(function(err) { showToast('Lỗi xuất .docx: ' + err.message, 'error'); });
+    });
+    $('btn-export-report').addEventListener('click', function() {
+      if (!state.parsedZip) return;
+      var lines = [
+        'BIÊN BẢN THẨM ĐỊNH THỂ THỨC VĂN BẢN ĐẢNG (05-HD/VPTW & 399-QĐ/TW)',
+        'Tệp gốc: ' + state.fileName,
+        'Đơn vị: ' + state.selectedUnit + ' | Loại VB: ' + state.selectedDocType,
+        '------------------------------------------------------------'
+      ];
+      state.issues.forEach(function(i, idx) {
+        lines.push((idx + 1) + '. [' + i.code + '] [' + i.layerLabel + '] ' + i.title);
+        lines.push('   Hiện trạng: ' + i.beforeDisplay);
+        lines.push('   Đề xuất: ' + (i.customReplacement !== undefined ? i.customReplacement : i.afterDisplay));
+        lines.push('   Căn cứ: ' + i.ruleRef);
+      });
+      var outName = String(state.fileName || 'Van_ban').replace(/\.docx$/i, '') + '_BienBan_05HD.txt';
+      downloadBlob(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/plain;charset=utf-8' }), outName);
+    });
+    $('memory-filter-scope').addEventListener('change', renderLearnedList);
+    $('btn-chat-clear').addEventListener('click', function() { state.chatHistory = []; renderChat(); });
+    $('btn-chat-send').addEventListener('click', handleConsultTurn);
+    $('chat-input').addEventListener('keydown', function(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleConsultTurn(); } });
+    $('btn-lr-reset').addEventListener('click', function() {
+      $('lr-edit-id').value = ''; $('lr-form-heading').textContent = 'Lưu quy tắc mới vào bộ nhớ';
+      $('lr-find-pattern').value = ''; $('lr-replace-with').value = ''; $('lr-clause-ref').value = ''; $('lr-feedback-note').value = '';
+    });
+    $('form-learned-rule').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var pat = $('lr-find-pattern').value.trim(), rep = $('lr-replace-with').value.trim(), kind = $('lr-rule-kind').value;
+      if (pat.length < 2) { showToast('Mẫu cần phát hiện tối thiểu 2 ký tự.', 'error'); return; }
+      if (kind === 'REPLACE_TEXT' && pat === rep) { showToast('Nội dung mới phải khác hiện trạng.', 'error'); return; }
+      var snap = state.learnedRules.map(function(x) { return Object.assign({}, x); });
+      var eid = $('lr-edit-id').value.trim();
+      var now = new Date().toLocaleString('vi-VN');
+      var title = kind === 'REPLACE_TEXT' ? ('Chuẩn hóa: "' + pat + '" → "' + rep + '"') : (kind === 'FORBID_PHRASE' ? ('Tránh dùng: "' + pat + '"') : ('Bắt buộc có: "' + pat + '"'));
+      var ruleObj = {
+        id: eid || ('LR05_' + Date.now()),
+        enabled: true,
+        scopeUnit: $('lr-scope-unit').value,
+        scopeDocType: $('lr-scope-doctype').value,
+        ruleKind: kind,
+        title: title,
+        findPattern: pat,
+        replaceWith: rep,
+        caseSensitive: $('lr-case-sensitive').checked,
+        clauseRef: $('lr-clause-ref').value.trim() || 'Quy tắc đã học tại đơn vị (Cần đối chiếu văn bản gốc)',
+        updatedAt: now,
+        revisions: [{ at: now, note: $('lr-feedback-note').value.trim() || 'Lưu từ giao diện thẩm định' }]
+      };
+      if (eid) state.learnedRules = state.learnedRules.map(function(x) { return x.id === eid ? Object.assign({}, x, ruleObj, { revisions: (x.revisions || []).concat(ruleObj.revisions) }) : x; });
+      else state.learnedRules.unshift(ruleObj);
+      saveMemoryToStorage(snap, (eid ? 'Cập nhật ' : 'Thêm ') + ruleObj.id);
+      $('btn-lr-reset').click();
+      renderLayerSummary(); renderLearnedList(); if (state.parsedZip) runAudit(false);
+      showToast('Đã lưu quy tắc vào bộ nhớ trình duyệt!', 'success');
+    });
+    $('btn-lr-undo').addEventListener('click', function() {
+      if (!state.undoHistory.length) return;
+      var last = state.undoHistory.pop();
+      state.learnedRules = Array.isArray(last.rulesSnapshot) ? last.rulesSnapshot : [];
+      saveMemoryToStorage(null, '');
+      renderLayerSummary(); renderLearnedList(); if (state.parsedZip) runAudit(false);
+      showToast('Đã hoàn tác: ' + (last.action || 'thao tác trước'), 'success');
+    });
+    $('btn-lr-export-json').addEventListener('click', function() {
+      downloadBlob(new Blob([JSON.stringify(state.learnedRules, null, 2)], { type: 'application/json' }), 'BoNho_QuyTac_05HD_VPDU.json');
+    });
+    $('lr-import-json').addEventListener('change', function() {
+      var f = $('lr-import-json').files && $('lr-import-json').files[0];
+      if (!f) return;
+      f.text().then(function(t) {
+        var arr = JSON.parse(t);
+        if (!Array.isArray(arr)) throw new Error('Tệp JSON không hợp lệ.');
+        var snap = state.learnedRules.map(function(x) { return Object.assign({}, x); });
+        state.learnedRules = arr;
+        saveMemoryToStorage(snap, 'Nạp bộ nhớ từ JSON');
+        renderLayerSummary(); renderLearnedList(); if (state.parsedZip) runAudit(false);
+        showToast('Đã nạp ' + arr.length + ' quy tắc từ tệp JSON!', 'success');
+      }).catch(function(err) { showToast('Lỗi nạp JSON: ' + err.message, 'error'); });
+      $('lr-import-json').value = '';
+    });
+
+    window.__PORTAL_DOC_AUDIT_ENGINE__ = {
+      parseDocxZipAsync: parseDocxZipAsync,
+      buildSampleDefectiveDocxBytesAsync: buildSampleDefectiveDocxBytesAsync,
+      analyzeDocxXml: analyzeDocxXml,
+      applySelectedFixesAsync: applySelectedFixesAsync
+    };
+  })();
+  </script>
+</body>
+</html>
