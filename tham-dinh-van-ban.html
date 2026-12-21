@@ -1660,14 +1660,14 @@
           beforeDisplay: '(Không tìm thấy tiêu đề Đảng)', afterDisplay: 'ĐẢNG CỘNG SẢN VIỆT NAM (15pt, IN HOA, đứng, đậm, gạch ngang dưới)',
           ruleRef: 'Mục I.1 và Phụ lục 2 Mục 1 Hướng dẫn số 05-HD/VPTW.'
         });
-      } else if (mottoP.text.trim() !== 'ĐẢNG CỘNG SẢN VIỆT NAM' || (mottoP.fmt.szHalfPt > 0 && mottoP.fmt.szHalfPt !== 30) || !mottoP.fmt.bold || mottoP.fmt.italic) {
+      } else if (mottoP.text.trim() !== 'ĐẢNG CỘNG SẢN VIỆT NAM' || mottoP.fmt.szHalfPt !== 30 || !mottoP.fmt.bold || mottoP.fmt.italic) {
         pushIssue({
           code: 'HD05-TIEU-DE-DANG', autoFix: true,
           fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: mottoP.index, newText: 'ĐẢNG CỘNG SẢN VIỆT NAM', rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 30, bold: true, italic: false }, pPatch: { jc: 'center', bottomSingleBorder: !mottoP.fmt.hasBottomBorder } },
           proposedAfterText: 'ĐẢNG CỘNG SẢN VIỆT NAM',
           location: 'Đoạn #' + (mottoP.index + 1) + ' (Tiêu đề Đảng)',
-          title: 'Tiêu đề "ĐẢNG CỘNG SẢN VIỆT NAM" chưa đúng IN HOA 15pt đứng đậm',
-          beforeDisplay: '"' + mottoP.text.trim() + '"', afterDisplay: '"ĐẢNG CỘNG SẢN VIỆT NAM" (15pt, IN HOA, đứng, đậm, kẻ ngang dưới)',
+          title: 'Tiêu đề "ĐẢNG CỘNG SẢN VIỆT NAM" phải luôn IN HOA, cỡ chữ 15pt, đứng, đậm',
+          beforeDisplay: '"' + mottoP.text.trim() + '"' + (describeFmtFlags(mottoP.fmt) || ' (chưa khai báo cỡ 15pt)'), afterDisplay: '"ĐẢNG CỘNG SẢN VIỆT NAM" (15pt, IN HOA, đứng, đậm, kẻ ngang dưới)',
           ruleRef: 'Mục I.1 và Phụ lục 2 Mục 1 Hướng dẫn số 05-HD/VPTW.'
         });
       }
