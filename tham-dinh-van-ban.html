@@ -1837,6 +1837,20 @@
         if (!bt2 || /^[-–—*]+$/.test(bt2) || /^[-–]\s*Căn\s+cứ(?=\s|$|:|,)/i.test(bt2) || /^(Nơi\s+nhận|Kính\s+gửi|Kính\s+trình)\s*:/i.test(bt2)) continue;
         if (bt2.length < 35 && bt2 === bt2.toUpperCase()) continue;
         if (bi > pInfos.length - 6 && bt2.length < 35 && bp2.fmt.bold) continue;
+        if (/^\([^)\n]{2,180}\)\.?$/.test(bt2)) {
+          if (bp2.fmt.jc !== 'center' || bp2.fmt.firstLineTwips >= 200) {
+            pushIssue({
+              code: 'HD05-CHU-THICH-NGOAC-DON', autoFix: true,
+              fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: bp2.index, newText: bt2, rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: bp2.fmt.szHalfPt || 28, italic: true }, pPatch: { jc: 'center', firstLineTwips: 0, afterTwips: 120 } },
+              proposedAfterText: bt2, location: 'Đoạn #' + (bp2.index + 1) + ' (Chú thích ngoặc đơn)',
+              title: 'Dòng chú thích trong ngoặc đơn đứng độc lập phải căn giữa (không thụt đầu dòng)',
+              beforeDisplay: '"' + bt2 + '" (đang căn ' + (bp2.fmt.jc || 'trái') + (bp2.fmt.firstLineTwips >= 200 ? ', có thụt đầu dòng' : '') + ')',
+              afterDisplay: '"' + bt2 + '" (căn giữa, in nghiêng)',
+              ruleRef: 'Quy ước trình bày chú thích độc lập trong ngoặc đơn (VD: (Có phụ lục kèm theo)) theo thể thức văn bản Đảng.'
+            });
+          }
+          continue;
+        }
         var bSz = bp2.fmt.szHalfPt > 0 && (bp2.fmt.szHalfPt < 28 || bp2.fmt.szHalfPt > 30);
         var bJc = bp2.fmt.jc !== 'both', bInd = bp2.fmt.firstLineTwips < 450 || bp2.fmt.firstLineTwips > 720, bSp = (bp2.fmt.afterTwips + bp2.fmt.beforeTwips) < 110;
         if (bSz || bJc || bInd || bSp) {
