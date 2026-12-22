@@ -1805,10 +1805,10 @@
       var bodyStartIdx = 3;
       if (typeMeta.hasDocTypeHeading) {
         var expT = typeMeta.label.toUpperCase(), expTN = stripVn(expT);
-        for (var ti = 0; ti < Math.min(pInfos.length, 22); ti++) {
+        for (var ti = 0; ti < Math.min(pInfos.length, 24); ti++) {
           var tp = pInfos[ti];
-          if (tp.inTable) continue;
           var tc = tp.text.trim();
+          if (tp.inTable && tp.fmt.jc !== 'center' && stripVn(tc).toUpperCase() !== expTN) continue;
           if (stripVn(tc).toUpperCase() === expTN) {
             titleIdx = ti;
             bodyStartIdx = ti + 1;
@@ -1825,10 +1825,9 @@
 
             // Gom toàn bộ các dòng trích yếu (hỗ trợ người soạn Enter xuống nhiều dòng cân đối trước dấu -----)
             var dashLineIdx = -1;
-            for (var dScan = ti + 1; dScan < Math.min(pInfos.length, ti + 8); dScan++) {
-              if (pInfos[dScan].inTable) break;
+            for (var dScan = ti + 1; dScan < Math.min(pInfos.length, ti + 12); dScan++) {
               var dTxt = pInfos[dScan].text.trim();
-              if (/^[-–—]{3,12}$/.test(dTxt)) { dashLineIdx = dScan; break; }
+              if (/^[-–—]{3,12}$/.test(dTxt.replace(/\s+/g, ''))) { dashLineIdx = dScan; break; }
               if (/^[-–]\s*Căn\s+cứ(?=\s|$|:|,)/i.test(dTxt) || /^(Kính\s+gửi|Kính\s+trình)\s*:/i.test(dTxt)) break;
             }
             var absParagraphs = [];
@@ -1838,9 +1837,9 @@
               }
               bodyStartIdx = dashLineIdx + 1;
             } else {
-              for (var ai2 = ti + 1; ai2 < Math.min(pInfos.length, ti + 5); ai2++) {
+              for (var ai2 = ti + 1; ai2 < Math.min(pInfos.length, ti + 6); ai2++) {
                 var candA = pInfos[ai2];
-                if (candA.inTable) break;
+                if (candA.inTable && !tp.inTable) break;
                 var ctA = candA.text.trim();
                 if (!ctA) continue;
                 if (/^[-–—*]{2,12}$/.test(ctA) || /^[-–]\s*Căn\s+cứ(?=\s|$|:|,)/i.test(ctA) || /^(Kính\s+gửi|Kính\s+trình)\s*:/i.test(ctA) || /^\d+\.\s/.test(ctA)) break;
@@ -1851,16 +1850,41 @@
               }
             }
 
+            var hasTbSubheading = false;
+            if ((typeMeta.key === 'THONG_BAO' || typeMeta.key === 'KET_LUAN') && absParagraphs.length >= 2) {
+              var sub0Txt = absParagraphs[0].text.trim();
+              var sub0Norm = stripVn(sub0Txt).toUpperCase();
+              if (sub0Txt === sub0Txt.toUpperCase() && /^(Y KIEN|KET LUAN|KET LUAN HOI NGHI)\b/.test(sub0Norm)) {
+                hasTbSubheading = true;
+              }
+            }
+
             var has5 = dashLineIdx !== -1 || (absParagraphs.length > 0 && absParagraphs[absParagraphs.length - 1].fmt.hasBottomBorder);
             absParagraphs.forEach(function(ap, aOrd) {
               var isLastAbs = aOrd === absParagraphs.length - 1;
               var needSep = isLastAbs && !has5;
               var badSzA = ap.fmt.szHalfPt > 0 && (ap.fmt.szHalfPt < 28 || ap.fmt.szHalfPt > 30);
+
+              if (hasTbSubheading && aOrd === 0) {
+                if (ap.fmt.bold || ap.fmt.italic || badSzA || ap.fmt.jc !== 'center') {
+                  pushIssue({
+                    code: 'HD05-TIEU-DE-PHU-THONG-BAO', autoFix: true,
+                    fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: ap.index, newText: ap.text.trim(), rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: ap.fmt.szHalfPt || 28, bold: false, italic: false }, pPatch: { jc: 'center', firstLineTwips: 0 } },
+                    proposedAfterText: ap.text.trim(), location: 'Đoạn #' + (ap.index + 1) + ' (Tiêu đề phụ Thông báo)',
+                    title: 'Dòng "Ý KIẾN CỦA THƯỜNG TRỰC ĐẢNG ỦY" / "KẾT LUẬN HỘI NGHỊ BAN THƯỜNG VỤ ĐẢNG ỦY LẦN THỨ n" không bôi đậm',
+                    beforeDisplay: '"' + ap.text.trim() + '"' + describeFmtFlags(ap.fmt),
+                    afterDisplay: '"' + ap.text.trim() + '" (14–15pt, IN HOA, đứng, KHÔNG bôi đậm, căn giữa)',
+                    ruleRef: 'Nguyên tắc thống nhất của Văn phòng Đảng ủy xã Lệ Ninh đối với Thông báo ý kiến Thường trực / Kết luận hội nghị BTV.'
+                  });
+                }
+                return;
+              }
+
               if (!ap.fmt.bold || ap.fmt.italic || badSzA || ap.fmt.jc !== 'center' || needSep) {
                 pushIssue({
                   code: 'HD05-TRICH-YEU-VB', autoFix: true,
                   fixAction: { kind: 'PATCH_PARAGRAPH', pIndex: ap.index, newText: ap.text.trim(), rPatch: { fontFamily: 'Times New Roman', colorBlack: true, szHalfPt: 28, bold: true, italic: false }, pPatch: { jc: 'center', firstLineTwips: 0 }, insertSeparatorAfter: needSep ? '-----' : '' },
-                  proposedAfterText: ap.text.trim(), location: 'Đoạn #' + (ap.index + 1) + (absParagraphs.length > 1 ? (' (Trích yếu - dòng ' + (aOrd + 1) + '/' + absParagraphs.length + ')') : ' (Trích yếu nội dung)'),
+                  proposedAfterText: ap.text.trim(), location: 'Đoạn #' + (ap.index + 1) + (absParagraphs.length > 1 ? (' (Trích yếu - dòng ' + (hasTbSubheading ? aOrd : (aOrd + 1)) + '/' + (hasTbSubheading ? (absParagraphs.length - 1) : absParagraphs.length) + ')') : ' (Trích yếu nội dung)'),
                   title: 'Trích yếu phải chữ đứng ĐẬM 14–15pt (không nghiêng), căn giữa' + (needSep ? ' + 05 dấu gạch nối (-----) bên dưới' : ''),
                   beforeDisplay: '"' + ap.text.trim() + '"' + describeFmtFlags(ap.fmt), afterDisplay: '"' + ap.text.trim() + '" (14pt, đứng, đậm, căn giữa' + (needSep ? ' + -----' : '') + ')',
                   ruleRef: 'Mục I.5.2 và Phụ lục 2 Mục 5b Hướng dẫn số 05-HD/VPTW.'
