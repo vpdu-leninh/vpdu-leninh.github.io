@@ -313,7 +313,12 @@
                   <option value="Bí thư Đảng ủy xã Lệ Ninh">Bí thư Đảng ủy</option>
                   <option value="Phó Bí thư Thường trực Đảng ủy xã Lệ Ninh">Phó Bí thư Thường trực</option>
                   <option value="Đại diện Thường trực Đảng ủy xã Lệ Ninh">Thường trực Đảng ủy</option>
+                  <option value="Trưởng ban Xây dựng Đảng xã Lệ Ninh">Trưởng ban Xây dựng Đảng</option>
+                  <option value="Chủ nhiệm Ủy ban Kiểm tra Đảng ủy xã Lệ Ninh">Chủ nhiệm Ủy ban Kiểm tra Đảng ủy</option>
+                  <option value="Ủy viên Ban Thường vụ Đảng ủy xã Lệ Ninh">Ủy viên Ban Thường vụ</option>
+                  <option value="Đảng ủy viên phụ trách">Đảng ủy viên phụ trách</option>
                 </select>
+                <div class="hint" id="speakerToneHint" style="margin-top:4px;line-height:1.4;" hidden>Lưu ý văn phong: Đảng ủy viên phụ trách dự chi bộ mang tính theo dõi, hướng dẫn, lắng nghe và đồng hành — hạn chế động từ chỉ đạo.</div>
               </div>
               <div class="field">
                 <label for="duration">Thời lượng dự kiến</label>
@@ -1130,7 +1135,15 @@
         });
       });
 
+      els.speakerRole.addEventListener('change', function () {
+        var hint = $('speakerToneHint');
+        if (hint) hint.hidden = !/Đảng ủy viên phụ trách/i.test(els.speakerRole.value || '');
+      });
       loadState();
+      (function () {
+        var hint = $('speakerToneHint');
+        if (hint) hint.hidden = !/Đảng ủy viên phụ trách/i.test(els.speakerRole.value || '');
+      })();
       updateCounts();
       checkHealth();
     })();
