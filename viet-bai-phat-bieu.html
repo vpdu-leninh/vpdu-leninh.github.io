@@ -803,6 +803,29 @@
         }
       }
 
+      function sanitizeSpeechText(rawText, mode) {
+        var lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+        var out = [];
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i];
+          if (/^\s*[-*_]{3,}\s*$/.test(line)) continue;
+          var isMdHeading = /^\s*#{1,6}\s+/.test(line);
+          var cleaned = line.replace(/^\s*#{1,6}\s+/, '').replace(/\*\*/g, '').replace(/__/g, '');
+          if (mode !== 'outline' && (isMdHeading || /^\s*(?:Phần\s+)?[1-5]\s*[.)]\s*/i.test(cleaned))) {
+            var tc = cleaned.trim();
+            if (/^(?:Phần\s+)?[1-5]\s*[.)]?\s*(?:Lời mở đầu|Khái quát|Ghi nhận|Biểu dương|Hạn chế|Tồn tại|Những hạn chế|Định hướng|Giao nhiệm vụ|Nhiệm vụ trọng tâm|Lời kết|Kết luận)\b/i.test(tc) && tc.length < 110) {
+              continue;
+            }
+            if (isMdHeading && /^(?:Lời mở đầu|Khái quát|Ghi nhận|Biểu dương|Hạn chế|Tồn tại|Định hướng|Nhiệm vụ|Lời kết)\b/i.test(tc) && tc.length < 110) {
+              continue;
+            }
+          }
+          cleaned = cleaned.replace(/^\s*[\-*]\s+/, '– ');
+          out.push(cleaned);
+        }
+        return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      }
+
       async function generateSpeech(mode, triggerBtn) {
         var confName = els.conferenceName.value.trim();
         var communeTxt = els.communeReport.value.trim();
@@ -857,7 +880,7 @@
             showBanner(els.outputBanner, errMsg, 'err');
             return;
           }
-          els.speechOutput.value = res.text || '';
+          els.speechOutput.value = sanitizeSpeechText(res.text || '', mode);
           els.modelUsed.textContent = res.modelUsed || 'gemini-flash';
           els.genTime.textContent = res.generatedAt || '';
           updateCounts();
