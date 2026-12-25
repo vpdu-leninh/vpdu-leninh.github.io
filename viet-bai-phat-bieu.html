@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viết bài phát biểu chỉ đạo · Văn phòng Đảng uỷ xã Lệ Ninh</title>
+  <meta property="og:title" content="Viết bài phát biểu chỉ đạo · Văn phòng Đảng uỷ xã Lệ Ninh">
+  <meta property="og:description" content="Soạn thảo, lên đề cương và biên tập bài phát biểu chỉ đạo của Thường trực Đảng ủy xã Lệ Ninh; xuất file Word (.docx) chuẩn khổ A4.">
+  <link rel="icon" type="image/png" href="./assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="./assets/favicon.png?v=2">
+  <link rel="stylesheet" href="./assets/demo.css?v=1.0.2026">
+  <style>
+    :root {
+      --work-cream: #FBF7F3;
+      --work-cream-deep: #F4EAE5;
+      --work-text: #442B32;
+      --work-muted: #78646A;
+      --work-stroke: #E4D3CB;
+      --work-accent: #8F2635;
+      --work-accent-dark: #6D1321;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --err: #B91C1C;
+      --err-bg: #FEE2E2;
+      --shadow: 0 16px 42px #24000680;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Inter, 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+    }
+    body {
+      background: #4E0B15;
+      background-image:
+        radial-gradient(circle at 10% 5%, #852130 0, transparent 40%),
+        radial-gradient(circle at 92% 96%, #6F1624 0, transparent 55%),
+        linear-gradient(150deg, #440812 10%, #6D1321 62%, #4A0915);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: .055;
+      pointer-events: none;
+      background: repeating-linear-gradient(45deg, transparent 0 28px, #ffde8c 28px 29px, transparent 29px 58px);
+      mask-image: linear-gradient(90deg, transparent 25%, black 100%);
+    }
+    .shell { max-width: 1500px; margin: 0 auto; min-height: 100vh; position: relative; z-index: 1; }
+    .topHeader {
+      padding: 18px 28px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brandWrap { display: flex; align-items: center; gap: 16px; }
+    .brandLogo {
+      width: 64px; height: 64px; object-fit: contain;
+      border-radius: 50%; clip-path: circle(48.5% at 50% 50%);
+      background: transparent; border: 0; box-shadow: none;
+    }
+    .brandOver { color: #f7d89e; font-size: 11.5px; font-weight: 750; letter-spacing: 1.2px; }
+    .brandTitle { font-size: clamp(18px, 2.2vw, 25px); font-weight: 800; margin: 3px 0 0; color: #fff8ee; }
+    .healthPill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 650;
+      background: rgba(255,255,255,.11); border: 1px solid rgba(255,222,140,.35); color: #fff4df;
+      cursor: pointer;
+    }
+    .healthDot { width: 8px; height: 8px; border-radius: 50%; background: #facc15; }
+    .healthDot.ok { background: #4ade80; }
+    .healthDot.err { background: #f87171; }
+    .main { padding: 20px 28px 40px; }
+    .heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .heading .crumb { font-size: 11.5px; color: #f4c4bf; margin-bottom: 6px; letter-spacing: .4px; }
+    .heading h2 { font-size: 22px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .softTag {
+      font-size: 10.5px; font-weight: 750; letter-spacing: .4px; padding: 4px 10px;
+      border-radius: 999px; background: rgba(255,222,140,.18); border: 1px solid rgba(255,222,140,.45); color: #ffe7b0;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(340px, 470px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--work-cream);
+      color: var(--work-text);
+      border-radius: 20px;
+      border: 1px solid #f4d8b5;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panelHead {
+      padding: 15px 20px;
+      background: linear-gradient(180deg, #fffdf9, var(--work-cream-deep));
+      border-bottom: 1px solid var(--work-stroke);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .panelHead h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--work-accent); }
+    .panelBody { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .field label {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12.5px; font-weight: 750; color: var(--work-text); margin-bottom: 5px;
+    }
+    .req { color: #b91c1c; }
+    .hint { font-size: 11px; font-weight: 500; color: var(--work-muted); }
+    .field input[type="text"],
+    .field input[type="date"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #d9c2b8;
+      background: #fff;
+      color: var(--work-text);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.45;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field textarea { resize: vertical; min-height: 92px; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--work-accent); box-shadow: 0 0 0 3px rgba(143,38,53,.14);
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .uploadRow { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .btnFile {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+      color: var(--work-accent); background: #f6e6df; border: 1px dashed #c99a8e; cursor: pointer;
+    }
+    .btnFile:hover { background: #efd7ce; }
+    .fileMeta { font-size: 11px; color: var(--work-muted); }
+    .fileList { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .fileChip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600;
+      background: #f5ebe6; border: 1px solid #dcc2b8; color: var(--work-text);
+      max-width: 100%;
+    }
+    .fileChipName {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px;
+    }
+    .fileChipMeta { color: var(--work-muted); font-weight: 500; white-space: nowrap; }
+    .fileChipDel {
+      border: 0; background: transparent; color: #b91c1c; font-weight: 800;
+      cursor: pointer; padding: 0 2px; font-size: 13px; line-height: 1;
+    }
+    .fileChipDel:hover { color: #7f1d1d; }
+    .btnClearFiles {
+      border: 0; background: transparent; color: var(--work-muted); font-size: 11px;
+      cursor: pointer; text-decoration: underline; padding: 0; margin-left: auto;
+    }
+    .btnClearFiles:hover { color: var(--work-accent); }
+    .safeNote {
+      font-size: 11.5px; line-height: 1.5; padding: 10px 12px; border-radius: 10px;
+      background: #fef3c7; border: 1px solid #f5d08a; color: #78350f;
+    }
+    .actionsRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 14px; border-radius: 11px; font-size: 13px; font-weight: 750;
+      cursor: pointer; border: 1px solid transparent; transition: transform .12s, background .15s, opacity .15s;
+      font-family: inherit;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btnPrimary { background: var(--work-accent); color: #fff; box-shadow: 0 6px 16px rgba(143,38,53,.28); }
+    .btnPrimary:hover:not(:disabled) { background: var(--work-accent-dark); }
+    .btnOutline { background: #fff; color: var(--work-accent); border-color: #d6b2ab; }
+    .btnOutline:hover:not(:disabled) { background: #faf0ec; }
+    .btnSoft { background: #f3e4de; color: var(--work-text); border-color: #e4cfc7; }
+    .btnSoft:hover:not(:disabled) { background: #ead4cb; }
+    .statusBanner {
+      padding: 10px 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.5; display: none;
+    }
+    .statusBanner.show { display: block; }
+    .statusBanner.info { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .statusBanner.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; }
+    .statusBanner.err { background: var(--err-bg); color: var(--err); border: 1px solid #fca5a5; }
+    .statusBanner.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+    .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .statsBar {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-size: 12px; color: var(--work-muted);
+      padding: 8px 20px; background: #f9f1ec; border-bottom: 1px solid var(--work-stroke);
+    }
+    .statsBar strong { color: var(--work-text); }
+    .outputEditor {
+      width: 100%;
+      min-height: 520px;
+      padding: 24px 28px;
+      border: 0;
+      background: #fff;
+      color: #1f1719;
+      font-family: 'Times New Roman', Times, Georgia, serif;
+      font-size: 16.5px;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+    }
+    .refineBox {
+      padding: 14px 20px 18px;
+      background: #faf2ee;
+      border-top: 1px solid var(--work-stroke);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .refineRow { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .refineRow textarea {
+      flex: 1; min-width: 220px; min-height: 54px; padding: 9px 12px;
+      border-radius: 10px; border: 1px solid #d9c2b8; font-family: inherit; font-size: 13px; color: var(--work-text); background: #fff;
+    }
+    .quickChips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      font-size: 11.5px; font-weight: 650; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid #dcbfb6; background: #fff; color: var(--work-accent); cursor: pointer;
+    }
+    .chip:hover { background: #f6e6df; }
+    .footNote {
+      text-align: center; padding: 20px 16px 32px; color: #e9c9c9; font-size: 12px; line-height: 1.6;
+    }
+    .spinner {
+      display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.35);
+      border-top-color: #fff; border-radius: 50%; animation: spin .75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .main { padding: 14px 14px 32px; }
+      .topHeader { padding: 14px 16px 8px; }
+      .outputEditor { min-height: 360px; padding: 16px; font-size: 15.5px; }
+    }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      body::before, .topHeader, .suiteNav, .heading, .inputPanel, .panelHead, .statsBar, .refineBox, .footNote, .statusBanner { display: none !important; }
+      .shell, .main, .layout, .panel { max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: #fff !important; display: block !important; }
+      .outputEditor { border: 0 !important; padding: 20mm 20mm 20mm 30mm !important; font-size: 14pt !important; line-height: 1.5 !important; color: #000 !important; min-height: auto !important; overflow: visible !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topHeader">
+      <div class="brandWrap">
+        <img class="brandLogo" src="./assets/logo.png" alt="Logo Văn phòng Đảng uỷ xã Lệ Ninh">
+        <div>
+          <div class="brandOver">ĐẢNG UỶ XÃ LỆ NINH · VĂN PHÒNG</div>
+          <h1 class="brandTitle">Viết bài phát biểu chỉ đạo</h1>
+        </div>
+      </div>
+      <button type="button" class="healthPill" id="btnCheckHealth" title="Kiểm tra kết nối máy chủ Google AI miễn phí">
+        <span class="healthDot" id="healthDot"></span>
+        <span id="healthText">Đang kiểm tra kết nối AI…</span>
+      </button>
+    </header>
+
+    <nav class="suiteNav" aria-label="Menu chức năng">
+      <a href="./index.html">⌂ Trang chủ</a>
+      <a href="./theo-doi-nhiem-vu.html">☑ Theo dõi nhiệm vụ</a>
+      <a href="./tham-dinh-van-ban.html">✓ Thẩm định thể thức</a>
+      <a href="./viet-bai-phat-bieu.html" class="current" aria-current="page">✎ Viết bài phát biểu</a>
+      <a href="./tao-ma-qr.html">⊞ Tạo mã QR</a>
+      <a href="./giay-moi.html">✉ Tạo Giấy mời</a>
+      <a href="./lich-cong-tac.html">▦ Lịch công tác tuần</a>
+    </nav>
+
+    <main class="main">
+      <div class="heading">
+        <div>
+          <div class="crumb">TRANG CHỦ / TRỢ LÝ SOẠN THẢO BÀI PHÁT BIỂU CHỈ ĐẠO CỦA THƯỜNG TRỰC ĐẢNG ỦY</div>
+          <h2>Soạn thảo &amp; biên tập bài phát biểu chỉ đạo <span class="softTag">CHUẨN BỐ CỤC 5 PHẦN · 0 ĐỒNG</span></h2>
+        </div>
+      </div>
+
+      <div class="layout">
+        <!-- Cột trái: Đầu vào & tài liệu nguồn -->
+        <section class="panel inputPanel">
+          <div class="panelHead">
+            <h3>1. Thông tin &amp; tài liệu nguồn</h3>
+            <button type="button" class="btn btnSoft" id="btnResetForm" style="padding:5px 10px;font-size:11.5px;">Làm mới</button>
+          </div>
+          <div class="panelBody">
+            <div class="field">
+              <label for="conferenceType">Loại hội nghị</label>
+              <select id="conferenceType">
+                <option value="Hội nghị tổng kết công tác năm, triển khai nhiệm vụ năm tới">Hội nghị tổng kết năm, triển khai nhiệm vụ năm tới</option>
+                <option value="Hội nghị sơ kết công tác">Hội nghị sơ kết công tác</option>
+                <option value="Họp Ban Chấp hành Đảng bộ xã">Họp Ban Chấp hành Đảng bộ xã</option>
+                <option value="Họp Ban Thường vụ Đảng ủy">Họp Ban Thường vụ Đảng ủy</option>
+                <option value="Đại hội chi bộ trực thuộc">Đại hội chi bộ trực thuộc</option>
+                <option value="Hội nghị quán triệt, triển khai nghị quyết">Hội nghị quán triệt, triển khai nghị quyết</option>
+                <option value="Buổi làm việc / dự hội nghị tại đơn vị">Buổi làm việc / dự hội nghị tại đơn vị</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="conferenceName">Tên hội nghị <span class="req">*</span></label>
+              <input type="text" id="conferenceName" placeholder="VD: Hội nghị tổng kết công tác năm 2026, triển khai nhiệm vụ năm 2027">
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label for="speakerRole">Người phát biểu</label>
+                <select id="speakerRole">
+                  <option value="Bí thư Đảng ủy xã Lệ Ninh">Bí thư Đảng ủy</option>
+                  <option value="Phó Bí thư Thường trực Đảng ủy xã Lệ Ninh">Phó Bí thư Thường trực</option>
+                  <option value="Đại diện Thường trực Đảng ủy xã Lệ Ninh">Thường trực Đảng ủy</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="duration">Thời lượng dự kiến</label>
+                <select id="duration">
+                  <option value="5–7 phút">5–7 phút (~750 từ)</option>
+                  <option value="7–10 phút" selected>7–10 phút (~1.100 từ)</option>
+                  <option value="10–15 phút">10–15 phút (~1.600 từ)</option>
+                  <option value="15–20 phút">15–20 phút (~2.200 từ)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label for="unitName">Đơn vị tổ chức / nơi đến dự</label>
+                <input type="text" id="unitName" placeholder="VD: Ủy ban MTTQ Việt Nam xã / Chi bộ thôn...">
+              </div>
+              <div class="field">
+                <label for="conferenceDate">Ngày diễn ra</label>
+                <input type="date" id="conferenceDate">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="audience">Thành phần tham dự</label>
+              <input type="text" id="audience" placeholder="VD: Các đồng chí BTV, đại diện HĐND, UBND, MTTQ và các đoàn thể, đại biểu chi bộ...">
+            </div>
+
+            <div class="field">
+              <label for="communeReport">Báo cáo tình hình chung của xã Lệ Ninh <span class="hint" id="communeCount">0 ký tự</span></label>
+              <div class="uploadRow">
+                <label class="btnFile" for="communeFile">📎 Tải lên nhiều tệp .docx / .txt</label>
+                <input type="file" id="communeFile" accept=".docx,.txt,.md" multiple hidden>
+                <span class="fileMeta" id="communeFileName">Chưa chọn tệp</span>
+                <button type="button" class="btnClearFiles" id="communeClearFiles" hidden>Xóa hết tệp</button>
+              </div>
+              <div class="fileList" id="communeFileList"></div>
+              <textarea id="communeReport" placeholder="Dán nội dung hoặc tải lên một / nhiều tệp báo cáo tình hình chung, kết quả nổi bật của xã Lệ Ninh…"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="unitReport">Báo cáo của đơn vị nơi đến dự, chỉ đạo <span class="hint" id="unitCount">0 ký tự</span></label>
+              <div class="uploadRow">
+                <label class="btnFile" for="unitFile">📎 Tải lên nhiều tệp .docx / .txt</label>
+                <input type="file" id="unitFile" accept=".docx,.txt,.md" multiple hidden>
+                <span class="fileMeta" id="unitFileName">Chưa chọn tệp</span>
+                <button type="button" class="btnClearFiles" id="unitClearFiles" hidden>Xóa hết tệp</button>
+              </div>
+              <div class="fileList" id="unitFileList"></div>
+              <textarea id="unitReport" placeholder="Dán nội dung hoặc tải lên một / nhiều tệp báo cáo tổng kết/sơ kết, hạn chế, phương hướng của đơn vị…"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="keyPoints">Ý chính / định hướng nhấn mạnh riêng <span class="hint">Tùy chọn</span></label>
+              <textarea id="keyPoints" style="min-height:68px;" placeholder="Ghi nhanh những vấn đề lãnh đạo muốn nhấn mạnh hoặc giao nhiệm vụ cụ thể…"></textarea>
+            </div>
+
+            <div class="safeNote">
+              <strong>Lưu ý bảo mật:</strong> Tuyệt đối <strong>không</strong> nạp tài liệu có độ mật (Mật / Tối mật / Tuyệt mật) lên công cụ AI trực tuyến. Tệp <code>.docx</code> tải lên được đọc trực tiếp tại trình duyệt; chỉ phần văn bản cần soạn được gửi tới backend Google Apps Script để gọi Gemini API miễn phí.
+            </div>
+
+            <div class="statusBanner" id="inputBanner" role="status"></div>
+
+            <div class="actionsRow">
+              <button type="button" class="btn btnOutline" id="btnOutline">📋 Lên đề cương</button>
+              <button type="button" class="btn btnPrimary" id="btnDraft">✨ Viết bài hoàn chỉnh</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cột phải: Kết quả bài phát biểu & xuất Word -->
+        <section class="panel">
+          <div class="panelHead">
+            <h3>2. Dự thảo bài phát biểu</h3>
+            <div class="toolbar">
+              <button type="button" class="btn btnSoft" id="btnCopy" style="padding:7px 12px;font-size:12px;">Sao chép</button>
+              <button type="button" class="btn btnSoft" id="btnPrint" style="padding:7px 12px;font-size:12px;">In / PDF</button>
+              <button type="button" class="btn btnPrimary" id="btnExportDocx" style="padding:7px 14px;font-size:12px;">⬇ Tải Word (.docx)</button>
+            </div>
+          </div>
+          <div class="statsBar">
+            <span>Số từ: <strong id="wordCount">0</strong></span>
+            <span>Ước tính thời lượng đọc: <strong id="estMinutes">0 phút</strong></span>
+            <span>Mô hình: <strong id="modelUsed">—</strong></span>
+            <span id="genTimeWrap">Cập nhật: <strong id="genTime">—</strong></span>
+          </div>
+          <div style="padding:12px 20px 0;">
+            <div class="statusBanner" id="outputBanner" role="status"></div>
+          </div>
+          <textarea class="outputEditor" id="speechOutput" placeholder="Bản đề cương hoặc bài phát biểu hoàn chỉnh sẽ hiển thị tại đây. Đồng chí có thể chỉnh sửa trực tiếp, sao chép, in hoặc tải về tệp Word (.docx) chuẩn khổ A4…"></textarea>
+
+          <div class="refineBox">
+            <label style="font-size:12.5px;font-weight:750;color:var(--work-accent);">3. Góp ý &amp; biên tập lại nhiều vòng</label>
+            <div class="quickChips">
+              <button type="button" class="chip" data-feedback="Rút gọn khoảng 20% để đọc dứt khoát hơn, giữ nguyên các nhiệm vụ trọng tâm.">Rút gọn 20%</button>
+              <button type="button" class="chip" data-feedback="Tăng tính chỉ đạo quyết liệt ở phần 4, làm rõ trách nhiệm nêu gương, rõ người rõ việc rõ tiến độ.">Tăng tính chỉ đạo</button>
+              <button type="button" class="chip" data-feedback="Chuyển ý mượt mà hơn giữa phần tình hình chung của xã và kết quả của đơn vị, bỏ câu dài.">Gọt câu mượt hơn</button>
+              <button type="button" class="chip" data-feedback="Giảm bớt việc liệt kê số liệu chi tiết, chỉ giữ lại 2–3 con số nổi bật nhất.">Giảm liệt kê số liệu</button>
+            </div>
+            <div class="refineRow">
+              <textarea id="feedbackInput" placeholder="Nhập yêu cầu chỉnh sửa cụ thể (VD: Bổ sung nhấn mạnh công tác chuyển đổi số, giữ giọng điệu ấm áp động viên cơ sở)…"></textarea>
+              <button type="button" class="btn btnPrimary" id="btnRefine" style="white-space:nowrap;">Biên tập lại</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="footNote">
+      VĂN PHÒNG ĐẢNG UỶ XÃ LỆ NINH – TỈNH QUẢNG TRỊ · Phiên bản v1.0.2026<br>
+      Nội dung do AI hỗ trợ mang tính chất dự thảo tham mưu; đồng chí cần kiểm tra, đối chiếu số liệu và trình lãnh đạo duyệt trước khi sử dụng.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var DEFAULT_GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbzbqHR3SXHeGJLXijtgq73os-ETxnNYjRtsJ2x8ClXKkZ4fEDJFNJeNWxI9Fg2xdYG-/exec';
+      var params = new URLSearchParams(window.location.search);
+      var API_URL = params.get('api') || DEFAULT_GAS_EXEC_URL;
+      var DRAFT_STORAGE_KEY = 'VPDU_SPEECH_ASSISTANT_STATE_V1';
+
+      function $(id) { return document.getElementById(id); }
+
+      var els = {
+        btnCheckHealth: $('btnCheckHealth'),
+        healthDot: $('healthDot'),
+        healthText: $('healthText'),
+        btnResetForm: $('btnResetForm'),
+        conferenceType: $('conferenceType'),
+        conferenceName: $('conferenceName'),
+        speakerRole: $('speakerRole'),
+        duration: $('duration'),
+        unitName: $('unitName'),
+        conferenceDate: $('conferenceDate'),
+        audience: $('audience'),
+        communeFile: $('communeFile'),
+        communeFileName: $('communeFileName'),
+        communeFileList: $('communeFileList'),
+        communeClearFiles: $('communeClearFiles'),
+        communeReport: $('communeReport'),
+        communeCount: $('communeCount'),
+        unitFile: $('unitFile'),
+        unitFileName: $('unitFileName'),
+        unitFileList: $('unitFileList'),
+        unitClearFiles: $('unitClearFiles'),
+        unitReport: $('unitReport'),
+        unitCount: $('unitCount'),
+        keyPoints: $('keyPoints'),
+        inputBanner: $('inputBanner'),
+        outputBanner: $('outputBanner'),
+        btnOutline: $('btnOutline'),
+        btnDraft: $('btnDraft'),
+        btnRefine: $('btnRefine'),
+        btnCopy: $('btnCopy'),
+        btnPrint: $('btnPrint'),
+        btnExportDocx: $('btnExportDocx'),
+        speechOutput: $('speechOutput'),
+        feedbackInput: $('feedbackInput'),
+        wordCount: $('wordCount'),
+        estMinutes: $('estMinutes'),
+        modelUsed: $('modelUsed'),
+        genTime: $('genTime')
+      };
+
+      function showBanner(el, msg, type) {
+        if (!el) return;
+        if (!msg) {
+          el.className = 'statusBanner';
+          el.textContent = '';
+          return;
+        }
+        el.className = 'statusBanner show ' + (type || 'info');
+        el.textContent = msg;
+      }
+
+      function formatVnDate(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+        var p = isoDate.split('-');
+        return p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      function updateCounts() {
+        els.communeCount.textContent = (els.communeReport.value.length).toLocaleString('vi-VN') + ' ký tự';
+        els.unitCount.textContent = (els.unitReport.value.length).toLocaleString('vi-VN') + ' ký tự';
+        var txt = (els.speechOutput.value || '').trim();
+        var words = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+        els.wordCount.textContent = words.toLocaleString('vi-VN');
+        var mins = words ? Math.max(1, Math.round(words / 135)) : 0;
+        els.estMinutes.textContent = mins ? (mins + ' phút') : '0 phút';
+      }
+
+      function saveState() {
+        try {
+          var data = {
+            conferenceType: els.conferenceType.value,
+            conferenceName: els.conferenceName.value,
+            speakerRole: els.speakerRole.value,
+            duration: els.duration.value,
+            unitName: els.unitName.value,
+            conferenceDate: els.conferenceDate.value,
+            audience: els.audience.value,
+            communeReport: els.communeReport.value.slice(0, 20000),
+            unitReport: els.unitReport.value.slice(0, 20000),
+            keyPoints: els.keyPoints.value,
+            speechOutput: els.speechOutput.value.slice(0, 30000)
+          };
+          localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (data.conferenceType) els.conferenceType.value = data.conferenceType;
+          if (data.conferenceName) els.conferenceName.value = data.conferenceName;
+          if (data.speakerRole) els.speakerRole.value = data.speakerRole;
+          if (data.duration) els.duration.value = data.duration;
+          if (data.unitName) els.unitName.value = data.unitName;
+          if (data.conferenceDate) els.conferenceDate.value = data.conferenceDate;
+          if (data.audience) els.audience.value = data.audience;
+          if (data.communeReport) els.communeReport.value = data.communeReport;
+          if (data.unitReport) els.unitReport.value = data.unitReport;
+          if (data.keyPoints) els.keyPoints.value = data.keyPoints;
+          if (data.speechOutput) els.speechOutput.value = data.speechOutput;
+        } catch (e) {}
+      }
+
+      // ---- Đọc tệp .docx trực tiếp tại trình duyệt (thuần JS, không cần thư viện ngoài) ----
+      async function inflateRawBytes(bytes) {
+        if (typeof DecompressionStream === 'undefined') {
+          throw new Error('Trình duyệt chưa hỗ trợ giải nén .docx trực tiếp. Vui lòng lưu sang .txt hoặc dán nội dung.');
+        }
+        var ds = new DecompressionStream('deflate-raw');
+        var writer = ds.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        var buf = await new Response(ds.readable).arrayBuffer();
+        return new Uint8Array(buf);
+      }
+
+      async function extractTextFromDocx(arrayBuffer) {
+        var view = new DataView(arrayBuffer);
+        var u8 = new Uint8Array(arrayBuffer);
+        var dec = new TextDecoder('utf-8');
+        var eocdOffset = -1;
+        for (var i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+          if (view.getUint32(i, true) === 0x06054b50) {
+            eocdOffset = i;
+            break;
+          }
+        }
+        if (eocdOffset < 0) throw new Error('Tệp không phải định dạng Word .docx hợp lệ.');
+
+        var cdOffset = view.getUint32(eocdOffset + 16, true);
+        var cdCount = view.getUint16(eocdOffset + 10, true);
+        var pos = cdOffset;
+        var docEntry = null;
+
+        for (var c = 0; c < cdCount && pos + 46 <= u8.length; c++) {
+          if (view.getUint32(pos, true) !== 0x02014b50) break;
+          var method = view.getUint16(pos + 10, true);
+          var compSize = view.getUint32(pos + 20, true);
+          var nameLen = view.getUint16(pos + 28, true);
+          var extraLen = view.getUint16(pos + 30, true);
+          var commentLen = view.getUint16(pos + 32, true);
+          var localOffset = view.getUint32(pos + 42, true);
+          var name = dec.decode(u8.subarray(pos + 46, pos + 46 + nameLen));
+          if (name === 'word/document.xml') {
+            docEntry = { method: method, compSize: compSize, localOffset: localOffset };
+            break;
+          }
+          pos += 46 + nameLen + extraLen + commentLen;
+        }
+        if (!docEntry) throw new Error('Không tìm thấy nội dung word/document.xml trong tệp .docx.');
+
+        var lh = docEntry.localOffset;
+        if (view.getUint32(lh, true) !== 0x04034b50) throw new Error('Cấu trúc ZIP của .docx bị lỗi.');
+        var lhNameLen = view.getUint16(lh + 26, true);
+        var lhExtraLen = view.getUint16(lh + 28, true);
+        var dataStart = lh + 30 + lhNameLen + lhExtraLen;
+        var rawSlice = u8.subarray(dataStart, dataStart + docEntry.compSize);
+        var xmlBytes;
+        if (docEntry.method === 0) {
+          xmlBytes = rawSlice;
+        } else if (docEntry.method === 8) {
+          xmlBytes = await inflateRawBytes(rawSlice);
+        } else {
+          throw new Error('Phương thức nén trong tệp .docx chưa được hỗ trợ.');
+        }
+
+        var xmlStr = dec.decode(xmlBytes);
+        var xmlDoc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+        var paras = xmlDoc.getElementsByTagName('w:p');
+        var lines = [];
+        for (var pIdx = 0; pIdx < paras.length; pIdx++) {
+          var tNodes = paras[pIdx].getElementsByTagName('w:t');
+          var line = '';
+          for (var tIdx = 0; tIdx < tNodes.length; tIdx++) {
+            line += tNodes[tIdx].textContent || '';
+          }
+          line = line.replace(/\s+/g, ' ').trim();
+          if (line) lines.push(line);
+        }
+        return lines.join('\n');
+      }
+
+      // Quản lý danh sách nhiều tệp nguồn cho mỗi mục báo cáo
+      var uploadedFiles = {
+        commune: [], // [{ name, text }]
+        unit: []
+      };
+
+      function getUploadRefs(bucket) {
+        if (bucket === 'commune') {
+          return {
+            textarea: els.communeReport,
+            nameLabel: els.communeFileName,
+            listEl: els.communeFileList,
+            clearBtn: els.communeClearFiles,
+            title: 'Báo cáo của xã'
+          };
+        }
+        return {
+          textarea: els.unitReport,
+          nameLabel: els.unitFileName,
+          listEl: els.unitFileList,
+          clearBtn: els.unitClearFiles,
+          title: 'Báo cáo của đơn vị'
+        };
+      }
+
+      function renderFileList(bucket) {
+        var refs = getUploadRefs(bucket);
+        var items = uploadedFiles[bucket];
+        refs.listEl.innerHTML = '';
+        refs.clearBtn.hidden = items.length === 0;
+        refs.nameLabel.textContent = items.length === 0
+          ? 'Chưa chọn tệp'
+          : ('Đã nạp ' + items.length + ' tệp');
+
+        items.forEach(function (item, idx) {
+          var chip = document.createElement('span');
+          chip.className = 'fileChip';
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'fileChipName';
+          nameSpan.title = item.name;
+          nameSpan.textContent = item.name;
+          var metaSpan = document.createElement('span');
+          metaSpan.className = 'fileChipMeta';
+          metaSpan.textContent = '(' + item.text.length.toLocaleString('vi-VN') + ' ký tự)';
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'fileChipDel';
+          delBtn.title = 'Gỡ tệp ' + item.name;
+          delBtn.textContent = '×';
+          delBtn.addEventListener('click', function () {
+            uploadedFiles[bucket].splice(idx, 1);
+            rebuildReportFromFiles(bucket);
+            renderFileList(bucket);
+            updateCounts();
+            saveState();
+          });
+          chip.appendChild(nameSpan);
+          chip.appendChild(metaSpan);
+          chip.appendChild(delBtn);
+          refs.listEl.appendChild(chip);
+        });
+      }
+
+      function rebuildReportFromFiles(bucket) {
+        var refs = getUploadRefs(bucket);
+        var items = uploadedFiles[bucket];
+        if (!items.length) {
+          refs.textarea.value = '';
+          return;
+        }
+        if (items.length === 1) {
+          refs.textarea.value = items[0].text;
+          return;
+        }
+        refs.textarea.value = items.map(function (it, idx) {
+          return '--- [Tài liệu ' + (idx + 1) + ': ' + it.name + '] ---\n' + it.text;
+        }).join('\n\n');
+      }
+
+      async function handleFileUpload(fileInput, bucket) {
+        var refs = getUploadRefs(bucket);
+        var files = fileInput.files ? Array.prototype.slice.call(fileInput.files) : [];
+        if (!files.length) return;
+        refs.nameLabel.textContent = 'Đang đọc ' + files.length + ' tệp…';
+
+        var loaded = 0;
+        var errors = [];
+        for (var i = 0; i < files.length; i++) {
+          var file = files[i];
+          try {
+            var text = '';
+            if (/\.docx$/i.test(file.name)) {
+              var buf = await file.arrayBuffer();
+              text = await extractTextFromDocx(buf);
+            } else {
+              text = await file.text();
+            }
+            text = (text || '').trim();
+            if (!text) throw new Error('không có nội dung văn bản đọc được');
+            var existingIdx = uploadedFiles[bucket].findIndex(function (it) { return it.name === file.name; });
+            if (existingIdx >= 0) {
+              uploadedFiles[bucket][existingIdx].text = text;
+            } else {
+              uploadedFiles[bucket].push({ name: file.name, text: text });
+            }
+            loaded++;
+          } catch (err) {
+            errors.push(file.name + ' (' + ((err && err.message) ? err.message : 'lỗi đọc tệp') + ')');
+          }
+        }
+        fileInput.value = '';
+        if (loaded > 0) {
+          rebuildReportFromFiles(bucket);
+          renderFileList(bucket);
+          updateCounts();
+          saveState();
+        } else {
+          renderFileList(bucket);
+        }
+
+        if (loaded > 0 && errors.length === 0) {
+          showBanner(els.inputBanner, 'Đã nạp thêm ' + loaded + ' tệp vào ' + refs.title + ' (tổng ' + uploadedFiles[bucket].length + ' tệp).', 'ok');
+        } else if (loaded > 0 && errors.length > 0) {
+          showBanner(els.inputBanner, 'Đã nạp ' + loaded + ' tệp vào ' + refs.title + '. Lỗi: ' + errors.join('; '), 'warn');
+        } else {
+          showBanner(els.inputBanner, 'Không đọc được tệp: ' + errors.join('; '), 'err');
+        }
+      }
+
+      // ---- Gọi backend Google Apps Script (simple CORS POST text/plain) ----
+      async function callSpeechApi(payload) {
+        var resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        var text = await resp.text();
+        var json;
+        try {
+          json = JSON.parse(text);
+        } catch (e) {
+          throw new Error('Máy chủ trả về phản hồi không đúng định dạng JSON. Vui lòng thử lại hoặc kiểm tra kết nối Apps Script.');
+        }
+        return json;
+      }
+
+      async function checkHealth() {
+        els.healthDot.className = 'healthDot';
+        els.healthText.textContent = 'Đang kiểm tra kết nối AI…';
+        try {
+          var res = await callSpeechApi({ action: 'speech_health' });
+          if (res && res.ok && res.geminiConfigured) {
+            els.healthDot.className = 'healthDot ok';
+            els.healthText.textContent = 'AI sẵn sàng (Miễn phí 0đ)';
+          } else if (res && res.ok && !res.geminiConfigured) {
+            els.healthDot.className = 'healthDot err';
+            els.healthText.textContent = 'Chưa cấu hình GEMINI_API_KEY';
+          } else {
+            els.healthDot.className = 'healthDot err';
+            els.healthText.textContent = 'Backend chưa cập nhật API mới';
+          }
+        } catch (e) {
+          els.healthDot.className = 'healthDot err';
+          els.healthText.textContent = 'Không kết nối được backend';
+        }
+      }
+
+      function setBusy(isBusy, activeBtn, label) {
+        [els.btnOutline, els.btnDraft, els.btnRefine].forEach(function (b) {
+          if (!b) return;
+          if (!b.dataset.origHtml) b.dataset.origHtml = b.innerHTML;
+          b.disabled = isBusy;
+          if (!isBusy) b.innerHTML = b.dataset.origHtml;
+        });
+        if (isBusy && activeBtn) {
+          activeBtn.innerHTML = '<span class="spinner"></span> ' + label;
+        }
+      }
+
+      async function generateSpeech(mode, triggerBtn) {
+        var confName = els.conferenceName.value.trim();
+        var communeTxt = els.communeReport.value.trim();
+        var unitTxt = els.unitReport.value.trim();
+        var keyPts = els.keyPoints.value.trim();
+        var curDraft = els.speechOutput.value.trim();
+        var feedback = els.feedbackInput.value.trim();
+
+        if (mode === 'refine') {
+          if (!curDraft) {
+            showBanner(els.outputBanner, 'Chưa có bản dự thảo để biên tập lại. Hãy bấm "Viết bài hoàn chỉnh" trước.', 'warn');
+            return;
+          }
+          if (!feedback) {
+            showBanner(els.outputBanner, 'Đồng chí vui lòng nhập yêu cầu góp ý hoặc chọn 1 gợi ý chỉnh sửa nhanh.', 'warn');
+            return;
+          }
+        } else if (!confName && !communeTxt && !unitTxt && !keyPts) {
+          showBanner(els.inputBanner, 'Vui lòng nhập tên hội nghị hoặc nạp ít nhất một báo cáo / ý chính.', 'warn');
+          return;
+        }
+
+        showBanner(els.inputBanner, '', '');
+        showBanner(els.outputBanner, mode === 'outline'
+          ? 'Đang xây dựng đề cương bài phát biểu chỉ đạo…'
+          : (mode === 'refine' ? 'Đang biên tập lại bản thảo theo góp ý…' : 'Đang soạn thảo bài phát biểu hoàn chỉnh (thường mất 6–15 giây)…'),
+          'info');
+        setBusy(true, triggerBtn, mode === 'refine' ? 'Đang biên tập…' : 'Đang soạn thảo…');
+
+        try {
+          var payload = {
+            action: 'generate_speech',
+            mode: mode,
+            conferenceName: confName || els.conferenceType.value,
+            speakerRole: els.speakerRole.value,
+            unitName: els.unitName.value.trim(),
+            audience: els.audience.value.trim(),
+            duration: els.duration.value,
+            conferenceDate: formatVnDate(els.conferenceDate.value),
+            communeReport: communeTxt,
+            unitReport: unitTxt,
+            keyPoints: keyPts,
+            currentDraft: mode === 'refine' ? curDraft : '',
+            feedback: mode === 'refine' ? feedback : ''
+          };
+          var res = await callSpeechApi(payload);
+          if (!res || !res.ok) {
+            var errMsg = (res && res.error) ? res.error : 'Không thể tạo bài phát biểu lúc này.';
+            if (res && res.statusCode && /UNAUTHORIZED|FORBIDDEN|WEBHOOK|SECRET/i.test(String(res.statusCode))) {
+              errMsg = 'Backend chính thức (/exec) hiện chưa được cập nhật API soạn bài phát biểu mới (mã đang ở @41). Đồng chí xác nhận triển khai lên @42 để gọi AI thật.';
+            }
+            showBanner(els.outputBanner, errMsg, 'err');
+            return;
+          }
+          els.speechOutput.value = res.text || '';
+          els.modelUsed.textContent = res.modelUsed || 'gemini-flash';
+          els.genTime.textContent = res.generatedAt || '';
+          updateCounts();
+          saveState();
+          if (mode === 'refine') els.feedbackInput.value = '';
+
+          if (res.missingInputs && res.missingInputs.length) {
+            showBanner(
+              els.outputBanner,
+              'Đã soạn xong! Lưu ý: chưa có ' + res.missingInputs.join(', ') + ' — đồng chí nên nạp bổ sung hoặc đối chiếu số liệu đánh dấu [cần đối chiếu] trước khi trình duyệt.',
+              'warn'
+            );
+          } else {
+            showBanner(els.outputBanner, 'Đã hoàn thành bản thảo! Đồng chí có thể chỉnh sửa trực tiếp, biên tập thêm vòng nữa hoặc tải file Word (.docx).', 'ok');
+          }
+        } catch (err) {
+          showBanner(els.outputBanner, (err && err.message) ? err.message : 'Lỗi kết nối tới máy chủ Google AI.', 'err');
+        } finally {
+          setBusy(false, null, '');
+        }
+      }
+
+      // ---- Xuất file Word (.docx) chuẩn OOXML thuần JS (khổ A4, Times New Roman 14pt) ----
+      var crcTable = (function () {
+        var t = new Uint32Array(256);
+        for (var n = 0; n < 256; n++) {
+          var c = n;
+          for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          t[n] = c >>> 0;
+        }
+        return t;
+      })();
+
+      function crc32(bytes) {
+        var c = 0xFFFFFFFF;
+        for (var i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+        return (c ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function buildStoredZip(files) {
+        var enc = new TextEncoder();
+        var parts = [];
+        var central = [];
+        var offset = 0;
+
+        files.forEach(function (f) {
+          var nameBytes = enc.encode(f.name);
+          var dataBytes = typeof f.data === 'string' ? enc.encode(f.data) : f.data;
+          var crc = crc32(dataBytes);
+
+          var lh = new Uint8Array(30 + nameBytes.length);
+          var lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, dataBytes.length, true);
+          lv.setUint32(22, dataBytes.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lh.set(nameBytes, 30);
+          parts.push(lh, dataBytes);
+
+          var ch = new Uint8Array(46 + nameBytes.length);
+          var cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, dataBytes.length, true);
+          cv.setUint32(24, dataBytes.length, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          central.push(ch);
+
+          offset += lh.length + dataBytes.length;
+        });
+
+        var cdSize = central.reduce(function (s, b) { return s + b.length; }, 0);
+        var eocd = new Uint8Array(22);
+        var ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+
+        return new Blob(parts.concat(central, [eocd]), {
+          type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        });
+      }
+
+      function escXml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function makeDocxRuns(text, forceBold) {
+        var cleaned = String(text || '').replace(/\*\*/g, '');
+        if (forceBold) {
+          return '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:b/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t xml:space="preserve">' + escXml(cleaned) + '</w:t></w:r>';
+        }
+        var segments = String(text || '').split(/(\*\*[^*]+\*\*)/g);
+        return segments.filter(Boolean).map(function (seg) {
+          var isBold = seg.startsWith('**') && seg.endsWith('**');
+          var body = isBold ? seg.slice(2, -2) : seg;
+          return '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
+            + (isBold ? '<w:b/>' : '')
+            + '<w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t xml:space="preserve">' + escXml(body) + '</w:t></w:r>';
+        }).join('');
+      }
+
+      function exportDocx() {
+        var raw = (els.speechOutput.value || '').trim();
+        if (!raw) {
+          showBanner(els.outputBanner, 'Chưa có nội dung để tải file Word.', 'warn');
+          return;
+        }
+        var titleText = 'BÀI PHÁT BIỂU CHỈ ĐẠO';
+        var subText = (els.conferenceName.value.trim() || els.conferenceType.value || '');
+        var parasXml = [];
+
+        parasXml.push('<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="60"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="30"/><w:szCs w:val="30"/></w:rPr><w:t>' + escXml(titleText) + '</w:t></w:r></w:p>');
+        if (subText) {
+          parasXml.push('<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="160"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t>' + escXml(subText) + '</w:t></w:r></w:p>');
+        }
+
+        raw.split(/\r?\n/).forEach(function (line) {
+          var trimmed = line.trim();
+          if (!trimmed) return;
+          var isHeading = /^#{1,4}\s+/.test(trimmed);
+          var cleanLine = trimmed.replace(/^#{1,4}\s+/, '').replace(/^[-*]\s+/, '– ');
+          var indentXml = isHeading ? '' : '<w:ind w:firstLine="567"/>';
+          var alignXml = isHeading ? '<w:jc w:val="left"/>' : '<w:jc w:val="both"/>';
+          var spacingXml = isHeading
+            ? '<w:spacing w:before="140" w:after="60" w:line="320" w:lineRule="auto"/>'
+            : '<w:spacing w:before="60" w:after="60" w:line="340" w:lineRule="auto"/>';
+          parasXml.push('<w:p><w:pPr>' + alignXml + indentXml + spacingXml + '</w:pPr>' + makeDocxRuns(cleanLine, isHeading) + '</w:p>');
+        });
+
+        // A4: 11906 x 16838 twips; margins: top=20mm(1134), bottom=20mm(1134), left=30mm(1701), right=15mm(850)
+        var docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+          + parasXml.join('')
+          + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>'
+          + '</w:body></w:document>';
+
+        var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+          + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          + '<Default Extension="xml" ContentType="application/xml"/>'
+          + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+          + '</Types>';
+
+        var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+          + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+          + '</Relationships>';
+
+        var blob = buildStoredZip([
+          { name: '[Content_Types].xml', data: contentTypes },
+          { name: '_rels/.rels', data: rels },
+          { name: 'word/document.xml', data: docXml }
+        ]);
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'Bai_phat_bieu_chi_dao_Thuong_truc_Dang_uy.docx';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showBanner(els.outputBanner, 'Đã tải xuống tệp Word (.docx) chuẩn khổ A4, Times New Roman 14pt.', 'ok');
+      }
+
+      // ---- Gắn sự kiện ----
+      els.communeFile.addEventListener('change', function () {
+        handleFileUpload(els.communeFile, 'commune');
+      });
+      els.unitFile.addEventListener('change', function () {
+        handleFileUpload(els.unitFile, 'unit');
+      });
+      els.communeClearFiles.addEventListener('click', function () {
+        uploadedFiles.commune = [];
+        rebuildReportFromFiles('commune');
+        renderFileList('commune');
+        updateCounts();
+        saveState();
+      });
+      els.unitClearFiles.addEventListener('click', function () {
+        uploadedFiles.unit = [];
+        rebuildReportFromFiles('unit');
+        renderFileList('unit');
+        updateCounts();
+        saveState();
+      });
+      [els.conferenceType, els.conferenceName, els.speakerRole, els.duration, els.unitName, els.conferenceDate, els.audience, els.communeReport, els.unitReport, els.keyPoints, els.speechOutput].forEach(function (el) {
+        el.addEventListener('input', function () { updateCounts(); saveState(); });
+        el.addEventListener('change', function () { updateCounts(); saveState(); });
+      });
+      els.btnOutline.addEventListener('click', function () { generateSpeech('outline', els.btnOutline); });
+      els.btnDraft.addEventListener('click', function () { generateSpeech('draft', els.btnDraft); });
+      els.btnRefine.addEventListener('click', function () { generateSpeech('refine', els.btnRefine); });
+      els.btnCheckHealth.addEventListener('click', checkHealth);
+      els.btnExportDocx.addEventListener('click', exportDocx);
+      els.btnPrint.addEventListener('click', function () { window.print(); });
+      els.btnCopy.addEventListener('click', function () {
+        var txt = els.speechOutput.value || '';
+        if (!txt.trim()) { showBanner(els.outputBanner, 'Chưa có nội dung để sao chép.', 'warn'); return; }
+        navigator.clipboard.writeText(txt).then(function () {
+          showBanner(els.outputBanner, 'Đã sao chép bài phát biểu vào bộ nhớ tạm.', 'ok');
+        }).catch(function () {
+          els.speechOutput.select();
+          document.execCommand('copy');
+          showBanner(els.outputBanner, 'Đã sao chép bài phát biểu.', 'ok');
+        });
+      });
+      els.btnResetForm.addEventListener('click', function () {
+        if (!confirm('Xóa toàn bộ nội dung đang nhập và bản nháp?')) return;
+        els.conferenceName.value = '';
+        els.unitName.value = '';
+        els.audience.value = '';
+        els.communeReport.value = '';
+        els.unitReport.value = '';
+        els.keyPoints.value = '';
+        els.speechOutput.value = '';
+        els.feedbackInput.value = '';
+        uploadedFiles.commune = [];
+        uploadedFiles.unit = [];
+        renderFileList('commune');
+        renderFileList('unit');
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+        updateCounts();
+        showBanner(els.inputBanner, '', '');
+        showBanner(els.outputBanner, '', '');
+      });
+      document.querySelectorAll('.chip[data-feedback]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          els.feedbackInput.value = chip.getAttribute('data-feedback') || '';
+          els.feedbackInput.focus();
+        });
+      });
+
+      loadState();
+      updateCounts();
+      checkHealth();
+    })();
+  </script>
+</body>
+</html>
